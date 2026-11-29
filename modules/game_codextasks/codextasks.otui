@@ -234,7 +234,7 @@ TkActiveCard < UIWidget
   Panel
     id: rewardItems
     height: 24
-    width: 120
+    width: 340
     anchors.verticalCenter: rewardLabel.verticalCenter
     anchors.left: rewardLabel.right
     margin-left: 8
@@ -398,7 +398,7 @@ TkBoardCard < UIWidget
 
   Panel
     id: rewardItems
-    size: 60 22
+    size: 74 24
     anchors.verticalCenter: expLabel.verticalCenter
     anchors.right: parent.right
     margin-right: 10

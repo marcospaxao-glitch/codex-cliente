@@ -105,13 +105,31 @@ local function setTypes(card, e)
   put(t2, e.type2)
 end
 
-local function setRewardItems(panel, e)
+local function itensTexto(e)
+  local t = {}
+  for _, it in ipairs(e.items) do t[#t + 1] = it.qt .. 'x ' .. it.name end
+  return table.concat(t, '\n')
+end
+
+local function setRewardItems(panel, e, limite)
   panel:destroyChildren()
-  for _, it in ipairs(e.items) do
+  limite = limite or #e.items
+  local mostra = #e.items > limite and (limite - 1) or #e.items
+  for i = 1, mostra do
+    local it = e.items[i]
     local w = g_ui.createWidget('TkRewardItem', panel)
     pcall(function() w:setItemId(it.id) end)
     if it.count > 1 then pcall(function() w:setItemCount(it.count) end) end
-    w:setTooltip(it.count .. 'x ' .. it.name .. (#e.items > 1 and ' (sorteia um)' or ''))
+    w:setTooltip(it.qt .. 'x ' .. it.name)
+  end
+  if #e.items > mostra then
+    local l = g_ui.createWidget('Label', panel)
+    l:setText('+' .. (#e.items - mostra))
+    l:setFont('verdana-11px-antialised')
+    l:setColor('#ffd84a')
+    l:setTextAutoResize(true)
+    l:setPhantom(false)
+    l:setTooltip(itensTexto(e))
   end
 end
 
@@ -188,9 +206,9 @@ local function buildMine()
     card:getChildById('progressLabel'):setText(complete and ('CONCLUIDA  ' .. fmt(t.goal) .. ' / ' .. fmt(t.goal))
       or (fmt(t.progress) .. ' / ' .. fmt(t.goal) .. ' abates'))
 
-    card:getChildById('rewardLabel'):setText('Recompensa:  ' .. fmt(e.gold) .. ' gp   +   ' .. fmt(e.exp) .. ' exp' ..
+    card:getChildById('rewardLabel'):setText('Recompensa:  ' .. curto(e.gold) .. ' gp  +  ' .. curto(e.exp) .. ' exp' ..
       (#e.items > 0 and '   +' or ''))
-    setRewardItems(card:getChildById('rewardItems'), e)
+    setRewardItems(card:getChildById('rewardItems'), e, 12)
     local d = state.done[t.key]
     card:getChildById('infoLabel'):setText('Nivel ' .. e.minLv .. '-' .. e.maxLv ..
       (d and d.times > 0 and ('   |   voce ja fez ' .. d.times .. 'x') or '') ..
@@ -341,7 +359,7 @@ local function buildBoard()
     card:getChildById('goalLabel'):setText(fmt(e.goal) .. ' abates')
     card:getChildById('goldLabel'):setText(curto(e.gold) .. ' gp')
     card:getChildById('expLabel'):setText('+' .. curto(e.exp) .. ' exp')
-    setRewardItems(card:getChildById('rewardItems'), e)
+    setRewardItems(card:getChildById('rewardItems'), e, 2)
     local d = state.done[e.key]
     local badge = card:getChildById('doneBadge')
     badge:setVisible(d ~= nil and d.times > 0)
@@ -350,7 +368,7 @@ local function buildBoard()
       badge:setTooltip('Voce ja fez esta task ' .. d.times .. 'x')
     end
     card:setTooltip(e.name .. ' - ' .. tier.name .. '\nDerrote ' .. fmt(e.goal) .. '\nRecompensa: ' .. fmt(e.gold) ..
-      ' gp + ' .. fmt(e.exp) .. ' exp')
+      ' gp + ' .. fmt(e.exp) .. ' exp' .. (#e.items > 0 and ('\n' .. itensTexto(e)) or ''))
 
     local button = card:getChildById('actionButton')
     local t = activeTask(e.key)
@@ -453,8 +471,11 @@ local function parseCatalog(lines)
       for n in (f[4] or ''):gmatch('[^%.]+') do look[#look + 1] = tonumber(n) or 0 end
       local items = {}
       for chunk in (f[11] or ''):gmatch('[^,]+') do
-        local id, count, name = chunk:match('^(%d+):(%d+):(.*)$')
-        if id then items[#items + 1] = { id = tonumber(id), count = tonumber(count), name = name } end
+        local id, qt, name = chunk:match('^(%d+):([%d~]+):(.*)$')
+        if id then
+          local mx = tonumber(qt:match('(%d+)$')) or 1
+          items[#items + 1] = { id = tonumber(id), count = mx, qt = qt, name = name }
+        end
       end
       local e = {
         key = f[2] or '', name = f[3] or '?', look = look, minLv = tonumber(f[5]) or 0, maxLv = tonumber(f[6]) or 0,
