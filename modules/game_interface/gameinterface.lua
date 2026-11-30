@@ -151,8 +151,38 @@ function terminate()
   gameRootPanel:destroy()
 end
 
+-- CODEX: as janelas (Batalha, Minimapa, VIP, Skills...) salvavam posicao, aberta/fechada
+-- e minimizada em CharMiniWindows, mas ninguem lia de volta ao entrar no jogo.
+-- Aqui cada janela aplica o que foi salvo para o personagem (como no Redemption).
+local function janelasSalvas()
+  local lista = {}
+  local function varrer(painel)
+    if not painel then return end
+    for _, w in ipairs(painel:getChildren()) do
+      if w.setupOnStart and w.save then lista[#lista + 1] = w end
+    end
+  end
+  varrer(gameRightPanel)
+  varrer(gameLeftPanel)
+  varrer(gameRootPanel)
+  return lista
+end
+
+local function restaurarJanelas()
+  if not g_game.isOnline() then return end
+  if type(codexCelular) == 'function' and codexCelular() then return end -- celular arruma as janelas sozinho
+  for _, w in ipairs(janelasSalvas()) do
+    if not w.miniLoaded then
+      local ok, err = pcall(w.setupOnStart, w)
+      if not ok then g_logger.warning('[codex] janela ' .. w:getId() .. ': ' .. tostring(err)) end
+    end
+  end
+end
+
 function onGameStart()
   show()
+  -- espera os modulos abrirem as janelas deles e entao aplica o que foi salvo
+  scheduleEvent(restaurarJanelas, 300)
   g_game.enableFeature(GameMagicEffectU16)
   if not g_game.isOfficialTibia() then
     g_game.enableFeature(GameForceFirstAutoWalkStep)
@@ -162,6 +192,8 @@ function onGameStart()
 end
 
 function onGameEnd()
+  -- no proximo login (outro personagem) as janelas leem de novo o que foi salvo
+  for _, w in ipairs(janelasSalvas()) do w.miniLoaded = nil end
   setupViewMode(2)
   hide()
 end
