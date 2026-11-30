@@ -110,6 +110,11 @@ TkRewardItem < UIItem
   virtual: true
   phantom: false
 
+TkRewardItemP < UIItem
+  size: 20 20
+  virtual: true
+  phantom: false
+
 TkActiveCard < UIWidget
   height: 128
   image-source: /modules/game_storage/images/st_card
@@ -390,7 +395,7 @@ TkBoardCard < UIWidget
     id: expLabel
     anchors.top: goalLabel.bottom
     anchors.left: goalLabel.left
-    margin-top: 3
+    margin-top: 5
     font: verdana-11px-rounded
     color: #8fa7c4
     text-auto-resize: true
@@ -398,7 +403,7 @@ TkBoardCard < UIWidget
 
   Panel
     id: rewardItems
-    size: 74 24
+    size: 76 20
     anchors.verticalCenter: expLabel.verticalCenter
     anchors.right: parent.right
     margin-right: 10

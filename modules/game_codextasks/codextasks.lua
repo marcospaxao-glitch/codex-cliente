@@ -111,15 +111,16 @@ local function itensTexto(e)
   return table.concat(t, '\n')
 end
 
-local function setRewardItems(panel, e, limite)
+local function setRewardItems(panel, e, limite, pequeno)
   panel:destroyChildren()
   limite = limite or #e.items
   local mostra = #e.items > limite and (limite - 1) or #e.items
   for i = 1, mostra do
     local it = e.items[i]
-    local w = g_ui.createWidget('TkRewardItem', panel)
+    local w = g_ui.createWidget(pequeno and 'TkRewardItemP' or 'TkRewardItem', panel)
     pcall(function() w:setItemId(it.id) end)
-    if it.count > 1 then pcall(function() w:setItemCount(it.count) end) end
+    -- no cartao pequeno a quantidade fica so na dica (o numero em cima do icone embaralhava)
+    if it.count > 1 and not pequeno then pcall(function() w:setItemCount(it.count) end) end
     w:setTooltip(it.qt .. 'x ' .. it.name)
   end
   if #e.items > mostra then
@@ -359,7 +360,7 @@ local function buildBoard()
     card:getChildById('goalLabel'):setText(fmt(e.goal) .. ' abates')
     card:getChildById('goldLabel'):setText(curto(e.gold) .. ' gp')
     card:getChildById('expLabel'):setText('+' .. curto(e.exp) .. ' exp')
-    setRewardItems(card:getChildById('rewardItems'), e, 2)
+    setRewardItems(card:getChildById('rewardItems'), e, 3, true)
     local d = state.done[e.key]
     local badge = card:getChildById('doneBadge')
     badge:setVisible(d ~= nil and d.times > 0)
