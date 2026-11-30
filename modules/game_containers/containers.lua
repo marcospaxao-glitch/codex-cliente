@@ -6,8 +6,30 @@ function init()
                        onSizeChange = onContainerChangeSize,
                        onUpdateItem = onContainerUpdateItem })
   connect(Game, { onGameEnd = clean() })
+  connect(g_game, { onGameStart = reabrirMochila })
 
   reloadContainers()
+end
+
+-- CODEX: lembra se a mochila (slot das costas) ficou aberta e reabre ao entrar no jogo
+local function ehMochila(container)
+  local player = g_game.getLocalPlayer()
+  local back = player and player:getInventoryItem(InventorySlotBack)
+  local item = container and container:getContainerItem()
+  return back ~= nil and item ~= nil and not container:hasParent() and item:getId() == back:getId()
+end
+
+function reabrirMochila()
+  if not g_settings.getBoolean('codexMochilaAberta') then return end
+  scheduleEvent(function()
+    if not g_game.isOnline() then return end
+    for _, c in pairs(g_game.getContainers()) do
+      if ehMochila(c) then return end
+    end
+    local player = g_game.getLocalPlayer()
+    local back = player and player:getInventoryItem(InventorySlotBack)
+    if back then g_game.open(back) end
+  end, 1500)
 end
 
 function terminate()
@@ -16,6 +38,7 @@ function terminate()
                           onSizeChange = onContainerChangeSize,
                           onUpdateItem = onContainerUpdateItem })
   disconnect(Game, { onGameEnd = clean() })
+  disconnect(g_game, { onGameStart = reabrirMochila })
 end
 
 function reloadContainers()
@@ -90,7 +113,11 @@ function onContainerOpen(container, previousContainer)
   containerWindow:setId('container' .. container:getId())
   local containerPanel = containerWindow:getChildById('contentsPanel')
   local containerItemWidget = containerWindow:getChildById('containerItemWidget')
+  local mochila = ehMochila(container)
+  if mochila then g_settings.set('codexMochilaAberta', true) end
   containerWindow.onClose = function()
+    -- fechou no X: na proxima entrada a mochila nao reabre
+    if mochila then g_settings.set('codexMochilaAberta', false) end
     g_game.close(container)
     containerWindow:hide()
   end
