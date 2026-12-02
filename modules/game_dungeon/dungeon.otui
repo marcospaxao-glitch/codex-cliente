@@ -54,6 +54,30 @@ DungeonCard < UIWidget
     phantom: true
 
   Label
+    id: title
+    anchors.left: banner.left
+    anchors.bottom: banner.bottom
+    margin-left: 8
+    margin-bottom: 26
+    text-auto-resize: true
+    font: verdana-11px-rounded
+    color: #f2c400
+    phantom: true
+    visible: false
+
+  Label
+    id: subtitle
+    anchors.left: banner.left
+    anchors.top: title.bottom
+    margin-left: 8
+    margin-top: 2
+    text-auto-resize: true
+    font: verdana-11px-rounded
+    color: #9fb2cc
+    phantom: true
+    visible: false
+
+  Label
     id: soon
     anchors.centerIn: banner
     text: EM BREVE
@@ -65,15 +89,42 @@ DungeonCard < UIWidget
     phantom: true
     visible: false
 
+DungeonTab < Button
+  height: 22
+  width: 78
+  font: verdana-11px-rounded
+  color: #9fb2cc
+
+  $on:
+    color: #f2c400
+
+DungeonEmpty < Label
+  height: 60
+  text-align: center
+  text-wrap: true
+  font: verdana-11px-rounded
+  color: #6f86a8
+
 MainWindow
   id: dungeonWindow
   text: Dungeons
-  size: 610 520
+  size: 610 552
   @onEscape: modules.game_dungeon.hide()
+
+  Panel
+    id: tabs
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 24
+    layout:
+      type: horizontalBox
+      spacing: 4
 
   VerticalScrollBar
     id: listScroll
-    anchors.top: parent.top
+    anchors.top: tabs.bottom
+    margin-top: 6
     anchors.left: list.right
     anchors.bottom: bottomBar.top
     margin-bottom: 6
@@ -82,7 +133,8 @@ MainWindow
 
   ScrollablePanel
     id: list
-    anchors.top: parent.top
+    anchors.top: tabs.bottom
+    margin-top: 6
     anchors.left: parent.left
     anchors.bottom: bottomBar.top
     width: 322
@@ -94,7 +146,8 @@ MainWindow
 
   UIWidget
     id: detail
-    anchors.top: parent.top
+    anchors.top: tabs.bottom
+    margin-top: 6
     anchors.left: listScroll.right
     anchors.right: parent.right
     anchors.bottom: bottomBar.top
@@ -137,6 +190,16 @@ MainWindow
       text-auto-resize: true
       font: verdana-11px-rounded
       color: #dce8f5
+
+    Item
+      id: ticketItem
+      size: 32 32
+      anchors.verticalCenter: priceInfo.verticalCenter
+      anchors.right: priceInfo.left
+      margin-right: 4
+      virtual: true
+      phantom: true
+      visible: false
 
     Label
       id: rules
