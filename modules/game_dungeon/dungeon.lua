@@ -112,11 +112,22 @@ local function desenharSala(d, detail, enter)
   sala:getChildById('salaTitulo'):setText('Sala de espera  ' .. #minhaSala.membros .. '/' .. d.max)
   local lista = sala:getChildById('salaLista')
   lista:destroyChildren()
+  local eu = g_game.getLocalPlayer() and g_game.getLocalPlayer():getName() or ''
+  local euPronto, faltam = false, {}
   for _, m in ipairs(minhaSala.membros) do
     local l = g_ui.createWidget('DungeonSalaMembro', lista)
     local lider = m.nome == minhaSala.lider
-    l:setText((lider and '[lider] ' or '        ') .. m.nome .. (m.tem and '' or '  (sem ticket)'))
-    l:setColor(m.tem and (lider and '#f2c400' or '#dce8f5') or '#ff6b6b')
+    local estado = lider and 'lider' or (m.pronto and 'pronto' or 'aguardando')
+    l:setText(m.nome .. '  -  ' .. estado .. (m.tem and '' or ' (sem ticket)'))
+    if not m.tem then
+      l:setColor('#ff6b6b')
+    elseif lider then
+      l:setColor('#f2c400')
+    else
+      l:setColor(m.pronto and '#5fd35f' or '#9fb2cc')
+    end
+    if m.nome == eu then euPronto = m.pronto end
+    if not lider and not m.pronto then faltam[#faltam + 1] = m.nome end
   end
   local info = sala:getChildById('salaInfo')
   local seg = segundosSala()
@@ -132,19 +143,34 @@ local function desenharSala(d, detail, enter)
     return
   end
   if souLider then
-    info:setText(d.busy and 'A dungeon esta ocupada. Aguarde.' or 'Espere a equipe entrar na sala e clique em Iniciar.')
-    info:setColor(d.busy and '#ff6b6b' or '#dce8f5')
+    if d.busy then
+      info:setText('A dungeon esta ocupada. Aguarde.')
+      info:setColor('#ff6b6b')
+    elseif #faltam > 0 then
+      info:setText('Aguardando ficar pronto: ' .. table.concat(faltam, ', '))
+      info:setColor('#9fb2cc')
+    else
+      info:setText('Todos prontos! Clique em Iniciar.')
+      info:setColor('#5fd35f')
+    end
     enter:setText('Iniciar')
-    enter:setEnabled(not d.busy)
+    enter:setEnabled(not d.busy and #faltam == 0)
     enter.onClick = function()
       confirmar('Iniciar dungeon', 'Iniciar a ' .. d.name .. ' com ' .. #minhaSala.membros .. ' jogador(es)?\n' ..
         'Em 15 segundos todos vao para a dungeon e cada um usa 1 ' .. d.ticketName .. '.', function() send('SALAINICIAR|' .. d.key) end)
     end
   else
-    info:setText('Aguardando o lider (' .. minhaSala.lider .. ') iniciar.')
-    info:setColor('#dce8f5')
-    enter:setText('Aguardando')
-    enter:setEnabled(false)
+    if euPronto then
+      info:setText('Voce esta pronto. Aguardando o lider (' .. minhaSala.lider .. ') iniciar.')
+      info:setColor('#5fd35f')
+      enter:setText('Cancelar pronto')
+    else
+      info:setText('Clique em "Estou pronto" quando estiver preparado.')
+      info:setColor('#dce8f5')
+      enter:setText('Estou pronto')
+    end
+    enter:setEnabled(true)
+    enter.onClick = function() send('SALAPRONTO|' .. d.key) end
   end
 end
 
@@ -228,7 +254,7 @@ local function cartaoLendario(card, d)
     rooms:setColor(d.free > 0 and '#5fd35f' or '#ff6b6b')
     local price = card:getChildById('price')
     price:setText(d.price .. ' tokens')
-    if tokens < d.price then price:setBackgroundColor('#6f86a8') end
+    if tokens < d.price then price:setColor('#8b9ab3') end
   else
     card:getChildById('rooms'):hide()
     card:getChildById('price'):hide()
@@ -265,7 +291,7 @@ local function cartaoOndas(card, d)
     end
     local price = card:getChildById('price')
     price:setText('1 ticket')
-    if d.have <= 0 then price:setBackgroundColor('#6f86a8') end
+    if d.have <= 0 then price:setColor('#8b9ab3') end
   else
     card:getChildById('rooms'):hide()
     card:getChildById('price'):hide()
@@ -437,8 +463,8 @@ local function onOpcode(protocol, opcode, buffer)
       -- S|chave|lider|segundos|Nome,tem;Nome,tem
       local seg = tonumber(f[4]) or -1
       minhaSala = {key = f[2], lider = f[3] or '', fimEm = seg >= 0 and (g_clock.seconds() + seg) or nil, membros = {}}
-      for nome, tem in (f[5] or ''):gmatch('([^,;]+),(%d)') do
-        minhaSala.membros[#minhaSala.membros + 1] = {nome = nome, tem = tem == '1'}
+      for nome, tem, pronto in (f[5] or ''):gmatch('([^,;]+),(%d),?(%d?)') do
+        minhaSala.membros[#minhaSala.membros + 1] = {nome = nome, tem = tem == '1', pronto = pronto == '1'}
       end
     elseif f[1] == 'W' and newOndas then
       -- W|chave|nome|estagio|ticketNome|ticketCid|tem|ocupada|max|ondas|boss|ativa|arte
