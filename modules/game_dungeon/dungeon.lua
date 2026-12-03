@@ -61,6 +61,31 @@ local function ticketsDoEstagio(tier)
   return 0, 'Ticket dungeon estagio ' .. tier
 end
 
+-- etiquetas coloridas (fundo cheio + borda + texto branco) para ler bem em cima da arte
+local TAGS = {
+  livre     = {'#1f6b32', '#5fd35f', '#ffffff'},
+  ocupada   = {'#7a1f1f', '#ff6b6b', '#ffffff'},
+  sala      = {'#7a5200', '#f2c400', '#ffffff'},
+  preco     = {'#1d3f6e', '#6fa8ff', '#ffffff'},
+  falta     = {'#3a3f47', '#8b9ab3', '#c0c8d4'},
+  breve     = {'#3a3f47', '#8b9ab3', '#c0c8d4'},
+}
+
+local function tag(w, tipo, texto)
+  local t = TAGS[tipo]
+  if texto then w:setText(texto) end
+  if not t then
+    w:setBackgroundColor('#00000000')
+    w:setBorderWidth(0)
+    w:setColor('#9fb2cc')
+    return
+  end
+  w:setBackgroundColor(t[1])
+  w:setBorderWidth(1)
+  w:setBorderColor(t[2])
+  w:setColor(t[3])
+end
+
 local function confirmar(titulo, texto, acao)
   local box
   box = displayGeneralBox(titulo, texto, {
@@ -74,16 +99,14 @@ local function showDetailLendario(d, detail, enter)
   local rooms, price = detail:getChildById('roomsInfo'), detail:getChildById('priceInfo')
   detail:getChildById('rules'):setText('Sozinho - derrote e abra o bau')
   if not d.active then
-    rooms:setText('Em breve')
-    rooms:setColor('#6f86a8')
+    tag(rooms, 'breve', 'EM BREVE')
     price:setText('')
     enter:setEnabled(false)
     return
   end
-  rooms:setText('Salas livres: ' .. d.free .. ' de ' .. d.rooms)
-  rooms:setColor(d.free > 0 and '#5fd35f' or '#ff6b6b')
-  price:setText('Entrada: ' .. d.price .. ' tokens')
-  price:setColor(tokens >= d.price and '#dce8f5' or '#ff6b6b')
+  tag(rooms, d.free > 0 and 'livre' or 'ocupada', d.free > 0 and ('SALAS LIVRES  ' .. d.free .. '/' .. d.rooms) or 'LOTADA')
+  price:setText('Entrada: ' .. d.price .. ' tokens  (voce tem ' .. tokens .. ')')
+  price:setColor(tokens >= d.price and '#ffffff' or '#ff8f8f')
   local can = d.free > 0 and tokens >= d.price
   enter:setEnabled(can)
   if tokens < d.price then
@@ -178,24 +201,20 @@ local function showDetailOndas(d, detail, enter)
   local rules = detail:getChildById('rules')
   rules:setText(d.waves .. ' ondas' .. (d.boss ~= '' and (' - boss ' .. d.boss) or '') .. ' - ate ' .. d.max)
   if not d.active then
-    rooms:setText('Em breve')
-    rooms:setColor('#6f86a8')
+    tag(rooms, 'breve', 'EM BREVE')
     price:setText('')
     enter:setEnabled(false)
     return
   end
   if d.busy then
-    rooms:setText('Ocupada - tem uma equipe dentro')
-    rooms:setColor('#ff6b6b')
+    tag(rooms, 'ocupada', 'OCUPADA')
   elseif d.salaN > 0 then
-    rooms:setText('Livre - sala ' .. d.salaN .. '/' .. d.max)
-    rooms:setColor('#f2c400')
+    tag(rooms, 'sala', 'SALA DE ESPERA  ' .. d.salaN .. '/' .. d.max)
   else
-    rooms:setText('Livre')
-    rooms:setColor('#5fd35f')
+    tag(rooms, 'livre', 'LIVRE')
   end
-  price:setText('Entrada: 1 ticket (voce tem ' .. d.have .. ')')
-  price:setColor(d.have > 0 and '#dce8f5' or '#ff6b6b')
+  price:setText('Entrada: 1 ticket  (voce tem ' .. d.have .. ')')
+  price:setColor(d.have > 0 and '#ffffff' or '#ff8f8f')
   price:setTooltip(d.ticketName)
   if d.naSala and minhaSala and minhaSala.key == d.key then
     return desenharSala(d, detail, enter)
@@ -224,8 +243,7 @@ local function showDetail(d)
   if not d then
     detail:getChildById('art'):setImageSource('')
     detail:getChildById('name'):setText('')
-    detail:getChildById('roomsInfo'):setText(aba == 0 and 'Escolha uma dungeon' or 'Nenhuma dungeon neste estagio')
-    detail:getChildById('roomsInfo'):setColor('#6f86a8')
+    tag(detail:getChildById('roomsInfo'), nil, aba == 0 and 'Escolha uma dungeon' or 'Nenhuma dungeon neste estagio')
     detail:getChildById('priceInfo'):setText('')
     detail:getChildById('rules'):setText('')
     enter:setEnabled(false)
@@ -247,11 +265,8 @@ local function cartaoLendario(card, d)
   if banner then card:getChildById('banner'):setImageSource(banner) end
   if d.active then
     local rooms = card:getChildById('rooms')
-    rooms:setText(d.free > 0 and ('Salas ' .. d.free .. '/' .. d.rooms) or 'Lotada')
-    rooms:setColor(d.free > 0 and '#5fd35f' or '#ff6b6b')
-    local price = card:getChildById('price')
-    price:setText(d.price .. ' tokens')
-    if tokens < d.price then price:setColor('#8b9ab3') end
+    tag(rooms, d.free > 0 and 'livre' or 'ocupada', d.free > 0 and ('SALAS ' .. d.free .. '/' .. d.rooms) or 'LOTADA')
+    tag(card:getChildById('price'), tokens >= d.price and 'preco' or 'falta', d.price .. ' TOKENS')
   else
     card:getChildById('rooms'):hide()
     card:getChildById('price'):hide()
@@ -277,18 +292,13 @@ local function cartaoOndas(card, d)
   if d.active then
     local rooms = card:getChildById('rooms')
     if d.busy then
-      rooms:setText('Ocupada')
-      rooms:setColor('#ff6b6b')
+      tag(rooms, 'ocupada', 'OCUPADA')
     elseif d.salaN > 0 then
-      rooms:setText((d.naSala and 'Sua sala ' or 'Sala ') .. d.salaN .. '/' .. d.max)
-      rooms:setColor('#f2c400')
+      tag(rooms, 'sala', (d.naSala and 'SUA SALA ' or 'SALA ') .. d.salaN .. '/' .. d.max)
     else
-      rooms:setText('Livre')
-      rooms:setColor('#5fd35f')
+      tag(rooms, 'livre', 'LIVRE')
     end
-    local price = card:getChildById('price')
-    price:setText('1 ticket')
-    if d.have <= 0 then price:setColor('#8b9ab3') end
+    tag(card:getChildById('price'), d.have > 0 and 'preco' or 'falta', 'TICKET x1')
   else
     card:getChildById('rooms'):hide()
     card:getChildById('price'):hide()
@@ -304,10 +314,10 @@ local function render()
   for i, b in pairs(abas) do b:setOn(i == aba) end
   local bottom = window:getChildById('bottomBar'):getChildById('tokens')
   if aba == 0 then
-    bottom:setText('Seus tokens: ' .. tokens)
+    tag(bottom, tokens > 0 and 'preco' or 'falta', 'Seus tokens:  ' .. tokens)
   else
-    local have, nome = ticketsDoEstagio(aba)
-    bottom:setText(nome .. ': ' .. have)
+    local have = ticketsDoEstagio(aba)
+    tag(bottom, have > 0 and 'preco' or 'falta', 'Tickets do Estagio ' .. aba .. ':  ' .. have)
   end
   local lista = listaAtual()
   if #lista == 0 then

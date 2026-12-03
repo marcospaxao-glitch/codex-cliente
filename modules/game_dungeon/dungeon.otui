@@ -36,7 +36,7 @@ DungeonCard < UIWidget
     font: verdana-11px-rounded
     color: #ffffff
     background-color: #0a1320d8
-    padding: 1 5 1 5
+    padding: 1 6 1 6
     phantom: true
 
   Label
@@ -48,9 +48,9 @@ DungeonCard < UIWidget
     height: 16
     text-auto-resize: true
     font: verdana-11px-rounded
-    color: #f2c400
-    background-color: #0a1320d8
-    padding: 1 5 1 5
+    color: #ffffff
+    background-color: #1d3f6e
+    padding: 1 6 1 6
     phantom: true
 
   Label
@@ -178,7 +178,9 @@ MainWindow
       anchors.top: name.bottom
       anchors.horizontalCenter: parent.horizontalCenter
       margin-top: 6
+      height: 18
       text-auto-resize: true
+      padding: 2 8 2 8
       font: verdana-11px-rounded
       color: #dce8f5
 
@@ -186,7 +188,7 @@ MainWindow
       id: priceInfo
       anchors.top: roomsInfo.bottom
       anchors.horizontalCenter: parent.horizontalCenter
-      margin-top: 4
+      margin-top: 6
       text-auto-resize: true
       font: verdana-11px-rounded
       color: #dce8f5
@@ -209,7 +211,7 @@ MainWindow
       text: Sozinho - derrote e abra o bau
       text-auto-resize: true
       font: verdana-11px-rounded
-      color: #6f86a8
+      color: #b8c7dc
 
     Button
       id: enterButton
@@ -297,9 +299,11 @@ MainWindow
       id: tokens
       anchors.left: parent.left
       anchors.verticalCenter: parent.verticalCenter
+      height: 20
       text-auto-resize: true
+      padding: 2 8 2 8
       font: verdana-11px-rounded
-      color: #f2c400
+      color: #ffffff
 
     Button
       id: refreshButton
