@@ -31,12 +31,11 @@ DungeonCard < UIWidget
     anchors.top: banner.top
     margin-right: 4
     margin-top: 4
-    height: 16
-    text-auto-resize: true
+    size: 60 18
+    text-align: center
     font: verdana-11px-rounded
     color: #ffffff
     background-color: #0a1320d8
-    padding: 1 6 1 6
     phantom: true
 
   Label
@@ -45,12 +44,11 @@ DungeonCard < UIWidget
     anchors.bottom: banner.bottom
     margin-right: 4
     margin-bottom: 4
-    height: 16
-    text-auto-resize: true
+    size: 60 18
+    text-align: center
     font: verdana-11px-rounded
     color: #ffffff
     background-color: #1d3f6e
-    padding: 1 6 1 6
     phantom: true
 
   Label
@@ -178,9 +176,8 @@ MainWindow
       anchors.top: name.bottom
       anchors.horizontalCenter: parent.horizontalCenter
       margin-top: 6
-      height: 18
-      text-auto-resize: true
-      padding: 2 8 2 8
+      size: 60 20
+      text-align: center
       font: verdana-11px-rounded
       color: #dce8f5
 
@@ -299,9 +296,8 @@ MainWindow
       id: tokens
       anchors.left: parent.left
       anchors.verticalCenter: parent.verticalCenter
-      height: 20
-      text-auto-resize: true
-      padding: 2 8 2 8
+      size: 60 20
+      text-align: center
       font: verdana-11px-rounded
       color: #ffffff
 

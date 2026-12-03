@@ -71,9 +71,16 @@ local TAGS = {
   breve     = {'#3a3f47', '#8b9ab3', '#c0c8d4'},
 }
 
+-- largura = texto + 8 px de cada lado; texto centralizado na etiqueta
+local function medir(w)
+  local ts = w:getTextSize()
+  w:setWidth(math.max(20, ts.width + 16))
+end
+
 local function tag(w, tipo, texto)
   local t = TAGS[tipo]
   if texto then w:setText(texto) end
+  medir(w)
   if not t then
     w:setBackgroundColor('#00000000')
     w:setBorderWidth(0)
