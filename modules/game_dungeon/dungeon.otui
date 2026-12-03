@@ -223,11 +223,23 @@ MainWindow
     Button
       id: leaveButton
       text: Sair da sala
-      width: 120
+      width: 105
       height: 22
       anchors.bottom: enterButton.top
-      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.right: parent.horizontalCenter
       margin-bottom: 4
+      margin-right: 3
+      visible: false
+
+    Button
+      id: readyButton
+      text: Pronto
+      width: 105
+      height: 22
+      anchors.bottom: enterButton.top
+      anchors.left: parent.horizontalCenter
+      margin-bottom: 4
+      margin-left: 3
       visible: false
 
     UIWidget

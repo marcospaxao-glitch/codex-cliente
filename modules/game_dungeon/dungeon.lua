@@ -117,24 +117,29 @@ local function desenharSala(d, detail, enter)
   for _, m in ipairs(minhaSala.membros) do
     local l = g_ui.createWidget('DungeonSalaMembro', lista)
     local lider = m.nome == minhaSala.lider
-    local estado = lider and 'lider' or (m.pronto and 'pronto' or 'aguardando')
-    l:setText(m.nome .. '  -  ' .. estado .. (m.tem and '' or ' (sem ticket)'))
+    local nome = m.nome .. (lider and ' (lider)' or '')
     if not m.tem then
+      l:setText(nome .. '  - sem ticket')
       l:setColor('#ff6b6b')
-    elseif lider then
-      l:setColor('#f2c400')
+    elseif m.pronto then
+      l:setText('[OK]  ' .. nome .. '  - PRONTO')
+      l:setColor('#5fd35f')
     else
-      l:setColor(m.pronto and '#5fd35f' or '#9fb2cc')
+      l:setText('[..]  ' .. nome .. '  - aguardando')
+      l:setColor(lider and '#f2c400' or '#9fb2cc')
     end
     if m.nome == eu then euPronto = m.pronto end
-    if not lider and not m.pronto then faltam[#faltam + 1] = m.nome end
+    if not m.pronto then faltam[#faltam + 1] = m.nome end
   end
   local info = sala:getChildById('salaInfo')
   local seg = segundosSala()
-  local souLider = d.lider
   local leave = detail:getChildById('leaveButton')
+  local ready = detail:getChildById('readyButton')
   leave:show()
   leave.onClick = function() send('SALASAIR|' .. d.key) end
+  ready:show()
+  ready:setText(euPronto and 'Nao pronto' or 'Pronto')
+  ready.onClick = function() send('SALAPRONTO|' .. d.key) end
   if seg then
     info:setText('Indo para a dungeon em ' .. seg .. 's\nFique perto do terminal!')
     info:setColor('#5fd35f')
@@ -142,42 +147,36 @@ local function desenharSala(d, detail, enter)
     enter:setEnabled(false)
     return
   end
-  if souLider then
-    if d.busy then
-      info:setText('A dungeon esta ocupada. Aguarde.')
-      info:setColor('#ff6b6b')
-    elseif #faltam > 0 then
-      info:setText('Aguardando ficar pronto: ' .. table.concat(faltam, ', '))
-      info:setColor('#9fb2cc')
-    else
-      info:setText('Todos prontos! Clique em Iniciar.')
-      info:setColor('#5fd35f')
-    end
+  if d.busy then
+    info:setText('A dungeon esta ocupada. Aguarde.')
+    info:setColor('#ff6b6b')
+  elseif #faltam > 0 then
+    info:setText('Falta ficar pronto: ' .. table.concat(faltam, ', '))
+    info:setColor('#9fb2cc')
+  elseif d.lider then
+    info:setText('Todos prontos! Clique em Iniciar.')
+    info:setColor('#5fd35f')
+  else
+    info:setText('Todos prontos! Aguardando o lider.')
+    info:setColor('#5fd35f')
+  end
+  if d.lider then
     enter:setText('Iniciar')
     enter:setEnabled(not d.busy and #faltam == 0)
     enter.onClick = function()
       confirmar('Iniciar dungeon', 'Iniciar a ' .. d.name .. ' com ' .. #minhaSala.membros .. ' jogador(es)?\n' ..
-        'Em 15 segundos todos vao para a dungeon e cada um usa 1 ' .. d.ticketName .. '.', function() send('SALAINICIAR|' .. d.key) end)
+        'Em 15 segundos todos vao para a dungeon e cada um usa 1 ticket.', function() send('SALAINICIAR|' .. d.key) end)
     end
   else
-    if euPronto then
-      info:setText('Voce esta pronto. Aguardando o lider (' .. minhaSala.lider .. ') iniciar.')
-      info:setColor('#5fd35f')
-      enter:setText('Cancelar pronto')
-    else
-      info:setText('Clique em "Estou pronto" quando estiver preparado.')
-      info:setColor('#dce8f5')
-      enter:setText('Estou pronto')
-    end
-    enter:setEnabled(true)
-    enter.onClick = function() send('SALAPRONTO|' .. d.key) end
+    enter:setText('So o lider inicia')
+    enter:setEnabled(false)
   end
 end
 
 local function showDetailOndas(d, detail, enter)
   local rooms, price = detail:getChildById('roomsInfo'), detail:getChildById('priceInfo')
   local rules = detail:getChildById('rules')
-  rules:setText('Ate ' .. d.max .. ' jogadores - ' .. d.waves .. ' ondas' .. (d.boss ~= '' and (' - boss ' .. d.boss) or ''))
+  rules:setText(d.waves .. ' ondas' .. (d.boss ~= '' and (' - boss ' .. d.boss) or '') .. ' - ate ' .. d.max)
   if not d.active then
     rooms:setText('Em breve')
     rooms:setColor('#6f86a8')
@@ -189,19 +188,15 @@ local function showDetailOndas(d, detail, enter)
     rooms:setText('Ocupada - tem uma equipe dentro')
     rooms:setColor('#ff6b6b')
   elseif d.salaN > 0 then
-    rooms:setText('Livre - sala de espera ' .. d.salaN .. '/' .. d.max)
+    rooms:setText('Livre - sala ' .. d.salaN .. '/' .. d.max)
     rooms:setColor('#f2c400')
   else
     rooms:setText('Livre')
     rooms:setColor('#5fd35f')
   end
-  price:setText('1x ' .. d.ticketName .. ' (voce tem ' .. d.have .. ')')
+  price:setText('Entrada: 1 ticket (voce tem ' .. d.have .. ')')
   price:setColor(d.have > 0 and '#dce8f5' or '#ff6b6b')
-  local item = detail:getChildById('ticketItem')
-  if d.ticketCid > 0 then
-    item:setItemId(d.ticketCid)
-    item:show()
-  end
+  price:setTooltip(d.ticketName)
   if d.naSala and minhaSala and minhaSala.key == d.key then
     return desenharSala(d, detail, enter)
   end
@@ -222,6 +217,8 @@ local function showDetail(d)
   detail:getChildById('ticketItem'):hide()
   detail:getChildById('sala'):hide()
   detail:getChildById('leaveButton'):hide()
+  detail:getChildById('readyButton'):hide()
+  detail:getChildById('priceInfo'):setTooltip('')
   enter:setTooltip('')
   enter:setText('Entrar')
   if not d then
