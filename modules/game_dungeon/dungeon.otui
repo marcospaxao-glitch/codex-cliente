@@ -251,3 +251,71 @@ MainWindow
       anchors.right: parent.right
       anchors.verticalCenter: parent.verticalCenter
       @onClick: modules.game_dungeon.hide()
+
+DungeonHudRank < Label
+  height: 14
+  font: verdana-11px-rounded
+  color: #dce8f5
+  text-auto-resize: false
+  phantom: true
+
+DungeonHud < UIWidget
+  width: 210
+  height: 92
+  background-color: #0a1320d8
+  border-width: 1
+  border-color: #f2c40080
+  padding: 5
+  phantom: true
+
+  Label
+    id: hudNome
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    text-align: center
+    font: verdana-11px-rounded
+    color: #f2c400
+    phantom: true
+
+  Label
+    id: hudFase
+    anchors.top: hudNome.bottom
+    anchors.left: parent.left
+    margin-top: 3
+    font: verdana-11px-rounded
+    color: #dce8f5
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: hudTempo
+    anchors.top: hudNome.bottom
+    anchors.right: parent.right
+    margin-top: 3
+    font: verdana-11px-rounded
+    color: #ffffff
+    text-auto-resize: true
+    phantom: true
+
+  ProgressBar
+    id: hudBarra
+    anchors.top: hudFase.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 4
+    height: 14
+    background-color: #2f8f2f
+    phantom: true
+
+  Panel
+    id: hudRank
+    anchors.top: hudBarra.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 4
+    height: 1
+    phantom: true
+    layout:
+      type: verticalBox
+      fit-children: true

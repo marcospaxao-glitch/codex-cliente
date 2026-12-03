@@ -237,8 +237,105 @@ local function trocarAba(i)
   render()
 end
 
+-- ============================================================
+-- PAINEL DENTRO DA DUNGEON DE ONDAS (H|...)
+-- H|fase|nome|segundos|estagio|total|mortos|meta|boss|bossVivo|Nome,abates;Nome,abates
+-- ============================================================
+local hud = nil
+local hudSome = nil
+
+local function esconderHud()
+  if hudSome then removeEvent(hudSome) hudSome = nil end
+  if hud then hud:destroy() hud = nil end
+end
+
+local function mmss(s)
+  s = math.max(0, tonumber(s) or 0)
+  return string.format('%d:%02d', math.floor(s / 60), s % 60)
+end
+
+local function mostrarHud(f)
+  local fase = f[2]
+  if fase == 'sair' then esconderHud() return end
+  if not hud then
+    local mapa = modules.game_interface and modules.game_interface.getMapPanel and modules.game_interface.getMapPanel()
+    if not mapa then return end
+    hud = g_ui.createWidget('DungeonHud', mapa)
+    hud:addAnchor(AnchorTop, 'parent', AnchorTop)
+    hud:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+    hud:setMarginTop(40)
+  end
+  if hudSome then removeEvent(hudSome) hudSome = nil end
+  local seg, est, total = tonumber(f[4]) or 0, tonumber(f[5]) or 0, tonumber(f[6]) or 0
+  local mortos, meta, boss, bossVivo = tonumber(f[7]) or 0, tonumber(f[8]) or 0, f[9] or '', f[10] == '1'
+  hud:getChildById('hudNome'):setText(f[3] or '')
+  local faseL, tempo, barra = hud:getChildById('hudFase'), hud:getChildById('hudTempo'), hud:getChildById('hudBarra')
+  barra:setOn(true)
+  tempo:setColor('#ffffff')
+  if fase == 'espera' then
+    faseL:setText('A passagem abre em')
+    faseL:setColor('#dce8f5')
+    tempo:setText(mmss(seg))
+    barra:setPercent(100)
+    barra:setBackgroundColor('#2a4f7a')
+    barra:setText('Prepare a equipe! ' .. total .. ' estagios')
+  elseif fase == 'estagio' or fase == 'boss' then
+    faseL:setText('Estagio ' .. est .. '/' .. total)
+    faseL:setColor('#dce8f5')
+    tempo:setText(mmss(seg))
+    if seg <= 60 then tempo:setColor('#ff6b6b') end
+    if fase == 'boss' then
+      barra:setPercent(100)
+      barra:setBackgroundColor('#b02a2a')
+      barra:setText('BOSS ' .. boss)
+    elseif meta > 0 then
+      barra:setPercent(math.floor(mortos * 100 / meta))
+      barra:setBackgroundColor('#2f8f2f')
+      barra:setText(mortos .. '/' .. meta .. ' eliminados')
+    else
+      barra:setPercent(100)
+      barra:setBackgroundColor('#b02a2a')
+      barra:setText('Derrote o boss ' .. boss)
+    end
+  elseif fase == 'vitoria' then
+    faseL:setText('Concluida!')
+    faseL:setColor('#5fd35f')
+    tempo:setText('')
+    barra:setPercent(100)
+    barra:setBackgroundColor('#2f8f2f')
+    barra:setText(boss ~= '' and boss or 'Dungeon concluida!')
+    hudSome = scheduleEvent(esconderHud, 10000)
+  else -- falhou
+    faseL:setText('Falhou')
+    faseL:setColor('#ff6b6b')
+    tempo:setText('')
+    barra:setPercent(100)
+    barra:setBackgroundColor('#b02a2a')
+    barra:setText(boss ~= '' and boss or 'A dungeon foi reiniciada')
+    hudSome = scheduleEvent(esconderHud, 6000)
+  end
+  -- rank
+  local painel = hud:getChildById('hudRank')
+  painel:destroyChildren()
+  local eu = g_game.getLocalPlayer() and g_game.getLocalPlayer():getName() or ''
+  local n = 0
+  for nome, abates in (f[11] or ''):gmatch('([^,;]+),(%d+)') do
+    n = n + 1
+    local l = g_ui.createWidget('DungeonHudRank', painel)
+    l:setText(n .. 'o  ' .. nome .. '  -  ' .. abates .. ' abates')
+    if nome == eu then l:setColor('#f2c400') end
+  end
+  hud:setHeight(10 + 14 + 3 + 14 + 4 + 14 + 4 + n * 14 + 4)
+end
+
 local function onOpcode(protocol, opcode, buffer)
   buffer = tostring(buffer or '')
+  if buffer:sub(1, 2) == 'H|' then
+    local f = {}
+    for field in (buffer .. '|'):gmatch('(.-)|') do f[#f + 1] = field end
+    mostrarHud(f)
+    return
+  end
   if buffer == 'OPEN' then
     window:show()
     window:raise()
@@ -285,11 +382,14 @@ function init()
   end
   ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
   connect(g_game, {onGameEnd = hide})
+  connect(g_game, {onGameEnd = esconderHud})
 end
 
 function terminate()
   ProtocolGame.unregisterExtendedOpcode(OPCODE)
   disconnect(g_game, {onGameEnd = hide})
+  disconnect(g_game, {onGameEnd = esconderHud})
+  esconderHud()
   if window then window:destroy() window = nil end
   abas = {}
 end
