@@ -47,7 +47,8 @@ DungeonCard < UIWidget
     margin-bottom: 4
     height: 16
     text-auto-resize: true
-    font: verdana-11px-rounded
+    text-offset: 0 1
+    font: verdana-11px-antialised
     color: #0a1320
     background-color: #f2c400
     padding: 1 5 1 5
