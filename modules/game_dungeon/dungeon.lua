@@ -96,10 +96,62 @@ local function showDetailLendario(d, detail, enter)
   end
 end
 
+-- sala de espera: contagem local (o servidor manda os segundos quando muda)
+local minhaSala = nil    -- {key, lider, fimEm, membros = {{nome, tem}}}
+local salaEvento = nil
+
+local function segundosSala()
+  if not minhaSala or not minhaSala.fimEm then return nil end
+  return math.max(0, math.ceil(minhaSala.fimEm - g_clock.seconds()))
+end
+
+local function desenharSala(d, detail, enter)
+  local sala = detail:getChildById('sala')
+  sala:show()
+  detail:getChildById('art'):setImageSource('')
+  sala:getChildById('salaTitulo'):setText('Sala de espera  ' .. #minhaSala.membros .. '/' .. d.max)
+  local lista = sala:getChildById('salaLista')
+  lista:destroyChildren()
+  for _, m in ipairs(minhaSala.membros) do
+    local l = g_ui.createWidget('DungeonSalaMembro', lista)
+    local lider = m.nome == minhaSala.lider
+    l:setText((lider and '[lider] ' or '        ') .. m.nome .. (m.tem and '' or '  (sem ticket)'))
+    l:setColor(m.tem and (lider and '#f2c400' or '#dce8f5') or '#ff6b6b')
+  end
+  local info = sala:getChildById('salaInfo')
+  local seg = segundosSala()
+  local souLider = d.lider
+  local leave = detail:getChildById('leaveButton')
+  leave:show()
+  leave.onClick = function() send('SALASAIR|' .. d.key) end
+  if seg then
+    info:setText('Indo para a dungeon em ' .. seg .. 's\nFique perto do terminal!')
+    info:setColor('#5fd35f')
+    enter:setText('Entrando...')
+    enter:setEnabled(false)
+    return
+  end
+  if souLider then
+    info:setText(d.busy and 'A dungeon esta ocupada. Aguarde.' or 'Espere a equipe entrar na sala e clique em Iniciar.')
+    info:setColor(d.busy and '#ff6b6b' or '#dce8f5')
+    enter:setText('Iniciar')
+    enter:setEnabled(not d.busy)
+    enter.onClick = function()
+      confirmar('Iniciar dungeon', 'Iniciar a ' .. d.name .. ' com ' .. #minhaSala.membros .. ' jogador(es)?\n' ..
+        'Em 15 segundos todos vao para a dungeon e cada um usa 1 ' .. d.ticketName .. '.', function() send('SALAINICIAR|' .. d.key) end)
+    end
+  else
+    info:setText('Aguardando o lider (' .. minhaSala.lider .. ') iniciar.')
+    info:setColor('#dce8f5')
+    enter:setText('Aguardando')
+    enter:setEnabled(false)
+  end
+end
+
 local function showDetailOndas(d, detail, enter)
   local rooms, price = detail:getChildById('roomsInfo'), detail:getChildById('priceInfo')
   local rules = detail:getChildById('rules')
-  rules:setText('Ate ' .. d.max .. ' em party - ' .. d.waves .. ' ondas' .. (d.boss ~= '' and (' - boss ' .. d.boss) or ''))
+  rules:setText('Ate ' .. d.max .. ' jogadores - ' .. d.waves .. ' ondas' .. (d.boss ~= '' and (' - boss ' .. d.boss) or ''))
   if not d.active then
     rooms:setText('Em breve')
     rooms:setColor('#6f86a8')
@@ -107,8 +159,16 @@ local function showDetailOndas(d, detail, enter)
     enter:setEnabled(false)
     return
   end
-  rooms:setText(d.busy and 'Ocupada - tem uma equipe dentro' or 'Livre')
-  rooms:setColor(d.busy and '#ff6b6b' or '#5fd35f')
+  if d.busy then
+    rooms:setText('Ocupada - tem uma equipe dentro')
+    rooms:setColor('#ff6b6b')
+  elseif d.salaN > 0 then
+    rooms:setText('Livre - sala de espera ' .. d.salaN .. '/' .. d.max)
+    rooms:setColor('#f2c400')
+  else
+    rooms:setText('Livre')
+    rooms:setColor('#5fd35f')
+  end
   price:setText('1x ' .. d.ticketName .. ' (voce tem ' .. d.have .. ')')
   price:setColor(d.have > 0 and '#dce8f5' or '#ff6b6b')
   local item = detail:getChildById('ticketItem')
@@ -116,23 +176,28 @@ local function showDetailOndas(d, detail, enter)
     item:setItemId(d.ticketCid)
     item:show()
   end
-  enter:setEnabled(not d.busy and d.have > 0)
+  if d.naSala and minhaSala and minhaSala.key == d.key then
+    return desenharSala(d, detail, enter)
+  end
+  enter:setText('Entrar na sala')
+  local cheia = d.salaN >= d.max
+  enter:setEnabled(d.have > 0 and not cheia)
   if d.have <= 0 then
     enter:setTooltip('Voce precisa de 1 ' .. d.ticketName)
-  elseif d.busy then
-    enter:setTooltip('Espere a equipe que esta dentro terminar')
+  elseif cheia then
+    enter:setTooltip('A sala de espera esta cheia')
   end
-  enter.onClick = function()
-    confirmar('Entrar na dungeon', 'Entrar na ' .. d.name .. '?\nCada jogador da equipe (party perto de voce, ate ' .. d.max ..
-      ') usa 1 ' .. d.ticketName .. '.', function() send('ENTER|' .. d.key) end)
-  end
+  enter.onClick = function() send('ENTER|' .. d.key) end
 end
 
 local function showDetail(d)
   local detail = window:getChildById('detail')
   local enter = detail:getChildById('enterButton')
   detail:getChildById('ticketItem'):hide()
+  detail:getChildById('sala'):hide()
+  detail:getChildById('leaveButton'):hide()
   enter:setTooltip('')
+  enter:setText('Entrar')
   if not d then
     detail:getChildById('art'):setImageSource('')
     detail:getChildById('name'):setText('')
@@ -188,8 +253,16 @@ local function cartaoOndas(card, d)
   end
   if d.active then
     local rooms = card:getChildById('rooms')
-    rooms:setText(d.busy and 'Ocupada' or 'Livre')
-    rooms:setColor(d.busy and '#ff6b6b' or '#5fd35f')
+    if d.busy then
+      rooms:setText('Ocupada')
+      rooms:setColor('#ff6b6b')
+    elseif d.salaN > 0 then
+      rooms:setText((d.naSala and 'Sua sala ' or 'Sala ') .. d.salaN .. '/' .. d.max)
+      rooms:setColor('#f2c400')
+    else
+      rooms:setText('Livre')
+      rooms:setColor('#5fd35f')
+    end
     local price = card:getChildById('price')
     price:setText('1 ticket')
     if d.have <= 0 then price:setBackgroundColor('#6f86a8') end
@@ -342,6 +415,8 @@ local function onOpcode(protocol, opcode, buffer)
     window:focus()
     return
   elseif buffer == 'CLOSE' then
+    minhaSala = nil
+    if salaEvento then removeEvent(salaEvento) salaEvento = nil end
     hide()
     return
   end
@@ -357,16 +432,43 @@ local function onOpcode(protocol, opcode, buffer)
         free = tonumber(f[6]) or 0, rooms = tonumber(f[7]) or 3, active = f[8] == '1'}
     elseif f[1] == 'O' then
       newOndas = {}
+      minhaSala = nil
+    elseif f[1] == 'S' then
+      -- S|chave|lider|segundos|Nome,tem;Nome,tem
+      local seg = tonumber(f[4]) or -1
+      minhaSala = {key = f[2], lider = f[3] or '', fimEm = seg >= 0 and (g_clock.seconds() + seg) or nil, membros = {}}
+      for nome, tem in (f[5] or ''):gmatch('([^,;]+),(%d)') do
+        minhaSala.membros[#minhaSala.membros + 1] = {nome = nome, tem = tem == '1'}
+      end
     elseif f[1] == 'W' and newOndas then
       -- W|chave|nome|estagio|ticketNome|ticketCid|tem|ocupada|max|ondas|boss|ativa|arte
       newOndas[#newOndas + 1] = {key = f[2], name = f[3], tier = tonumber(f[4]) or 1, ticketName = f[5] or 'ticket',
         ticketCid = tonumber(f[6]) or 0, have = tonumber(f[7]) or 0, busy = f[8] == '1', max = tonumber(f[9]) or 4,
-        waves = tonumber(f[10]) or 1, boss = f[11] or '', active = f[12] ~= '0', art = (f[13] and f[13] ~= '') and f[13] or nil}
+        waves = tonumber(f[10]) or 1, boss = f[11] or '', active = f[12] ~= '0', art = (f[13] and f[13] ~= '') and f[13] or nil,
+        salaN = tonumber(f[14]) or 0, naSala = f[15] == '1', lider = f[16] == '1'}
     end
   end
   if newRows then rows = newRows end
   if newOndas then ondas = newOndas end
+  if newOndas and minhaSala then
+    for _, d in ipairs(ondas) do
+      if d.key == minhaSala.key and aba ~= d.tier then aba = d.tier selectedKey = d.key end
+    end
+    if aba ~= 0 then selectedKey = minhaSala.key end
+  end
   if newRows or newOndas then render() end
+  -- contagem da sala na tela
+  if salaEvento then removeEvent(salaEvento) salaEvento = nil end
+  if minhaSala and minhaSala.fimEm then
+    salaEvento = cycleEvent(function()
+      if not window or not window:isVisible() or not minhaSala or not minhaSala.fimEm then return end
+      local d = find(minhaSala.key)
+      if d and selectedKey == d.key then
+        local info = window:getChildById('detail'):getChildById('sala'):getChildById('salaInfo')
+        info:setText('Indo para a dungeon em ' .. segundosSala() .. 's\nFique perto do terminal!')
+      end
+    end, 250)
+  end
 end
 
 function init()
@@ -390,6 +492,7 @@ function terminate()
   disconnect(g_game, {onGameEnd = hide})
   disconnect(g_game, {onGameEnd = esconderHud})
   esconderHud()
+  if salaEvento then removeEvent(salaEvento) salaEvento = nil end
   if window then window:destroy() window = nil end
   abas = {}
 end
