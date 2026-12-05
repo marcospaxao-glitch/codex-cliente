@@ -1,0 +1,133 @@
+VisualCat < Button
+  height: 24
+  font: verdana-11px-rounded
+  color: #9fb2cc
+
+  $on:
+    color: #f2c400
+
+VisualLinha < UIWidget
+  height: 34
+  background-color: #13243d
+  border-width: 1
+  border-color: #2a4f7a
+  padding: 4
+
+  $on:
+    border-color: #f2c400
+
+  Label
+    id: nome
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    text-auto-resize: true
+    font: verdana-11px-rounded
+    color: #ffffff
+    phantom: true
+
+  Label
+    id: estado
+    anchors.right: acao.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+    text-auto-resize: true
+    font: verdana-11px-rounded
+    color: #9fb2cc
+    phantom: true
+
+  Button
+    id: acao
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    size: 70 22
+
+VisualVazio < Label
+  height: 40
+  text-align: center
+  text-wrap: true
+  font: verdana-11px-rounded
+  color: #6f86a8
+
+MainWindow
+  id: visualWindow
+  text: Visuais
+  size: 420 430
+  @onEscape: modules.game_codexvisual.hide()
+
+  UICreature
+    id: previa
+    size: 96 96
+    anchors.top: parent.top
+    anchors.left: parent.left
+    background-color: #0a1320
+    border-width: 1
+    border-color: #2a4f7a
+
+  Label
+    id: dica
+    anchors.top: parent.top
+    anchors.left: previa.right
+    anchors.right: parent.right
+    margin-left: 10
+    text-wrap: true
+    text-auto-resize: true
+    font: verdana-11px-rounded
+    color: #9fb2cc
+    text: Escolha um visual de cada tipo. O escolhido aqui aparece no lugar do que vem do equipamento.
+
+  Panel
+    id: cats
+    anchors.top: previa.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    height: 24
+    layout:
+      type: horizontalBox
+      spacing: 4
+
+  VerticalScrollBar
+    id: rolagem
+    anchors.top: cats.bottom
+    anchors.bottom: rodape.top
+    anchors.right: parent.right
+    margin-top: 6
+    margin-bottom: 6
+    step: 20
+    pixels-scroll: true
+
+  ScrollablePanel
+    id: lista
+    anchors.top: cats.bottom
+    anchors.bottom: rodape.top
+    anchors.left: parent.left
+    anchors.right: rolagem.left
+    margin-top: 6
+    margin-bottom: 6
+    vertical-scrollbar: rolagem
+    layout:
+      type: verticalBox
+      spacing: 4
+
+  Panel
+    id: rodape
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 26
+
+    Button
+      id: tirar
+      text: Tirar deste tipo
+      width: 120
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+
+    Button
+      id: fechar
+      text: Fechar
+      width: 80
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      @onClick: modules.game_codexvisual.hide()

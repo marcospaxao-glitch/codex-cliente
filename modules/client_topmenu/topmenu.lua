@@ -29,7 +29,7 @@ local ICON_BY_ID = {
   particlesButton = 'particles', unjustifiedPointsButton = 'unjustifiedpoints', enterGameButton = 'login',
   pokebarButton = 'pokeball', pokemonsButton = 'pokeball', teamButton = 'pokeball', pokedexButton = 'pokedex',
   phoneButton = 'phone', dailyRewardButton = 'gift', gachaButton = 'gacha', clansButton = 'castle',
-  missionsButton = 'missions', codexTasksButton = 'pin', adminButton = 'crown', mailButton = 'mail', bankButton = 'coins',
+  missionsButton = 'missions', codexTasksButton = 'pin', codexVisualButton = 'visual', adminButton = 'crown', mailButton = 'mail', bankButton = 'coins',
   pokebankButton = 'coins', varasButton = 'fishing', fishingButton = 'fishing', codexHotbarButton = 'hotbar',
   evolveButton = 'atom', evolutionButton = 'atom', gymButton = 'gym', badgeButton = 'gym', badgesButton = 'gym',
   orderButton = 'hand', infoButton = 'info', autolootButton = 'autoloot', autoLootButton = 'autoloot',
@@ -114,6 +114,7 @@ local LAYOUT = {
     {id = 'social', name = 'Social', icon = 'perfil', icon2 = 'skills', slots = {
       {label = 'Insignias', ids = {'healthInfo_badge', 'badgeButton', 'badgesButton', 'gymButton'}, words = {'insign', 'badge'}},
       {label = 'VIP', ids = {'vipListButton', 'vipButton'}, words = {'vip'}},
+      {label = 'Visuais', ids = {'codexVisualButton'}, words = {'visuais'}},
     }},
     {id = 'recompensas', name = 'Recompensas', icon = 'gift', slots = {
       {label = 'Recompensa', ids = {'dailyRewardButton', 'rewardButton'}, words = {'recompensa', 'daily', 'reward'}},
