@@ -55,19 +55,28 @@ MainWindow
   size: 420 430
   @onEscape: modules.game_codexvisual.hide()
 
-  UICreature
-    id: previa
+  Panel
+    id: previaQuadro
     size: 96 96
     anchors.top: parent.top
     anchors.left: parent.left
     background-color: #0a1320
     border-width: 1
     border-color: #2a4f7a
+    clipping: true
+
+    UICreature
+      id: previa
+      size: 80 80
+      anchors.horizontalCenter: parent.horizontalCenter
+      anchors.verticalCenter: parent.verticalCenter
+      margin-top: 6
+      phantom: true
 
   Label
     id: dica
     anchors.top: parent.top
-    anchors.left: previa.right
+    anchors.left: previaQuadro.right
     anchors.right: parent.right
     margin-left: 10
     text-wrap: true
@@ -78,7 +87,7 @@ MainWindow
 
   Panel
     id: cats
-    anchors.top: previa.bottom
+    anchors.top: previaQuadro.bottom
     anchors.left: parent.left
     anchors.right: parent.right
     margin-top: 8

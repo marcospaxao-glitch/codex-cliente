@@ -135,7 +135,7 @@ local function desenhar()
     v:setText('Nenhum visual deste tipo ainda.')
   end
   janela:getChildById('rodape'):getChildById('tirar'):setEnabled(usando > 0)
-  local previa = janela:getChildById('previa')
+  local previa = janela:recursiveGetChildById('previa')
   local eu = g_game.getLocalPlayer()
   if eu then previa:setCreature(eu) end
 end
