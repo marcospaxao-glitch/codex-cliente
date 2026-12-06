@@ -28,17 +28,40 @@ end
 -- ---------------- pecas no mapa ----------------
 local function registrar(campos)
   if not temPaperdoll() then return end
+  local mudou = {}
   for _, c in ipairs(campos) do
     local id, look, frente, ordem = c:match('^(%d+):(%d+):([01]+):(%d+)$')
     id, look = tonumber(id), tonumber(look)
-    if id and look and not registrados[id] then
-      local pd = g_paperdolls.register(id, look)
+    local assinatura = c
+    if id and look and registrados[id] ~= assinatura then
+      -- a peca ja pode estar registrada (outro login, ou o servidor mudou a "frente"):
+      -- reaproveita e atualiza, em vez de ignorar
+      local pd = nil
+      if registrados[id] then pd = g_paperdolls.getById(id) end
+      if not pd then pd = g_paperdolls.register(id, look) end
+      if not pd then pd = g_paperdolls.getById(id) end -- modulo recarregado: ja existia no cliente
       if pd then
         pd:setPriority(tonumber(ordem) or 1)
         for d = 0, 3 do pd:setOnTopByDir(d, frente:sub(d + 1, d + 1) == '1') end
         pd:setCanDrawOnUI(true)
+        if registrados[id] then mudou[id] = true end
       end
-      registrados[id] = true
+      registrados[id] = assinatura
+    end
+  end
+  -- quem ja estava com a peca recebe a copia nova (com a frente/atras atualizada)
+  if next(mudou) then
+    for cid in pairs(estados) do
+      local criatura = g_map.getCreatureById(cid)
+      if criatura then
+        for id in pairs(mudou) do
+          if criatura:getPaperdollById(id) then
+            criatura:detachPaperdollById(id)
+            local base = g_paperdolls.getById(id)
+            if base then criatura:attachPaperdoll(base:clone()) end
+          end
+        end
+      end
     end
   end
 end
