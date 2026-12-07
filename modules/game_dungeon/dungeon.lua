@@ -1,7 +1,7 @@
 -- ============================================================
 -- TERMINAL DE DUNGEONS (Codex) - opcode 113
 -- Abre quando o jogador usa o terminal (item 34087) no jogo.
--- Abas: "Lendarios" (salas solo, pagas em tokens) e "Estagio 1..6"
+-- Abas: "Estagio 1..6" (dungeons de ondas; a antiga aba Lendarios saiu)
 -- (dungeons de ondas em equipe, pagas com o ticket do estagio).
 -- Arte: arte/<chave>.png (cartao) e arte/<chave>_info.png (detalhe).
 -- ============================================================
@@ -16,7 +16,7 @@ local rows = {}        -- lendarios
 local ondas = {}       -- dungeons de ondas
 local selectedKey = nil
 local cards = {}
-local aba = 0          -- 0 = lendarios, 1..6 = estagio
+local aba = 1          -- 1..6 = estagio (a aba Lendarios saiu: agora tudo e dungeon de ondas)
 local abas = {}
 
 local function send(text)
@@ -516,9 +516,9 @@ function init()
   window:hide()
   listPanel = window:getChildById('list')
   local tabs = window:getChildById('tabs')
-  for i = 0, ESTAGIOS do
+  for i = 1, ESTAGIOS do
     local b = g_ui.createWidget('DungeonTab', tabs)
-    b:setText(i == 0 and 'Lendarios' or ('Estagio ' .. i))
+    b:setText('Estagio ' .. i)
     b.onClick = function() trocarAba(i) end
     abas[i] = b
   end

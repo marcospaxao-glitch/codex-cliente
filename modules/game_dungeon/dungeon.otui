@@ -89,7 +89,7 @@ DungeonCard < UIWidget
 
 DungeonTab < Button
   height: 22
-  width: 78
+  width: 94
   font: verdana-11px-rounded
   color: #9fb2cc
 
