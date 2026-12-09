@@ -69,7 +69,7 @@ local function iconFor(name)
     local base = ICON_PATH .. lower:sub(7) .. '.png'
     if g_resources.fileExists(base) then return base end
   end
-  if lower:sub(1, 5) == 'mega ' then
+  if lower:sub(1, 5) == 'mega ' and not ((modules.game_pokelooks and modules.game_pokelooks.CODEX_LOOKS_DATA or {})[lower]) then
     return ICON_PATH .. lower:sub(6):gsub(' [xy]$', '') .. '.png'
   end
   return path

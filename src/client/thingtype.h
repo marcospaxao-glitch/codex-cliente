@@ -73,6 +73,9 @@ public:
     int getWidth() { return m_size.width(); }
     int getHeight() { return m_size.height(); }
     int getExactSize(int layer = 0, int xPattern = 0, int yPattern = 0, int zPattern = 0, int animationPhase = 0);
+    // CODEX: caixa dos pixels visiveis do quadro (x/y a partir do canto de cima/esquerda do quadro,
+    // que tem getWidth()*32 x getHeight()*32). Vazio enquanto a textura ainda carrega.
+    Rect getVisibleRect(int layer = 0, int xPattern = 0, int yPattern = 0, int zPattern = 0, int animationPhase = 0);
     int getRealSize() { return m_realSize; }
     int getLayers() { return m_layers; }
     int getNumPatternX() { return m_numPatternX; }

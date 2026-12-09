@@ -3454,7 +3454,9 @@ end
 function PokemonManager.sanitizeIconName(name)
   local icon=tostring(name or ''):lower():gsub('|','_'):gsub(':','_')
   -- forma Mega sem icone proprio: usa o icone do Pokemon base
-  if icon:sub(1, 5) == 'mega ' and not g_resources.fileExists('/modules/game_pokemonbar/bar_icon/' .. icon .. '.png') then
+  -- (Mega com sprite proprio na lista do game_pokelooks, ex.: Mega Charizard Metal, fica com o nome Mega)
+  if icon:sub(1, 5) == 'mega ' and not ((modules.game_pokelooks and modules.game_pokelooks.CODEX_LOOKS_DATA or {})[icon])
+     and not g_resources.fileExists('/modules/game_pokemonbar/bar_icon/' .. icon .. '.png') then
     icon = icon:sub(6):gsub(' [xy]$', '')
   end
   return icon

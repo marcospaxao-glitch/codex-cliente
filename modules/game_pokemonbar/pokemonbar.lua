@@ -69,7 +69,7 @@ local HANDLE = CELULAR and 20 or 8 -- CODEX: alca maior no celular (dedo)
 local function iconFor(name)
   local lower = tostring(name or ''):lower()
   local path = ICON_PATH .. lower .. '.png'
-  if lower:sub(1, 5) == 'mega ' and not g_resources.fileExists(path) then
+  if lower:sub(1, 5) == 'mega ' and not ((modules.game_pokelooks and modules.game_pokelooks.CODEX_LOOKS_DATA or {})[lower]) and not g_resources.fileExists(path) then
     path = ICON_PATH .. lower:sub(6):gsub(' [xy]$', '') .. '.png'
   end
   return path

@@ -1060,6 +1060,26 @@ int ThingType::getExactSize(const int layer, const int xPattern, const int yPatt
     return std::max<int>(size.width(), size.height());
 }
 
+Rect ThingType::getVisibleRect(const int layer, const int xPattern, const int yPattern, const int zPattern, const int animationPhase)
+{
+    if (m_null || m_animationPhases <= 0)
+        return {};
+
+    const int phase = animationPhase % m_animationPhases;
+    if (!getTexture(phase))
+        return {};
+
+    const auto& pos = m_textureData[phase].pos;
+    const uint32_t frameIndex = getTextureIndex(layer, xPattern, yPattern, zPattern);
+    if (frameIndex >= pos.size())
+        return {};
+
+    const auto& p = pos[frameIndex];
+    if (!p.rects.isValid())
+        return {};
+    return { p.offsets, p.rects.size() };
+}
+
 void ThingType::setPathable(const bool var)
 {
     if (var == true)

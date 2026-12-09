@@ -152,6 +152,36 @@ local function spriteSize(creature)
 end
 local function spriteHeight(creature) return spriteSize(creature).h end
 
+-- caixa exata do desenho (pixels visiveis), pela direcao que o pokemon olha.
+-- Cliente novo: ThingType:getVisibleRect. Devolve (em pixels do sprite, a partir
+-- do canto de cima/esquerda do SQM do pokemon) o topo do desenho e o centro x.
+-- nil = cliente antigo ou textura ainda carregando (usa a estimativa antiga).
+local boxCache = {}
+local function visibleBox(creature)
+  local outfit = creature:getOutfit()
+  local lookType = outfit and outfit.type or 0
+  if lookType <= 0 then return nil end
+  local dir = creature:getDirection() or 2
+  if dir > 3 then dir = (dir == 4 or dir == 5) and 1 or 3 end -- diagonais: leste/oeste
+  local k = lookType * 4 + dir
+  local b = boxCache[k]
+  if b ~= nil then return b or nil end
+  local ok = pcall(function()
+    local thing = g_things.getThingType(lookType, ThingCategoryCreature or 1)
+    if not thing or not thing.getVisibleRect then b = false return end
+    local r = thing:getVisibleRect(0, dir, 0, 0, 0)
+    if not r or not r.width or r.width <= 0 or r.height <= 0 then return end -- carregando: tenta de novo
+    local w, h = math.max(1, thing:getWidth()) * 32, math.max(1, thing:getHeight()) * 32
+    local dx, dy = thing:getDisplacementX(), thing:getDisplacementY()
+    -- o quadro e desenhado com o canto de baixo/direita no SQM do pokemon
+    local fx, fy = 32 - w - dx, 32 - h - dy
+    b = { top = fy + r.y, cx = fx + r.x + r.width / 2 }
+  end)
+  if not ok then b = false end
+  if b ~= nil then boxCache[k] = b end
+  return b or nil
+end
+
 -- deslocamento do passo. O getStepProgress do seu cliente nao anda (fica
 -- em 0), entao medimos o passo aqui: quando a posicao muda, o nome sai do
 -- sqm antigo e chega no novo durante a duracao do passo.
@@ -482,11 +512,19 @@ local function update()
       end
       if t.poke then
         -- topo do desenho: base do sqm (menos o deslocamento) menos a altura do sprite
-        local size = spriteSize(creature)
-        local bottom = tileY + (32 - dy + wy) * k
-        local barY = math.floor(bottom - size.h * k - HEAD_GAP - 5)
-        -- centro do desenho (sprites grandes passam do sqm para a esquerda)
-        local cx = tileX + (32 - dx + wx - size.e / 2 + POKE_OFFSET_X) * k
+        local barY, cx
+        local box = visibleBox(creature)
+        if box then
+          -- cliente novo: topo e centro exatos do desenho
+          barY = math.floor(tileY + (box.top + wy) * k - HEAD_GAP - 5)
+          cx = tileX + (box.cx + wx + POKE_OFFSET_X) * k
+        else
+          local size = spriteSize(creature)
+          local bottom = tileY + (32 - dy + wy) * k
+          barY = math.floor(bottom - size.h * k - HEAD_GAP - 5)
+          -- centro do desenho (sprites grandes passam do sqm para a esquerda)
+          cx = tileX + (32 - dx + wx - size.e / 2 + POKE_OFFSET_X) * k
+        end
         place(t.name, cx, barY - POKE_NAME_UP, cal.rect)
         place(t.line, cx, barY - POKE_CHIPS_UP, cal.rect)
         placeBar(t, cx, barY, cal.rect, creature:getHealthPercent())
