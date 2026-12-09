@@ -29,7 +29,7 @@ jobs:
   windows:
     name: Windows (.exe)
     if: inputs.alvo == 'windows' || inputs.alvo == 'os-dois' || inputs.alvo == 'todos'
-    runs-on: windows-2025-vs2026
+    runs-on: windows-2025 # VS 2022: o MSVC novo da imagem vs2026 quebrou o openal-soft do vcpkg (C3889 em alc.cpp)
     env:
       VCPKG_BINARY_SOURCES: "clear;files,${{ github.workspace }}\\vcpkg-cache,readwrite"
     steps:
