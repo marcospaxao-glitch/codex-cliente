@@ -44,29 +44,38 @@ UpOffBtnRed < UpOffBtn
     image-source: /modules/game_pokemonmanager/v2/st_btn_red_on
     color: #ffffff
 
-UpOffCard < UIWidget
-  height: 88
+UpOffAba < UpOffBtn
+  height: 28
+  $on:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_gold
+    color: #1a1400
+
+UpOffSlot < UIWidget
+  size: 156 86
   focusable: false
   background-color: #00000000
   image-source: /modules/game_pokemonmanager/v2/st_topo
   image-border: 12
+
+  $hover:
+    image-source: /modules/game_pokemonmanager/v2/st_card_on
 
   $on:
     image-source: /modules/game_pokemonmanager/v2/st_card_on
 
   UIWidget
     id: retrato
-    size: 54 54
+    size: 56 56
     anchors.left: parent.left
-    anchors.verticalCenter: parent.verticalCenter
-    margin-left: 8
+    anchors.top: parent.top
+    margin: 8 0 0 7
     image-source: /modules/game_pokemonmanager/v2/st_campo
     image-border: 8
     phantom: true
 
   UIWidget
     id: poke
-    size: 46 46
+    size: 50 50
     anchors.centerIn: retrato
     phantom: true
 
@@ -74,90 +83,121 @@ UpOffCard < UIWidget
     id: nome
     anchors.top: parent.top
     anchors.left: retrato.right
-    margin-top: 10
-    margin-left: 10
+    anchors.right: parent.right
+    margin: 9 6 0 6
     font: verdana-11px-antialised
     color: #ffd84a
-    text-auto-resize: true
+    text-auto-resize: false
+    height: 14
     phantom: true
 
   Label
-    id: nivel
-    anchors.verticalCenter: nome.verticalCenter
-    anchors.left: nome.right
-    margin-left: 8
+    id: linha1
+    anchors.top: nome.bottom
+    anchors.left: nome.left
+    anchors.right: parent.right
+    margin: 4 6 0 0
     font: verdana-11px-antialised
-    color: #1a1400
-    background-color: #f2c400
-    padding: 1 5 1 5
-    text-auto-resize: true
+    color: #9fb3cf
+    height: 14
     phantom: true
 
   Label
-    id: tipos
-    anchors.verticalCenter: nome.verticalCenter
-    anchors.left: nivel.right
-    margin-left: 8
+    id: linha2
+    anchors.top: linha1.bottom
+    anchors.left: nome.left
+    anchors.right: parent.right
+    margin: 4 6 0 0
+    font: verdana-11px-antialised
+    color: #c9a74a
+    height: 14
+    phantom: true
+
+  Label
+    id: linha3
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 0 7 7 8
+    font: verdana-11px-antialised
+    color: #c8d6ee
+    height: 14
+    phantom: true
+
+  Label
+    id: vazio
+    anchors.centerIn: parent
     font: verdana-11px-antialised
     color: #6f86a8
     text-auto-resize: true
     phantom: true
 
+  UpOffBtnRed
+    id: remover
+    text: x
+    size: 18 18
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin: 5 5 0 0
+
+UpOffOpcao < UIWidget
+  size: 110 84
+  focusable: false
+  background-color: #00000000
+  image-source: /modules/game_pokemonmanager/v2/st_topo
+  image-border: 12
+
+  $hover !disabled:
+    image-source: /modules/game_pokemonmanager/v2/st_card_on
+
+  $on:
+    image-source: /modules/game_pokemonmanager/v2/st_card_on
+
+  $disabled:
+    opacity: 0.45
+
+  UIWidget
+    id: poke
+    size: 46 46
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 4
+    phantom: true
+
   Label
-    id: info
+    id: nome
+    anchors.top: poke.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 1 4 0 4
+    font: verdana-11px-antialised
+    color: #ffd84a
+    text-align: center
+    height: 14
+    phantom: true
+
+  Label
+    id: sub
     anchors.top: nome.bottom
-    anchors.left: nome.left
-    anchors.right: botao.left
-    margin-top: 7
-    margin-right: 8
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 1 4 0 4
     font: verdana-11px-antialised
     color: #9fb3cf
-    text-auto-resize: false
+    text-align: center
     height: 14
     phantom: true
 
-  Label
-    id: extra
-    anchors.top: info.bottom
-    anchors.left: nome.left
-    anchors.right: botao.left
-    margin-top: 4
-    margin-right: 8
-    font: verdana-11px-antialised
-    color: #c9a74a
-    text-auto-resize: false
-    height: 14
-    phantom: true
-
-  UpOffBtn
-    id: botao
-    text: Escolher
-    width: 96
-    anchors.right: parent.right
-    anchors.verticalCenter: parent.verticalCenter
-    margin-right: 12
-
-UpOffAba < UpOffBtn
-  height: 28
-  $on:
-    image-source: /modules/game_pokemonmanager/v2/st_btn_gold
-    color: #1a1400
-
-UpOffAlvo < UIWidget
-  height: 20
-  focusable: true
+UpOffSecao < Label
   font: verdana-11px-antialised
-  color: #c8d6ee
-  text-align: left
-  text-offset: 6 0
-  background-color: #00000000
+  color: #ffd84a
+  height: 14
 
-  $hover:
-    background-color: #ffffff14
-
-  $on:
-    background-color: #f2c40040
-    color: #ffd84a
+UpOffLinhaSlots < Panel
+  height: 86
+  layout:
+    type: horizontalBox
+    spacing: 6
 
 UIWindow
   id: upoffWindow
@@ -257,17 +297,6 @@ UIWindow
     margin: 8 14 0 3
     @onClick: modules.game_upoff.mudarAba('caca')
 
-  Label
-    id: dica
-    anchors.top: abaTreino.bottom
-    anchors.left: parent.left
-    anchors.right: parent.right
-    margin: 8 18 0 18
-    font: verdana-11px-antialised
-    color: #6f86a8
-    text-wrap: true
-    text-auto-resize: true
-
   UIWidget
     id: resultado
     anchors.top: linha.bottom
@@ -291,11 +320,11 @@ UIWindow
 
   UIWidget
     id: aguardando
-    anchors.top: dica.bottom
+    anchors.top: abaTreino.bottom
     anchors.left: parent.left
     anchors.right: parent.right
     margin: 8 14 0 14
-    height: 56
+    height: 0
     background-color: #00000000
     image-source: /modules/game_pokemonmanager/v2/st_card_on
     image-border: 12
@@ -316,86 +345,61 @@ UIWindow
     UpOffBtnRed
       id: cancelar
       text: Cancelar
-      width: 90
+      width: 110
       anchors.right: parent.right
       anchors.verticalCenter: parent.verticalCenter
       margin-right: 12
       @onClick: modules.game_upoff.cancelar()
 
-  UIWidget
-    id: alvoPainel
+  UpOffSecao
+    id: tituloAlvos
+    text: Alvos (o tempo e dividido entre eles)
     anchors.top: aguardando.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin: 8 14 0 14
-    height: 156
+    margin: 10 16 0 16
+
+  UpOffLinhaSlots
+    id: slotsAlvos
+    anchors.top: tituloAlvos.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 5 14 0 14
+
+  UpOffSecao
+    id: tituloEquipe
+    text: Sua equipe
+    anchors.top: slotsAlvos.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 10 16 0 16
+
+  UpOffLinhaSlots
+    id: slotsEquipe
+    anchors.top: tituloEquipe.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 5 14 0 14
+
+  UIWidget
+    id: infoPainel
+    anchors.top: slotsEquipe.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: rodape.top
+    margin: 10 14 8 14
     background-color: #00000000
     image-source: /modules/game_pokemonmanager/v2/st_campo
     image-border: 8
 
-    TextEdit
-      id: busca
-      anchors.top: parent.top
-      anchors.left: parent.left
-      margin: 8 0 0 8
-      size: 180 22
-      font: verdana-11px-antialised
-      placeholder: Buscar Pokemon...
-      @onTextChange: modules.game_upoff.filtrarAlvos()
-
-    VerticalScrollBar
-      id: alvosBarra
-      anchors.top: busca.bottom
-      anchors.bottom: parent.bottom
-      anchors.left: busca.right
-      margin: 4 0 8 0
-      step: 20
-      pixels-scroll: true
-
-    ScrollablePanel
-      id: alvos
-      anchors.top: busca.bottom
-      anchors.left: busca.left
-      anchors.right: alvosBarra.left
-      anchors.bottom: parent.bottom
-      margin: 4 0 8 0
-      vertical-scrollbar: alvosBarra
-      layout:
-        type: verticalBox
-
     Label
       id: previsao
-      anchors.top: parent.top
-      anchors.left: alvosBarra.right
-      anchors.right: parent.right
-      anchors.bottom: parent.bottom
-      margin: 8 10 8 12
+      anchors.fill: parent
+      margin: 9 12 9 12
       font: verdana-11px-antialised
       color: #c8d6ee
       text-wrap: true
       text-align: topLeft
-      text: Escolha o Pokemon que a equipe vai cacar.
-
-  VerticalScrollBar
-    id: listaBarra
-    anchors.top: lista.top
-    anchors.bottom: lista.bottom
-    anchors.right: parent.right
-    margin-right: 14
-    step: 92
-    pixels-scroll: true
-
-  ScrollablePanel
-    id: lista
-    anchors.top: alvoPainel.bottom
-    anchors.left: parent.left
-    anchors.right: listaBarra.left
-    anchors.bottom: rodape.top
-    margin: 8 4 8 14
-    vertical-scrollbar: listaBarra
-    layout:
-      type: verticalBox
-      spacing: 4
 
   UIWidget
     id: rodape
@@ -428,3 +432,68 @@ UIWindow
       anchors.verticalCenter: parent.verticalCenter
       margin-right: 14
       @onClick: modules.game_upoff.comecar()
+
+  UIWidget
+    id: seletor
+    anchors.top: abaTreino.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 8 10 10 10
+    background-color: #0b1626
+    image-source: /modules/game_pokemonmanager/v2/st_card
+    image-border: 12
+    visible: false
+
+    Label
+      id: seletorTitulo
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: voltar.left
+      margin: 14 0 0 14
+      font: verdana-11px-antialised
+      color: #ffd84a
+      height: 14
+
+    UpOffBtn
+      id: voltar
+      text: Voltar
+      width: 80
+      anchors.top: parent.top
+      anchors.right: parent.right
+      margin: 8 10 0 0
+      @onClick: modules.game_upoff.fecharSeletor()
+
+    TextEdit
+      id: busca
+      anchors.top: voltar.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 8 12 0 12
+      height: 22
+      font: verdana-11px-antialised
+      placeholder: Buscar Pokemon...
+      @onTextChange: modules.game_upoff.filtrarSeletor()
+
+    VerticalScrollBar
+      id: gradeBarra
+      anchors.top: busca.bottom
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      margin: 8 10 12 0
+      step: 88
+      pixels-scroll: true
+
+    ScrollablePanel
+      id: grade
+      anchors.top: busca.bottom
+      anchors.left: parent.left
+      anchors.right: gradeBarra.left
+      anchors.bottom: parent.bottom
+      margin: 8 4 12 12
+      vertical-scrollbar: gradeBarra
+      layout:
+        type: grid
+        cell-size: 110 84
+        cell-spacing: 4
+        flow: true
