@@ -13,6 +13,14 @@ UpOffBtn < UIButton
     image-source: /modules/game_pokemonmanager/v2/st_btn_blue_on
     color: #ffffff
 
+  $on:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_gold
+    color: #1a1400
+
+  $hover on !disabled:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_gold_on
+    color: #000000
+
   $disabled:
     image-source: /modules/game_pokemonmanager/v2/st_btn_off
     color: #8b9ab3
@@ -37,7 +45,7 @@ UpOffBtnRed < UpOffBtn
     color: #ffffff
 
 UpOffCard < UIWidget
-  height: 70
+  height: 88
   focusable: false
   background-color: #00000000
   image-source: /modules/game_pokemonmanager/v2/st_topo
@@ -66,7 +74,7 @@ UpOffCard < UIWidget
     id: nome
     anchors.top: parent.top
     anchors.left: retrato.right
-    margin-top: 12
+    margin-top: 10
     margin-left: 10
     font: verdana-11px-antialised
     color: #ffd84a
@@ -86,11 +94,21 @@ UpOffCard < UIWidget
     phantom: true
 
   Label
+    id: tipos
+    anchors.verticalCenter: nome.verticalCenter
+    anchors.left: nivel.right
+    margin-left: 8
+    font: verdana-11px-antialised
+    color: #6f86a8
+    text-auto-resize: true
+    phantom: true
+
+  Label
     id: info
     anchors.top: nome.bottom
     anchors.left: nome.left
     anchors.right: botao.left
-    margin-top: 8
+    margin-top: 7
     margin-right: 8
     font: verdana-11px-antialised
     color: #9fb3cf
@@ -98,9 +116,22 @@ UpOffCard < UIWidget
     height: 14
     phantom: true
 
-  UpOffBtnGold
+  Label
+    id: loot
+    anchors.top: info.bottom
+    anchors.left: nome.left
+    anchors.right: botao.left
+    margin-top: 4
+    margin-right: 8
+    font: verdana-11px-antialised
+    color: #c9a74a
+    text-auto-resize: false
+    height: 14
+    phantom: true
+
+  UpOffBtn
     id: botao
-    text: Treinar
+    text: Escolher
     width: 96
     anchors.right: parent.right
     anchors.verticalCenter: parent.verticalCenter
@@ -108,7 +139,7 @@ UpOffCard < UIWidget
 
 UIWindow
   id: upoffWindow
-  size: 470 520
+  size: 490 590
   anchors.centerIn: parent
   focusable: true
   visible: false
@@ -196,7 +227,7 @@ UIWindow
     color: #6f86a8
     text-wrap: true
     text-auto-resize: true
-    text: Escolha um Pokemon e deslogue a ate 2 sqm da maquina em ate 5 minutos. Ao voltar, ele ganha exp pelo tempo que ficou fora (ate o limite do dia).
+    text: Escolha os Pokemon e deslogue a ate 2 sqm da maquina em ate 5 minutos. Eles dividem a exp e cada um traz itens do proprio loot. Level maximo vai so pelo loot.
 
   UIWidget
     id: resultado
@@ -258,7 +289,7 @@ UIWindow
     anchors.bottom: lista.bottom
     anchors.right: parent.right
     margin-right: 14
-    step: 74
+    step: 92
     pixels-scroll: true
 
   ScrollablePanel
@@ -266,9 +297,41 @@ UIWindow
     anchors.top: aguardando.bottom
     anchors.left: parent.left
     anchors.right: listaBarra.left
-    anchors.bottom: parent.bottom
-    margin: 10 4 14 14
+    anchors.bottom: rodape.top
+    margin: 10 4 8 14
     vertical-scrollbar: listaBarra
     layout:
       type: verticalBox
       spacing: 4
+
+  UIWidget
+    id: rodape
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 0 14 14 14
+    height: 62
+    background-color: #00000000
+    image-source: /modules/game_pokemonmanager/v2/st_campo
+    image-border: 8
+
+    Label
+      id: combo
+      anchors.left: parent.left
+      anchors.right: comecar.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 14
+      margin-right: 10
+      font: verdana-11px-antialised
+      color: #9fb3cf
+      text-wrap: true
+      text-auto-resize: true
+
+    UpOffBtnGold
+      id: comecar
+      text: Treinar
+      width: 120
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 14
+      @onClick: modules.game_upoff.comecar()
