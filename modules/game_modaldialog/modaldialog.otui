@@ -1,21 +1,36 @@
 ChoiceListLabel < Label
-  font: verdana-11px-monochrome
-  background-color: alpha
-  text-offset: 2 0
+  height: 24
+  font: verdana-11px-antialised
+  color: #dce8f5
+  text-offset: 8 0
+  text-align: left
   focusable: true
+  background-color: #00000000
+  image-source: /modules/game_pokemonmanager/v2/st_btn_blue
+  image-border: 9
+  margin-bottom: 3
+
+  $hover !focus:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_blue_on
+    color: #ffffff
 
   $focus:
-    background-color: #00000055
-    color: #ffffff
+    image-source: /modules/game_pokemonmanager/v2/st_btn_gold
+    color: #1a1400
 
 ChoiceList < TextList
   id: choiceList
   vertical-scrollbar: choiceScrollBar
-  anchors.fill: parent
+  anchors.left: parent.left
+  anchors.right: parent.right
   anchors.top: prev.bottom
   anchors.bottom: next.top
-  margin-top: 4
+  margin-top: 8
   margin-bottom: 10
+  margin-right: 14
+  padding: 2
+  background-color: #00000000
+  border-width: 0
   focusable: false
   visible: false
 
@@ -23,49 +38,89 @@ ChoiceScrollBar < VerticalScrollBar
   id: choiceScrollBar
   anchors.top: choiceList.top
   anchors.bottom: choiceList.bottom
-  anchors.right: choiceList.right
-  step: 14
+  anchors.left: choiceList.right
+  margin-left: 2
+  step: 27
   pixels-scroll: true
   visible: false
 
-ModalButton < Button
+ModalButton < UIButton
+  height: 26
+  font: verdana-11px-antialised
+  color: #e8f0ff
   text-auto-resize: true
-  margin-top: 2
-  margin-bottom: 2
-  margin-left: 2
+  padding: 0 14 0 14
+  margin-left: 6
+  background-color: #00000000
+  border-width: 0
+  image-source: /modules/game_pokemonmanager/v2/st_btn_blue
+  image-border: 9
 
-  $pressed:
-    text-offset: 0 0
+  $hover:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_blue_on
+    color: #ffffff
 
-ModalDialog < MainWindow
+  $first:
+    color: #1a1400
+    image-source: /modules/game_pokemonmanager/v2/st_btn_gold
+
+  $first hover:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_gold_on
+    color: #000000
+
+ModalDialog < UIWindow
   id: modalDialog
-  size: 280 97
-  &minimumWidth: 200
+  size: 300 104
+  anchors.centerIn: parent
+  focusable: true
+  background-color: #00000000
+  border-width: 0
+  image-source: /modules/game_pokemonmanager/v2/st_card
+  image-border: 12
+  padding: 52 16 14 16
+  &minimumWidth: 260
   &maximumWidth: 600
   &minimumChoices: 4
-  &maximumChoices: 10
+  &maximumChoices: 8
+
+  Label
+    id: titleLabel
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: -40
+    font: sans-bold-16px
+    color: #ffd84a
+    text-auto-resize: true
+    phantom: true
+
+  UIWidget
+    id: headerLine
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: -10
+    height: 1
+    background-color: #f2c40055
+    phantom: true
 
   Label
     id: messageLabel
     anchors.top: parent.top
     anchors.left: parent.left
+    font: verdana-11px-antialised
+    color: #dce8f5
     text-align: left
     text-auto-resize: true
     text-wrap: true
 
   ChoiceList
 
-  HorizontalSeparator
-    anchors.left: parent.left
-    anchors.right: parent.right
-    anchors.bottom: next.top
-
   Panel
     id: buttonsPanel
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: parent.bottom
-    height: 24
+    height: 26
     layout: horizontalBox
       align-right: true
 

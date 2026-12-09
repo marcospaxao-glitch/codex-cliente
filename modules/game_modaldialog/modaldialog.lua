@@ -37,7 +37,9 @@ function onModalDialog(id, title, message, buttons, enterButton, escapeButton, c
   local choiceScrollbar = modalDialog:getChildById('choiceScrollBar')
   local buttonsPanel = modalDialog:getChildById('buttonsPanel')
 
-  modalDialog:setText(title)
+  -- CODEX: titulo no cabecalho (padrao Manager)
+  local titleLabel = modalDialog:getChildById('titleLabel')
+  if titleLabel then titleLabel:setText(title) else modalDialog:setText(title) end
   messageLabel:setText(message)
 
   local labelHeight
@@ -79,8 +81,9 @@ function onModalDialog(id, title, message, buttons, enterButton, escapeButton, c
     choiceList:setVisible(true)
     choiceScrollbar:setVisible(true)
 
-    additionalHeight = math.min(modalDialog.maximumChoices, math.max(modalDialog.minimumChoices, #choices)) * labelHeight
-    additionalHeight = additionalHeight + choiceList:getPaddingTop() + choiceList:getPaddingBottom()
+    -- CODEX: cada opcao e um cartao (altura + 3 de espaco) e a lista tem margem em cima/embaixo
+    additionalHeight = math.min(modalDialog.maximumChoices, math.max(modalDialog.minimumChoices, #choices)) * (labelHeight + 3)
+    additionalHeight = additionalHeight + choiceList:getPaddingTop() + choiceList:getPaddingBottom() + 18
   end
 
   local horizontalPadding = modalDialog:getPaddingLeft() + modalDialog:getPaddingRight()

@@ -1,0 +1,10 @@
+Module
+  name: game_upoff
+  description: Maquina de Treino (UP off) - janela no padrao do Manager
+  author: Codex
+  autoload: true
+  autoload-priority: 1007
+  scripts: [ upoff ]
+  sandboxed: true
+  @onLoad: init()
+  @onUnload: terminate()
