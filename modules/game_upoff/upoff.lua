@@ -2,12 +2,12 @@
 -- CODEX - MAQUINA DE TREINO (UP off) - opcode 140
 -- Duas abas: TREINO (exp, ate 3 Pokemon) e CACA (loot de um alvo, ate 3 Pokemon).
 -- Servidor (data/lib/core/codexupoff.lua) manda:
---   J|abrir|treinoRest|treinoLim|premium|bonus|prazo|maxPokes|treinoMask|cacaRest|cacaLim|cacaMask|alvoCod|alvoNome|versaoAlvos|div|lista
+--   J|abrir|treinoRest|treinoLim|premium|bonus|prazo|maxPokes|treinoMask|cacaRest|cacaLim|cacaMask|alvos(,)|nomes(,)|versaoAlvos|div|lista|maxAlvos
 --     lista = slot:nome:lv:max:ganhoSozinho:novoLvSozinho:tipos(,);...
 --   C|parte|total|versao|cod:nome:nMin:nMax:tipos;...       (lista de alvos)
---   P|alvoCod|ok|pct|forca|precisa|abatesHora|seg|abates|exp|nome~atk~def;...|item~pct;...  (previsao)
+--   P|chave|okGeral|seg|abatesTotal|exp|cod~ok~pct~forca~precisa~porHora~abates~nome/atk/def,..~item/pct,..;...  (previsao)
 --   R|texto do resultado
--- Cliente manda: TREINAR|slots  CACAR|slots|alvo  CANCELAR|treino/caca  ALVOS  PREVER|slots|alvo
+-- Cliente manda: TREINAR|slots  CACAR|slots|alvos  CANCELAR|treino/caca  ALVOS  PREVER|slots|alvos
 -- ============================================================
 local OPCODE = 140
 local janela = nil
@@ -18,7 +18,12 @@ local prazoFim = 0
 local aba = 'treino'
 local escolha = {treino = {}, caca = {}}   -- [aba][slot] = true
 local alvos = {lista = {}, versao = -1, partes = {}, pedido = false}
-local alvoAtual = nil      -- cod (number)
+local alvosSel = {}       -- codigos escolhidos (ate maxAlvos), na ordem
+local function chaveAlvos() return table.concat(alvosSel, ',') end
+local function alvoEscolhido(cod)
+  for _, c in ipairs(alvosSel) do if c == cod then return true end end
+  return false
+end
 local previsao = nil       -- ultima previsao do servidor
 
 local NOMES_TIPO = {
@@ -102,21 +107,21 @@ function comecar()
     if #escolhidos('treino') == 0 then return end
     send('TREINAR|' .. slotsTxt('treino'))
   else
-    if #escolhidos('caca') == 0 or not alvoAtual then return end
-    send('CACAR|' .. slotsTxt('caca') .. '|' .. alvoAtual)
+    if #escolhidos('caca') == 0 or #alvosSel == 0 then return end
+    send('CACAR|' .. slotsTxt('caca') .. '|' .. chaveAlvos())
   end
 end
 
 -- pede a previsao da caca (com um pequeno atraso para nao mandar a cada clique)
 local function pedirPrevisao()
   if eventoPrever then removeEvent(eventoPrever) eventoPrever = nil end
-  if not alvoAtual or #escolhidos('caca') == 0 then
+  if #alvosSel == 0 or #escolhidos('caca') == 0 then
     previsao = nil
     return
   end
   eventoPrever = scheduleEvent(function()
     eventoPrever = nil
-    send('PREVER|' .. slotsTxt('caca') .. '|' .. alvoAtual)
+    send('PREVER|' .. slotsTxt('caca') .. '|' .. chaveAlvos())
   end, 250)
 end
 
@@ -150,40 +155,54 @@ local function atualizarPrazo()
   end
 end
 
+local function previsaoValida()
+  return previsao and previsao.chave == chaveAlvos() and #alvosSel > 0
+end
+
 local function textoPrevisao()
   local w = janela:recursiveGetChildById('previsao')
-  local a = alvoAtual and alvoPorCod(alvoAtual)
-  if not a then
+  if #alvosSel == 0 then
     w:setColor('#9fb3cf')
-    w:setText('Escolha na lista o Pokemon que a equipe vai cacar.\n\nA forca da equipe (level e vantagem de tipo) precisa chegar a 100% do alvo.')
+    w:setText('Escolha na lista ate ' .. (dados and dados.maxAlvos or 3) .. ' Pokemon para cacar (o tempo e dividido entre eles).\n\nA forca da equipe (level e vantagem de tipo) precisa chegar a 100% de cada alvo.')
     return
   end
-  local linhas = {a.nome .. '  (Lv ' .. a.nMin .. '-' .. a.nMax .. ', ' .. nomesTipos(a.tipos) .. ')'}
-  if #escolhidos('caca') == 0 then
-    linhas[#linhas + 1] = '\nEscolha os Pokemon da equipe abaixo.'
+  local linhas = {}
+  if #escolhidos('caca') == 0 or not previsaoValida() then
+    for _, cod in ipairs(alvosSel) do
+      local a = alvoPorCod(cod)
+      if a then linhas[#linhas + 1] = a.nome .. '  (Lv ' .. a.nMin .. '-' .. a.nMax .. ', ' .. nomesTipos(a.tipos) .. ')' end
+    end
+    linhas[#linhas + 1] = #escolhidos('caca') == 0 and '\nEscolha os Pokemon da equipe abaixo.' or '\nCalculando...'
     w:setColor('#c8d6ee')
-  elseif not previsao or previsao.cod ~= alvoAtual then
-    linhas[#linhas + 1] = '\nCalculando...'
-    w:setColor('#c8d6ee')
-  else
-    local p = previsao
-    linhas[#linhas + 1] = 'Forca da equipe: ' .. p.pct .. '%  (' .. p.forca .. ' de ' .. p.precisa .. ')'
-    if p.ok then
-      w:setColor('#c8d6ee')
-      linhas[#linhas + 1] = '~' .. p.porHora .. ' abates/h  -  ' .. horas(p.seg) .. ' = ~' .. p.abates .. ' abates'
-      linhas[#linhas + 1] = 'Exp: ~' .. fmt(p.exp) .. ' por Pokemon'
+    w:setText(table.concat(linhas, '\n'))
+    return
+  end
+  local p = previsao
+  w:setColor(p.ok and '#c8d6ee' or '#ff8a80')
+  for _, al in ipairs(p.alvos) do
+    local a = alvoPorCod(al.cod)
+    local nome = a and a.nome or '?'
+    if al.ok then
+      linhas[#linhas + 1] = nome .. ': forca ' .. al.pct .. '%, ~' .. al.abates .. ' abates'
     else
-      w:setColor('#ff8a80')
-      linhas[#linhas + 1] = 'Equipe fraca: precisa de 100%. Use Pokemon mais fortes ou com vantagem de tipo.'
+      linhas[#linhas + 1] = nome .. ': forca ' .. al.pct .. '% (FRACA, precisa de 100%)'
     end
-    if #p.loot > 0 then
+    if #al.loot > 0 then
       local l = {}
-      for _, it in ipairs(p.loot) do l[#l + 1] = it.nome .. ' ' .. it.pct .. '%' end
-      linhas[#linhas + 1] = 'Loot: ' .. table.concat(l, ', ')
+      for i, it in ipairs(al.loot) do
+        if i > 4 then break end
+        l[#l + 1] = it.nome .. ' ' .. it.pct .. '%'
+      end
+      linhas[#linhas + 1] = '   ' .. table.concat(l, ', ')
     end
+  end
+  if p.ok then
+    linhas[#linhas + 1] = horas(p.seg) .. ': ~' .. p.abates .. ' abates, ~' .. fmt(p.exp) .. ' exp por Pokemon'
   end
   w:setText(table.concat(linhas, '\n'))
 end
+
+local renderCards
 
 -- ---------------- lista de alvos ----------------
 function filtrarAlvos()
@@ -199,12 +218,19 @@ function filtrarAlvos()
       local w = g_ui.createWidget('UpOffAlvo', painel)
       w:setText(a.nome .. '  ' .. a.nMin .. '-' .. a.nMax)
       w:setTooltip(a.nome .. ' (Lv ' .. a.nMin .. '-' .. a.nMax .. ', ' .. nomesTipos(a.tipos) .. ')')
-      w:setOn(a.cod == alvoAtual)
+      w:setOn(alvoEscolhido(a.cod))
       w.onClick = function()
         if abaArmada('caca') then return end
-        alvoAtual = a.cod
+        if alvoEscolhido(a.cod) then
+          for i, c in ipairs(alvosSel) do if c == a.cod then table.remove(alvosSel, i) break end end
+        elseif #alvosSel < (dados and dados.maxAlvos or 3) then
+          alvosSel[#alvosSel + 1] = a.cod
+        else
+          return
+        end
         previsao = nil
-        for _, c in ipairs(painel:getChildren()) do c:setOn(c == w) end
+        w:setOn(alvoEscolhido(a.cod))
+        renderCards()
         pedirPrevisao()
         textoPrevisao()
         renderRodape()
@@ -218,7 +244,7 @@ function filtrarAlvos()
 end
 
 -- ---------------- cartoes ----------------
-local function renderCards()
+renderCards = function()
   local lista = janela:getChildById('lista')
   local trav = abaArmada(aba)
   local rest = aba == 'treino' and dados.restante or dados.cacaRestante
@@ -227,8 +253,14 @@ local function renderCards()
   local sobem = 0
   for _, p in ipairs(sel) do if p.lv < p.max then sobem = sobem + 1 end end
   local det = {}
-  if aba == 'caca' and previsao and previsao.cod == alvoAtual then
-    for _, d in ipairs(previsao.detalhe) do det[d.nome] = d end
+  if aba == 'caca' and previsaoValida() then
+    for _, al in ipairs(previsao.alvos) do
+      local a = alvoPorCod(al.cod)
+      for _, d in ipairs(al.detalhe) do
+        det[d.nome] = det[d.nome] or {}
+        table.insert(det[d.nome], (a and a.nome or '?') .. ' ' .. mult(d.atk) .. '/' .. mult(d.def))
+      end
+    end
   end
   for _, c in ipairs(lista:getChildren()) do
     local p = c.poke
@@ -265,9 +297,10 @@ local function renderCards()
       else
         info:setText(maximo and 'Level maximo (so ganha loot)' or 'Ganha um pouco de exp por abate')
         local d = det[p.nome]
-        if d then
-          extra:setText('Contra o alvo: causa ' .. mult(d.atk) .. ' de dano, recebe ' .. mult(d.def))
-        elseif alvoAtual and on then
+        if d and on then
+          extra:setText('Causa/recebe: ' .. table.concat(d, ', '))
+          extra:setTooltip('Dano que causa / dano que recebe de cada alvo (vantagem de tipo)')
+        elseif #alvosSel > 0 and on then
           extra:setText('')
         else
           extra:setText('Tipo: ' .. nomesTipos(p.tipos))
@@ -295,17 +328,21 @@ function renderRodape()
     bt:setText(#sel > 0 and ('Treinar (' .. #sel .. '/' .. dados.maxPokes .. ')') or 'Treinar')
     bt:setEnabled(not jaArmada and #sel > 0 and dados.restante >= 600)
   else
-    local a = alvoAtual and alvoPorCod(alvoAtual)
-    if not a then
-      combo:setText('Escolha o alvo na lista e ate ' .. dados.maxPokes .. ' Pokemon.')
-    elseif previsao and previsao.cod == alvoAtual and #sel > 0 then
+    local nomes = {}
+    for _, cod in ipairs(alvosSel) do
+      local a = alvoPorCod(cod)
+      if a then nomes[#nomes + 1] = a.nome end
+    end
+    if #nomes == 0 then
+      combo:setText('Escolha ate ' .. dados.maxAlvos .. ' alvos na lista e ate ' .. dados.maxPokes .. ' Pokemon.')
+    elseif previsaoValida() and #sel > 0 then
       combo:setColor(previsao.ok and '#ffd84a' or '#ff8a80')
-      combo:setText(a.nome .. ': forca ' .. previsao.pct .. '%' .. (previsao.ok and (', ~' .. previsao.abates .. ' abates') or ' (precisa de 100%)'))
+      combo:setText(table.concat(nomes, ', ') .. (previsao.ok and (': ~' .. previsao.abates .. ' abates') or ': equipe fraca para algum alvo'))
     else
-      combo:setText('Alvo: ' .. a.nome .. '. Escolhidos ' .. #sel .. ' de ' .. dados.maxPokes .. '.')
+      combo:setText('Alvos: ' .. table.concat(nomes, ', ') .. '. Pokemon: ' .. #sel .. ' de ' .. dados.maxPokes .. '.')
     end
     bt:setText(#sel > 0 and ('Cacar (' .. #sel .. '/' .. dados.maxPokes .. ')') or 'Cacar')
-    bt:setEnabled(not jaArmada and #sel > 0 and a ~= nil and previsao ~= nil and previsao.cod == alvoAtual and previsao.ok
+    bt:setEnabled(not jaArmada and #sel > 0 and #nomes > 0 and previsaoValida() and previsao.ok
       and dados.cacaRestante >= 600)
   end
   rodape:setVisible(not jaArmada)
@@ -443,18 +480,21 @@ local function onOpcode(protocol, opcode, buffer)
     return
   end
   if f[1] == 'P' then
-    local cod = tonumber(f[2])
-    if cod ~= alvoAtual then return end
-    previsao = {cod = cod, ok = f[3] == '1', pct = tonumber(f[4]) or 0, forca = tonumber(f[5]) or 0, precisa = tonumber(f[6]) or 0,
-      porHora = tonumber(f[7]) or 0, seg = tonumber(f[8]) or 0, abates = tonumber(f[9]) or 0, exp = tonumber(f[10]) or 0,
-      detalhe = {}, loot = {}}
-    for item in (f[11] or ''):gmatch('[^;]+') do
+    if (f[2] or '') ~= chaveAlvos() then return end
+    previsao = {chave = f[2], ok = f[3] == '1', seg = tonumber(f[4]) or 0, abates = tonumber(f[5]) or 0, exp = tonumber(f[6]) or 0, alvos = {}}
+    for item in (f[7] or ''):gmatch('[^;]+') do
       local c = split(item, '~')
-      previsao.detalhe[#previsao.detalhe + 1] = {nome = c[1] or '?', atk = tonumber(c[2]) or 1, def = tonumber(c[3]) or 1}
-    end
-    for item in (f[12] or ''):gmatch('[^;]+') do
-      local c = split(item, '~')
-      previsao.loot[#previsao.loot + 1] = {nome = c[1] or '?', pct = c[2] or '0'}
+      local al = {cod = tonumber(c[1]), ok = c[2] == '1', pct = tonumber(c[3]) or 0, forca = tonumber(c[4]) or 0,
+        precisa = tonumber(c[5]) or 0, porHora = tonumber(c[6]) or 0, abates = tonumber(c[7]) or 0, detalhe = {}, loot = {}}
+      for _, d in ipairs(split(c[8], ',')) do
+        local x = split(d, '/')
+        al.detalhe[#al.detalhe + 1] = {nome = x[1] or '?', atk = tonumber(x[2]) or 1, def = tonumber(x[3]) or 1}
+      end
+      for _, d in ipairs(split(c[9], ',')) do
+        local x = split(d, '/')
+        al.loot[#al.loot + 1] = {nome = x[1] or '?', pct = x[2] or '0'}
+      end
+      previsao.alvos[#previsao.alvos + 1] = al
     end
     if janela:isVisible() and aba == 'caca' then textoPrevisao() renderCards() renderRodape() end
     return
@@ -467,7 +507,8 @@ local function onOpcode(protocol, opcode, buffer)
   dados = {restante = tonumber(f[3]) or 0, limite = tonumber(f[4]) or 1, premium = f[5] == '1', bonus = tonumber(f[6]) or 0,
     prazo = tonumber(f[7]) or 0, maxPokes = tonumber(f[8]) or 3, tMask = tonumber(f[9]) or 0,
     cacaRestante = tonumber(f[10]) or 0, cacaLimite = tonumber(f[11]) or 1, cMask = tonumber(f[12]) or 0,
-    alvoCod = tonumber(f[13]) or 0, alvoNome = f[14] or '', versaoAlvos = tonumber(f[15]) or 0, div = div, pokes = {}}
+    alvosCod = f[13] or '', alvoNome = (f[14] or ''):gsub(',', ', '), versaoAlvos = tonumber(f[15]) or 0, div = div, pokes = {},
+    maxAlvos = tonumber(f[18]) or 3}
   prazoFim = g_clock.seconds() + dados.prazo
   for item in (f[17] or ''):gmatch('[^;]+') do
     local c = split(item, ':')
@@ -486,7 +527,10 @@ local function onOpcode(protocol, opcode, buffer)
   if dados.cMask > 0 then
     escolha.caca = {}
     for _, p in ipairs(dados.pokes) do if temBit(dados.cMask, p.slot) then escolha.caca[p.slot] = true end end
-    if dados.alvoCod > 0 then alvoAtual = dados.alvoCod end
+    if dados.alvosCod ~= '' then
+      alvosSel = {}
+      for n in dados.alvosCod:gmatch('%d+') do alvosSel[#alvosSel + 1] = tonumber(n) end
+    end
   end
   for _, a in ipairs({'treino', 'caca'}) do
     for slot in pairs(escolha[a]) do if not existe[slot] then escolha[a][slot] = nil end end
