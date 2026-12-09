@@ -117,7 +117,7 @@ UpOffCard < UIWidget
     phantom: true
 
   Label
-    id: loot
+    id: extra
     anchors.top: info.bottom
     anchors.left: nome.left
     anchors.right: botao.left
@@ -137,9 +137,31 @@ UpOffCard < UIWidget
     anchors.verticalCenter: parent.verticalCenter
     margin-right: 12
 
+UpOffAba < UpOffBtn
+  height: 28
+  $on:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_gold
+    color: #1a1400
+
+UpOffAlvo < UIWidget
+  height: 20
+  focusable: true
+  font: verdana-11px-antialised
+  color: #c8d6ee
+  text-align: left
+  text-offset: 6 0
+  background-color: #00000000
+
+  $hover:
+    background-color: #ffffff14
+
+  $on:
+    background-color: #f2c40040
+    color: #ffd84a
+
 UIWindow
   id: upoffWindow
-  size: 490 590
+  size: 520 640
   anchors.centerIn: parent
   focusable: true
   visible: false
@@ -217,17 +239,34 @@ UIWindow
       size: 150 14
       background-color: #2f8f2f
 
-  Label
-    id: dica
+  UpOffAba
+    id: abaTreino
+    text: Treino (exp)
     anchors.top: resumo.bottom
     anchors.left: parent.left
+    anchors.right: parent.horizontalCenter
+    margin: 8 3 0 14
+    @onClick: modules.game_upoff.mudarAba('treino')
+
+  UpOffAba
+    id: abaCaca
+    text: Caca (loot)
+    anchors.top: resumo.bottom
+    anchors.left: parent.horizontalCenter
     anchors.right: parent.right
-    margin: 10 18 0 18
+    margin: 8 14 0 3
+    @onClick: modules.game_upoff.mudarAba('caca')
+
+  Label
+    id: dica
+    anchors.top: abaTreino.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 8 18 0 18
     font: verdana-11px-antialised
     color: #6f86a8
     text-wrap: true
     text-auto-resize: true
-    text: Escolha os Pokemon e deslogue a ate 2 sqm da maquina em ate 5 minutos. Eles dividem a exp e cada um traz itens do proprio loot. Level maximo vai so pelo loot.
 
   UIWidget
     id: resultado
@@ -255,7 +294,7 @@ UIWindow
     anchors.top: dica.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin: 10 14 0 14
+    margin: 8 14 0 14
     height: 56
     background-color: #00000000
     image-source: /modules/game_pokemonmanager/v2/st_card_on
@@ -283,6 +322,60 @@ UIWindow
       margin-right: 12
       @onClick: modules.game_upoff.cancelar()
 
+  UIWidget
+    id: alvoPainel
+    anchors.top: aguardando.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 8 14 0 14
+    height: 156
+    background-color: #00000000
+    image-source: /modules/game_pokemonmanager/v2/st_campo
+    image-border: 8
+
+    TextEdit
+      id: busca
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin: 8 0 0 8
+      size: 180 22
+      font: verdana-11px-antialised
+      placeholder: Buscar Pokemon...
+      @onTextChange: modules.game_upoff.filtrarAlvos()
+
+    VerticalScrollBar
+      id: alvosBarra
+      anchors.top: busca.bottom
+      anchors.bottom: parent.bottom
+      anchors.left: busca.right
+      margin: 4 0 8 0
+      step: 20
+      pixels-scroll: true
+
+    ScrollablePanel
+      id: alvos
+      anchors.top: busca.bottom
+      anchors.left: busca.left
+      anchors.right: alvosBarra.left
+      anchors.bottom: parent.bottom
+      margin: 4 0 8 0
+      vertical-scrollbar: alvosBarra
+      layout:
+        type: verticalBox
+
+    Label
+      id: previsao
+      anchors.top: parent.top
+      anchors.left: alvosBarra.right
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin: 8 10 8 12
+      font: verdana-11px-antialised
+      color: #c8d6ee
+      text-wrap: true
+      text-align: topLeft
+      text: Escolha o Pokemon que a equipe vai cacar.
+
   VerticalScrollBar
     id: listaBarra
     anchors.top: lista.top
@@ -294,11 +387,11 @@ UIWindow
 
   ScrollablePanel
     id: lista
-    anchors.top: aguardando.bottom
+    anchors.top: alvoPainel.bottom
     anchors.left: parent.left
     anchors.right: listaBarra.left
     anchors.bottom: rodape.top
-    margin: 10 4 8 14
+    margin: 8 4 8 14
     vertical-scrollbar: listaBarra
     layout:
       type: verticalBox
