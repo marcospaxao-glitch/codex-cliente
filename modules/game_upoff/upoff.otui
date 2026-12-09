@@ -198,6 +198,27 @@ UIWindow
     text: Escolha um Pokemon e deslogue a ate 2 sqm da maquina em ate 5 minutos. Ao voltar, ele ganha exp pelo tempo que ficou fora (ate o limite do dia).
 
   UIWidget
+    id: resultado
+    anchors.top: linha.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 0 14 0 14
+    height: 0
+    background-color: #00000000
+    image-source: /modules/game_pokemonmanager/v2/st_card_on
+    image-border: 12
+    visible: false
+
+    Label
+      id: resultadoTexto
+      anchors.fill: parent
+      margin: 10 12 10 12
+      font: verdana-11px-antialised
+      color: #ffffff
+      text-wrap: true
+      text-align: topLeft
+
+  UIWidget
     id: aguardando
     anchors.top: dica.bottom
     anchors.left: parent.left

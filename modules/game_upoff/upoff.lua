@@ -102,7 +102,32 @@ end
 local function onOpcode(protocol, opcode, buffer)
   local f = {}
   for campo in (tostring(buffer or '') .. '|'):gmatch('(.-)|') do f[#f + 1] = campo end
+  if f[1] == 'R' then
+    -- resultado do treino ao logar: janela so com o resumo
+    local txt = tostring(buffer):sub(3)
+    if not dados then dados = {restante = 0, limite = 1, premium = false, bonus = 0, aguardando = 0, pokes = {}} end
+    janela:recursiveGetChildById('resultadoTexto'):setText(txt)
+    janela:getChildById('resultado'):setVisible(true)
+    janela:getChildById('resultado'):setHeight(76)
+    janela:getChildById('resultado'):setMarginTop(10)
+    janela:getChildById('lista'):setVisible(false)
+    janela:getChildById('listaBarra'):setVisible(false)
+    janela:getChildById('dica'):setVisible(false)
+    janela:getChildById('resumo'):setVisible(false)
+    janela:setHeight(150)
+    janela:show()
+    janela:raise()
+    return
+  end
   if f[1] ~= 'J' then return end
+  janela:getChildById('resultado'):setVisible(false)
+  janela:getChildById('resultado'):setHeight(0)
+  janela:getChildById('resultado'):setMarginTop(0)
+  janela:getChildById('lista'):setVisible(true)
+  janela:getChildById('listaBarra'):setVisible(true)
+  janela:getChildById('dica'):setVisible(true)
+  janela:getChildById('resumo'):setVisible(true)
+  janela:setHeight(520)
   dados = {restante = tonumber(f[3]) or 0, limite = tonumber(f[4]) or 1, premium = f[5] == '1', bonus = tonumber(f[6]) or 0,
     aguardando = tonumber(f[7]) or 0, pokes = {}}
   prazoFim = g_clock.seconds() + (tonumber(f[8]) or 0)
