@@ -1242,9 +1242,10 @@ local function buildTabs(tabs)
   W('contentPanel'):setMarginTop(showSub and 6 or 0)
   -- o conteudo tem altura fixa (a do PC); no celular a janela fica mais baixa
   -- e o conteudo rola pela barra da direita
-  W('contentInner'):setHeight(showSub and 558 or 630)
+  local inner, barra = W('contentInner'), W('pcScroll')
+  if inner then inner:setHeight(showSub and 558 or 630) end
   local celular = type(codexCelular) == 'function' and codexCelular()
-  W('pcScroll'):setVisible(celular and true or false)
+  if barra then barra:setVisible(celular and true or false) end
   if celular then ajustarCelular() end
   if showSub then
     for _, tab in ipairs(itemTabs) do
