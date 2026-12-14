@@ -1,0 +1,10 @@
+Module
+  name: game_carvalho
+  description: Professor Carvalho - escolha do pokemon inicial (padrao do Manager)
+  author: Codex
+  autoload: true
+  autoload-priority: 1008
+  scripts: [ carvalho ]
+  sandboxed: true
+  @onLoad: init()
+  @onUnload: terminate()
