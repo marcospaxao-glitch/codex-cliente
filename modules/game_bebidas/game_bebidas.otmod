@@ -1,0 +1,10 @@
+Module
+  name: game_bebidas
+  description: Maquinas de bebidas - loja ao clicar na maquina (padrao do Manager)
+  author: Codex
+  autoload: true
+  autoload-priority: 1008
+  scripts: [ bebidas ]
+  sandboxed: true
+  @onLoad: init()
+  @onUnload: terminate()

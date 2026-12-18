@@ -1,0 +1,233 @@
+BebBtn < UIButton
+  height: 26
+  focusable: false
+  font: verdana-11px-antialised
+  color: #e8f0ff
+  background-color: #00000000
+  border-width: 0
+  text-align: center
+  image-source: /modules/game_pokemonmanager/v2/st_btn_blue
+  image-border: 9
+
+  $hover !disabled:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_blue_on
+    color: #ffffff
+
+  $disabled:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_off
+    color: #8b9ab3
+
+BebBtnGold < BebBtn
+  color: #1a1400
+  image-source: /modules/game_pokemonmanager/v2/st_btn_gold
+
+  $hover !disabled:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_gold_on
+    color: #000000
+
+  $disabled:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_off
+    color: #8b9ab3
+
+BebBtnRed < BebBtn
+  image-source: /modules/game_pokemonmanager/v2/st_btn_red
+
+  $hover !disabled:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_red_on
+    color: #ffffff
+
+BebLinha < UIWidget
+  height: 58
+  focusable: false
+  background-color: #00000000
+  image-source: /modules/game_pokemonmanager/v2/st_topo
+  image-border: 12
+
+  $hover:
+    image-source: /modules/game_pokemonmanager/v2/st_card_on
+
+  UIWidget
+    id: fundo
+    size: 44 44
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    image-source: /modules/game_pokemonmanager/v2/st_campo
+    image-border: 8
+    phantom: true
+
+  UIItem
+    id: item
+    size: 32 32
+    anchors.centerIn: fundo
+    virtual: true
+    phantom: true
+
+  Label
+    id: nome
+    anchors.top: parent.top
+    anchors.left: fundo.right
+    anchors.right: menos.left
+    margin: 12 10 0 10
+    font: verdana-11px-antialised
+    color: #ffd84a
+    height: 14
+    phantom: true
+
+  Label
+    id: preco
+    anchors.top: nome.bottom
+    anchors.left: nome.left
+    anchors.right: nome.right
+    margin-top: 5
+    font: verdana-11px-antialised
+    color: #9fb3cf
+    height: 14
+    phantom: true
+
+  BebBtn
+    id: menos
+    text: -
+    size: 24 24
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: qtd.left
+    margin-right: 4
+
+  UIWidget
+    id: qtdFundo
+    size: 44 24
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: mais.left
+    margin-right: 4
+    image-source: /modules/game_pokemonmanager/v2/st_campo
+    image-border: 6
+    phantom: true
+
+  Label
+    id: qtd
+    size: 44 24
+    anchors.centerIn: qtdFundo
+    font: verdana-11px-antialised
+    color: #ffffff
+    text-align: center
+    phantom: true
+
+  BebBtn
+    id: mais
+    text: +
+    size: 24 24
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: comprar.left
+    margin-right: 10
+
+  BebBtnGold
+    id: comprar
+    text: Comprar
+    width: 96
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: parent.right
+    margin-right: 10
+
+UIWindow
+  id: bebidasWindow
+  size: 520 300
+  anchors.centerIn: parent
+  focusable: true
+  visible: false
+  background-color: #00000000
+  border-width: 0
+  image-source: /modules/game_pokemonmanager/v2/st_card
+  image-border: 12
+  @onEscape: modules.game_bebidas.hide()
+
+  Label
+    id: titulo
+    text: Maquina de Bebidas
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 13
+    font: sans-bold-16px
+    color: #ffd84a
+    text-auto-resize: true
+    phantom: true
+
+  BebBtnRed
+    id: fechar
+    text: X
+    size: 26 26
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin: 9 12 0 0
+    @onClick: modules.game_bebidas.hide()
+
+  UIWidget
+    id: linha
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 43 14 0 14
+    height: 1
+    background-color: #f2c40055
+    phantom: true
+
+  UIWidget
+    id: topo
+    anchors.top: linha.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 10 14 0 14
+    height: 32
+    background-color: #00000000
+    image-source: /modules/game_pokemonmanager/v2/st_campo
+    image-border: 8
+
+    Label
+      id: saldoTexto
+      text: Saldo no banco:
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      margin-left: 14
+      font: verdana-11px-antialised
+      color: #9fb3cf
+      text-auto-resize: true
+
+    Label
+      id: saldo
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: saldoTexto.right
+      margin-left: 6
+      font: verdana-11px-antialised
+      color: #6bd36b
+      text-auto-resize: true
+
+  Panel
+    id: lista
+    anchors.top: topo.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 10 14 0 14
+    height: 58
+    layout:
+      type: verticalBox
+      spacing: 6
+
+  UIWidget
+    id: rodape
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 0 14 14 14
+    height: 34
+    background-color: #00000000
+    image-source: /modules/game_pokemonmanager/v2/st_campo
+    image-border: 8
+
+    Label
+      id: status
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 0 14 0 14
+      font: verdana-11px-antialised
+      color: #c8d6ee
+      text: Escolha a quantidade e clique em Comprar.
