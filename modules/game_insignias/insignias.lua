@@ -9,7 +9,8 @@ local HOTKEY = 'Ctrl+Shift+I'
 local janela, botao = nil, nil
 
 local TIPO_COR = {Pedra = '#c8a46a', Agua = '#5aa9ff', Eletrico = '#ffd84a', Grama = '#6bd36b',
-  Veneno = '#b48cff', Psiquico = '#ff7ab8', Fogo = '#ff8a3d', Terra = '#d9a05b'}
+  Veneno = '#b48cff', Psiquico = '#ff7ab8', Fogo = '#ff8a3d', Terra = '#d9a05b', Voador = '#9fc4ff', Inseto = '#a6d14b',
+  Normal = '#d8d0b8', Fantasma = '#9a7cd8', Lutador = '#e0664a', Aco = '#b8c4d0', Gelo = '#8fe0f0', Dragao = '#7a8cff'}
 
 local function send(texto)
   local protocol = g_game.getProtocolGame()
@@ -51,19 +52,36 @@ function abrirBolsa()
   end
 end
 
-local function montar(partes)
-  local tem = tonumber(partes[2]) or 0
-  local nova = partes[4] or ''
-  local lista = {}
-  for _, bloco in ipairs(split(partes[3] or '', ';')) do
-    local c = split(bloco, '~')
-    if c[1] and c[1] ~= '' then
-      lista[#lista + 1] = {nome = c[2], lider = c[3], cidade = c[4], tipo = c[5], badge = tonumber(c[6]) or 0,
-        retrato = tonumber(c[7]) or 0, tem = c[8] == '1'}
-    end
+local dados = nil      -- ultima lista recebida
+local regiaoAtual = nil
+
+local function desenhar()
+  if not dados then return end
+  -- abas das regioes (na ordem em que vieram)
+  local regioes, visto = {}, {}
+  for _, b in ipairs(dados.lista) do
+    if not visto[b.regiao] then visto[b.regiao] = true regioes[#regioes + 1] = b.regiao end
   end
+  if not regiaoAtual or not visto[regiaoAtual] then regiaoAtual = regioes[1] end
+  local abas = janela:getChildById('abas')
+  abas:destroyChildren()
+  for _, r in ipairs(regioes) do
+    local n, t = 0, 0
+    for _, b in ipairs(dados.lista) do if b.regiao == r then t = t + 1 if b.tem then n = n + 1 end end end
+    local aba = g_ui.createWidget('InsAba', abas)
+    aba:setText(r .. '  (' .. n .. '/' .. t .. ')')
+    aba:setOn(r == regiaoAtual)
+    aba.onClick = function() regiaoAtual = r desenhar() end
+  end
+  abas:setWidth(#regioes * 126 + math.max(0, #regioes - 1) * 8)
+
+  local lista = {}
+  for _, b in ipairs(dados.lista) do if b.regiao == regiaoAtual then lista[#lista + 1] = b end end
+  local tem = 0
+  for _, b in ipairs(lista) do if b.tem then tem = tem + 1 end end
   local total = #lista
-  janela:recursiveGetChildById('contagem'):setText('Voce tem ' .. tem .. ' de ' .. total .. ' insignias')
+  janela:recursiveGetChildById('contagem'):setText('Voce tem ' .. tem .. ' de ' .. total .. ' insignias de ' .. tostring(regiaoAtual) ..
+    '  (total: ' .. dados.tem .. ' de ' .. #dados.lista .. ')')
   local fundo = janela:recursiveGetChildById('barraFundo')
   local frac = total > 0 and tem / total or 0
   fundo:getChildById('barra'):setWidth(math.floor((fundo:getWidth() - 2) * frac))
@@ -73,6 +91,7 @@ local function montar(partes)
   for i, b in ipairs(lista) do
     if not b.tem then proximo = i break end
   end
+  local nova = dados.nova
   local grade = janela:getChildById('grade')
   grade:destroyChildren()
   for i, b in ipairs(lista) do
@@ -101,7 +120,9 @@ local function montar(partes)
     c:getChildById('lider'):setColor(b.tem and (TIPO_COR[b.tipo] or '#9fb3cf') or '#9fb3cf')
   end
   local px = janela:recursiveGetChildById('proximo')
-  if nova ~= '' then
+  local novaAqui = false
+  for _, b in ipairs(lista) do if b.nome == nova then novaAqui = true end end
+  if nova ~= '' and novaAqui then
     px:setText('Parabens! Voce conquistou a ' .. nova .. '.' ..
       (proximo and (' Proximo: ' .. lista[proximo].lider .. ' em ' .. lista[proximo].cidade .. '.') or ''))
     px:setColor('#6bd36b')
@@ -110,9 +131,26 @@ local function montar(partes)
     px:setText('Proximo desafio: ' .. b.lider .. ', no Ginasio de ' .. b.cidade .. ' (tipo ' .. b.tipo .. ').')
     px:setColor('#ffd84a')
   else
-    px:setText('Voce tem todas as insignias de Kanto!')
+    px:setText('Voce tem todas as insignias de ' .. tostring(regiaoAtual) .. '!')
     px:setColor('#6bd36b')
   end
+end
+
+local function montar(partes)
+  local lista = {}
+  for _, bloco in ipairs(split(partes[3] or '', ';')) do
+    local c = split(bloco, '~')
+    if c[1] and c[1] ~= '' then
+      lista[#lista + 1] = {nome = c[2], lider = c[3], cidade = c[4], tipo = c[5], badge = tonumber(c[6]) or 0,
+        retrato = tonumber(c[7]) or 0, tem = c[8] == '1', regiao = (c[9] and c[9] ~= '') and c[9] or 'Kanto'}
+    end
+  end
+  dados = {lista = lista, tem = tonumber(partes[2]) or 0, nova = partes[4] or ''}
+  -- insignia nova: abre na regiao dela
+  if dados.nova ~= '' then
+    for _, b in ipairs(lista) do if b.nome == dados.nova then regiaoAtual = b.regiao end end
+  end
+  desenhar()
 end
 
 local function onOpcode(protocol, opcode, buffer)

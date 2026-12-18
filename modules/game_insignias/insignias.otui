@@ -9,6 +9,19 @@ InsBtnRed < UIButton
   $hover:
     image-source: /modules/game_pokemonmanager/v2/st_btn_red_on
 
+InsAba < UIButton
+  size: 126 28
+  focusable: false
+  font: verdana-11px-antialised
+  color: #e8f0ff
+  image-source: /modules/game_pokemonmanager/v2/st_btn_blue
+  image-border: 9
+  $hover:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_blue_on
+  $on:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_gold
+    color: #1a1400
+
 InsCard < UIWidget
   size: 128 150
   focusable: false
@@ -74,7 +87,7 @@ InsCard < UIWidget
 
 UIWindow
   id: insigniasWindow
-  size: 572 474
+  size: 572 512
   anchors.centerIn: parent
   focusable: true
   draggable: true
@@ -87,7 +100,7 @@ UIWindow
 
   Label
     id: titulo
-    text: Insignias de Kanto
+    text: Insignias
     anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
     margin-top: 13
@@ -113,9 +126,19 @@ UIWindow
     background-color: #f2c40055
     phantom: true
 
+  Panel
+    id: abas
+    anchors.top: linha.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 10
+    size: 260 28
+    layout:
+      type: horizontalBox
+      spacing: 8
+
   UIWidget
     id: topo
-    anchors.top: linha.bottom
+    anchors.top: abas.bottom
     anchors.left: parent.left
     anchors.right: parent.right
     margin: 10 14 0 14
