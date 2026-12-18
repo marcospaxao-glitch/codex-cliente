@@ -133,12 +133,28 @@ UIWindow
       color: #ffffff
       text-auto-resize: true
 
+    UIButton
+      id: abrirBolsa
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.right: parent.right
+      margin-right: 8
+      size: 96 26
+      focusable: false
+      font: verdana-11px-antialised
+      color: #e8f0ff
+      text: Badge bag
+      image-source: /modules/game_pokemonmanager/v2/st_btn_blue
+      image-border: 9
+      @onClick: modules.game_insignias.abrirBolsa()
+      $hover:
+        image-source: /modules/game_pokemonmanager/v2/st_btn_blue_on
+
     UIWidget
       id: barraFundo
       anchors.bottom: parent.bottom
       anchors.left: parent.left
-      anchors.right: parent.right
-      margin: 0 14 7 14
+      anchors.right: abrirBolsa.left
+      margin: 0 12 7 14
       height: 8
       background-color: #0a1426
       border-width: 1

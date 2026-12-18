@@ -112,7 +112,7 @@ local LAYOUT = {
       {label = 'Autoloot', ids = {'healthInfo_autoloot', 'autolootButton', 'autoLootButton'}, words = {'autoloot'}},
     }},
     {id = 'social', name = 'Social', icon = 'perfil', icon2 = 'skills', slots = {
-      {label = 'Insignias', ids = {'healthInfo_badge', 'badgeButton', 'badgesButton', 'gymButton'}, words = {'insign', 'badge'}},
+      {label = 'Insignias', ids = {'codexInsigniasButton', 'healthInfo_badge', 'badgeButton', 'badgesButton', 'gymButton'}, words = {'insign', 'badge'}},
       {label = 'VIP', ids = {'vipListButton', 'vipButton'}, words = {'vip'}},
       {label = 'Visuais', ids = {'codexVisualButton'}, words = {'visuais'}},
     }},

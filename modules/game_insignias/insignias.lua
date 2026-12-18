@@ -39,6 +39,18 @@ function toggle()
   if janela:isVisible() then hide() else show() end
 end
 
+-- abre a badge bag (slot 8 do inventario), igual ao botao antigo
+function abrirBolsa()
+  local player = g_game.getLocalPlayer()
+  if not player then return end
+  local item = player:getInventoryItem(8)
+  if item then
+    if item:isContainer() then g_game.open(item) else g_game.useInventoryItem(item:getId()) end
+  elseif modules.game_textmessage then
+    modules.game_textmessage.displayFailureMessage('Voce nao esta com a badge bag.')
+  end
+end
+
 local function montar(partes)
   local tem = tonumber(partes[2]) or 0
   local nova = partes[4] or ''
