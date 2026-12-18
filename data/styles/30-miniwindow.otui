@@ -1,5 +1,6 @@
 MiniWindow < UIMiniWindow
   font: verdana-11px-antialised
+  color: #ffd84a
   icon-rect: 4 4 16 16
   width: 192
   height: 200

@@ -29,10 +29,10 @@ StoreDarkButton < UIButton
 StoreEdit < TextEdit
   height: 22
   font: verdana-11px-antialised
-  color: #0a1320
-  background-color: #c8c8c8
-  selection-color: #ffffff
-  selection-background-color: #2b5a8a
+  color: #e8f0ff
+  background-color: #06122a
+  selection-color: #0a1426
+  selection-background-color: #ffd84a
 
 StoreCategory < UIButton
   height: 40

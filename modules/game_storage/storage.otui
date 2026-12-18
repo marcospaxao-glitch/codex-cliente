@@ -455,10 +455,10 @@ PCMarketRow < UIWidget
     anchors.verticalCenter: parent.verticalCenter
     margin-right: 6
     font: verdana-11px-antialised
-    color: #0a1320
-    background-color: #a2a2a2
-    selection-color: #ffffff
-    selection-background-color: #2b5a8a
+    color: #e8f0ff
+    background-color: #06122a
+    selection-color: #0a1426
+    selection-background-color: #ffd84a
     text-align: center
     max-length: 7
 
@@ -891,10 +891,10 @@ PCSellRow < UIWidget
     anchors.verticalCenter: parent.verticalCenter
     margin-right: 6
     font: verdana-11px-antialised
-    color: #0a1320
-    background-color: #a2a2a2
-    selection-color: #ffffff
-    selection-background-color: #2b5a8a
+    color: #e8f0ff
+    background-color: #06122a
+    selection-color: #0a1426
+    selection-background-color: #ffd84a
 
   TextEdit
     id: priceEdit
@@ -903,10 +903,10 @@ PCSellRow < UIWidget
     anchors.verticalCenter: parent.verticalCenter
     margin-right: 6
     font: verdana-11px-antialised
-    color: #0a1320
-    background-color: #a2a2a2
-    selection-color: #ffffff
-    selection-background-color: #2b5a8a
+    color: #e8f0ff
+    background-color: #06122a
+    selection-color: #0a1426
+    selection-background-color: #ffd84a
 
   PCButton
     id: currencyButton
@@ -1069,10 +1069,10 @@ UIWindow
         margin-right: 8
         width: 170
         font: verdana-11px-antialised
-        color: #0a1320
-        background-color: #a2a2a2
-        selection-color: #ffffff
-        selection-background-color: #2b5a8a
+        color: #e8f0ff
+        background-color: #06122a
+        selection-color: #0a1426
+        selection-background-color: #ffd84a
 
       Panel
         id: pokeGrid
@@ -1205,10 +1205,10 @@ UIWindow
         margin-top: 8
         margin-left: 10
         font: verdana-11px-antialised
-        color: #0a1320
-        background-color: #a2a2a2
-        selection-color: #ffffff
-        selection-background-color: #2b5a8a
+        color: #e8f0ff
+        background-color: #06122a
+        selection-color: #0a1426
+        selection-background-color: #ffd84a
         text: 1
 
       PCButton

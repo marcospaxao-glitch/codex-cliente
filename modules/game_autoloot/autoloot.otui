@@ -458,10 +458,10 @@ UIWindow
       margin-left: 10
       margin-right: 6
       font: verdana-11px-antialised
-      color: #0a1320
+      color: #e8f0ff
       text-margin: 6
-      selection-color: #ffffff
-      selection-background-color: #2b5a8a
+      selection-color: #0a1426
+      selection-background-color: #ffd84a
 
       $focus:
         border-color: #f2c400

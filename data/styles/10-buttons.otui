@@ -1,25 +1,27 @@
+// CODEX: botoes no padrao do Manager
 Button < UIButton
   font: verdana-11px-antialised
-  color: #dfdfdfff
+  color: #e8f0ff
   size: 106 23
   text-offset: 0 0
-  image-source: /images/ui/button
-  image-color: #dfdfdf
-  image-clip: 0 0 22 23
-  image-border: 3
+  image-source: /images/ui/codex/cx_btn
+  image-color: #ffffff
+  image-border: 8
   padding: 5 10 5 10
   opacity: 1.0
 
   $hover !disabled:
-    image-clip: 0 23 22 23
+    image-source: /images/ui/codex/cx_btn_on
+    color: #ffffff
 
   $pressed:
-    image-clip: 0 46 22 23
+    image-source: /images/ui/codex/cx_btn_on
     text-offset: 1 1
 
   $disabled:
-    color: #dfdfdf88
-    opacity: 0.8
+    image-source: /images/ui/codex/cx_btn_off
+    color: #8b9ab3
+    opacity: 1.0
 
 TabButton < UIButton
   size: 22 23

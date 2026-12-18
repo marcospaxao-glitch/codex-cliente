@@ -41,10 +41,10 @@ MartTab < UIButton
 MartEdit < TextEdit
   height: 22
   font: verdana-11px-antialised
-  color: #0a1320
-  background-color: #c8c8c8
-  selection-color: #ffffff
-  selection-background-color: #2b5a8a
+  color: #e8f0ff
+  background-color: #06122a
+  selection-color: #0a1426
+  selection-background-color: #ffd84a
 
 MartCard < UIWidget
   size: 142 156
@@ -135,10 +135,10 @@ MartCard < UIWidget
     margin-bottom: 7
     text-align: center
     font: verdana-11px-antialised
-    color: #0a1320
-    background-color: #c8c8c8
-    selection-color: #ffffff
-    selection-background-color: #2b5a8a
+    color: #e8f0ff
+    background-color: #06122a
+    selection-color: #0a1426
+    selection-background-color: #ffd84a
 
   UIButton
     id: lockToggle

@@ -222,8 +222,8 @@ MsShopRow < UIWidget
     text: 1
     max-length: 3
     font: verdana-11px-antialised
-    color: #0a1320
-    background-color: #a2a2a2
+    color: #e8f0ff
+    background-color: #06122a
     border-width: 1
     border-color: #24415f
 

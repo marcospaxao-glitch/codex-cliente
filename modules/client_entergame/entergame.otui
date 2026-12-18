@@ -19,7 +19,7 @@ CodexLoginLabel < Label
 CodexLoginEdit < PasswordTextEdit
   height: 30
   text-offset: 0 8
-  color: #0a1320
+  color: #e8f0ff
 
 CodexLoginButton < UIButton
   height: 36

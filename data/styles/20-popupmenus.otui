@@ -5,12 +5,12 @@ PopupMenuButton < UIButton
   text-align: left
   font: verdana-11px-antialised
 
-  color: #aaaaaa
+  color: #c8d6ee
   background-color: alpha
 
   $hover !disabled:
     color: #ffffff
-    background-color: #ffffff44
+    background-color: #f2c40038
     image-clip: 0 40 20 20
 
   $disabled:
@@ -47,12 +47,12 @@ PopupScrollMenuButton < UIButton
   text-align: left
   font: verdana-11px-antialised
 
-  color: #aaaaaa
+  color: #c8d6ee
   background-color: alpha
 
   $hover !disabled:
     color: #ffffff
-    background-color: #ffffff44
+    background-color: #f2c40038
     image-clip: 0 40 20 20
 
   $disabled:
@@ -92,7 +92,7 @@ PopupMenuCheckBox < ThickCheckBox
   padding: 3 6
 
   $hover:
-    background-color: #ffffff1a
+    background-color: #f2c40026
 
   $disabled:
     color: #c0c0c0ff

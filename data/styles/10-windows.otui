@@ -1,13 +1,14 @@
+// CODEX: janelas no padrao do Manager (azul-marinho, titulo dourado)
 Window < UIWindow
-  font: verdana-11px-antialised
+  font: verdana-11px-rounded
   size: 200 200
   opacity: 1
-  color: #dfdfdf
-  text-offset: 0 6
+  color: #ffd84a
+  text-offset: 0 9
   text-align: top
-  image-source: /images/ui/window
-  image-border: 6
-  image-border-top: 27
+  image-source: /images/ui/codex/cx_window
+  image-border: 12
+  image-border-top: 34
   padding-top: 36
   padding-left: 16
   padding-right: 16
@@ -20,8 +21,8 @@ Window < UIWindow
     opacity: 0.8
 
 HeadlessWindow < UIWindow
-  image-source: /images/ui/window_headless
-  image-border: 5
+  image-source: /images/ui/codex/cx_headless
+  image-border: 10
   padding: 5
 
 MainWindow < Window
@@ -53,7 +54,7 @@ UpdaterMainWindow < StaticWindow
 NewWindow < UIWindow
   font: Verdana Bold-11px
   size: 200 200
-  color: #909090
+  color: #ffd84a
   text-offset: -2 1
   image-source: /images/ui/popupwindow
   image-border: 4
@@ -81,7 +82,7 @@ NewStaticMainWindow < NewStaticWindow
 WindowCyclopedia < UIWindow
   font: Verdana Bold-11px
   size: 200 200
-  color: #909090
+  color: #ffd84a
   text-offset: -2 1
   image-source: /images/ui/popupwindow
   image-border: 4
@@ -94,7 +95,7 @@ WindowCyclopedia < UIWindow
 WindowPodium < UIWindow
   font: Verdana Bold-11px
   size: 200 200
-  color: #909090
+  color: #ffd84a
   text-offset: -2 1
   image-source: /images/ui/popupwindow
   image-border: 4
@@ -104,7 +105,7 @@ ActionAssignWindow < MainWindow
   id: assignWindow
   size: 400 215
   font: Verdana Bold-11px
-  color: #909090
+  color: #ffd84a
 
   Label
     id: chatMode

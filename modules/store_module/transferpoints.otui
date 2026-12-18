@@ -74,8 +74,8 @@ MainWindow
     border: 1 #5f7d8c
     image-color: #ffffff00
     color: #5f7d8c
-    selection-color: #ffffff
-    selection-background-color: #5f7d8c
+    selection-color: #0a1426
+    selection-background-color: #ffd84a
 
   Label
     id: transferAmount
@@ -99,8 +99,8 @@ MainWindow
     border: 1 #5f7d8c
     image-color: #ffffff00
     color: #5f7d8c
-    selection-color: #ffffff
-    selection-background-color: #5f7d8c
+    selection-color: #0a1426
+    selection-background-color: #ffd84a
 
   Label
     id: transferableAmount
