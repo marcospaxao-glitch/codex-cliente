@@ -1,0 +1,187 @@
+InsBtnRed < UIButton
+  size: 26 26
+  focusable: false
+  font: verdana-11px-antialised
+  color: #ffffff
+  text: X
+  image-source: /modules/game_pokemonmanager/v2/st_btn_red
+  image-border: 9
+  $hover:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_red_on
+
+InsCard < UIWidget
+  size: 128 150
+  focusable: false
+  background-color: #00000000
+  image-source: /modules/game_pokemonmanager/v2/st_topo
+  image-border: 12
+
+  $on:
+    image-source: /modules/game_pokemonmanager/v2/st_card_on
+
+  UIWidget
+    id: fundo
+    size: 72 72
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 10
+    image-source: /modules/game_pokemonmanager/v2/st_campo
+    image-border: 8
+    phantom: true
+
+  UIItem
+    id: item
+    size: 64 64
+    anchors.centerIn: fundo
+    virtual: true
+    phantom: true
+
+  Label
+    id: nome
+    anchors.top: fundo.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 7 4 0 4
+    font: verdana-11px-antialised
+    color: #ffd84a
+    text-align: center
+    height: 14
+    phantom: true
+
+  Label
+    id: lider
+    anchors.top: nome.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 3 4 0 4
+    font: verdana-11px-antialised
+    color: #9fb3cf
+    text-align: center
+    height: 14
+    phantom: true
+
+  Label
+    id: estado
+    anchors.top: lider.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 4 4 0 4
+    font: verdana-11px-antialised
+    color: #8b9ab3
+    text-align: center
+    height: 14
+    phantom: true
+
+UIWindow
+  id: insigniasWindow
+  size: 572 474
+  anchors.centerIn: parent
+  focusable: true
+  draggable: true
+  visible: false
+  background-color: #00000000
+  border-width: 0
+  image-source: /modules/game_pokemonmanager/v2/st_card
+  image-border: 12
+  @onEscape: modules.game_insignias.hide()
+
+  Label
+    id: titulo
+    text: Insignias de Kanto
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 13
+    font: sans-bold-16px
+    color: #ffd84a
+    text-auto-resize: true
+    phantom: true
+
+  InsBtnRed
+    id: fechar
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin: 9 12 0 0
+    @onClick: modules.game_insignias.hide()
+
+  UIWidget
+    id: linha
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 43 14 0 14
+    height: 1
+    background-color: #f2c40055
+    phantom: true
+
+  UIWidget
+    id: topo
+    anchors.top: linha.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 10 14 0 14
+    height: 40
+    background-color: #00000000
+    image-source: /modules/game_pokemonmanager/v2/st_campo
+    image-border: 8
+
+    Label
+      id: contagem
+      anchors.top: parent.top
+      anchors.left: parent.left
+      margin: 6 0 0 14
+      font: verdana-11px-antialised
+      color: #ffffff
+      text-auto-resize: true
+
+    UIWidget
+      id: barraFundo
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 0 14 7 14
+      height: 8
+      background-color: #0a1426
+      border-width: 1
+      border-color: #2a4a78
+
+      UIWidget
+        id: barra
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        margin: 1
+        width: 0
+        background-color: #f2c400
+        phantom: true
+
+  Panel
+    id: grade
+    anchors.top: topo.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 10
+    size: 536 306
+    layout:
+      type: grid
+      cell-size: 128 150
+      cell-spacing: 6
+      flow: true
+
+  UIWidget
+    id: rodape
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 0 14 14 14
+    height: 34
+    background-color: #00000000
+    image-source: /modules/game_pokemonmanager/v2/st_campo
+    image-border: 8
+
+    Label
+      id: proximo
+      anchors.verticalCenter: parent.verticalCenter
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 0 14 0 14
+      font: verdana-11px-antialised
+      color: #c8d6ee

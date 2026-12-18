@@ -1,0 +1,10 @@
+Module
+  name: game_insignias
+  description: Insignias de ginasio - quais o jogador ja tem e qual e o proximo desafio
+  author: Codex
+  autoload: true
+  autoload-priority: 1008
+  scripts: [ insignias ]
+  sandboxed: true
+  @onLoad: init()
+  @onUnload: terminate()

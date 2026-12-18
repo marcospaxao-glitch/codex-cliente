@@ -1,0 +1,407 @@
+// ============================================================
+// Janelas flutuantes do Painel do Streamer (cada parte separada)
+// Arraste pelo titulo; a posicao fica salva.
+// ============================================================
+CSMini < UIWindow
+  image-source: images/st_card
+  image-border: 12
+  padding: 36 10 10 10
+  draggable: true
+  focusable: true
+  visible: false
+
+  UIWidget
+    id: miniIcone
+    size: 18 18
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin: -27 0 0 0
+    phantom: true
+
+  Label
+    id: miniTitulo
+    anchors.top: parent.top
+    anchors.left: miniIcone.right
+    anchors.right: miniFechar.left
+    margin: -26 6 0 6
+    font: verdana-11px-rounded
+    color: #ffe27a
+    text-auto-resize: false
+    height: 16
+    phantom: true
+
+  CSFechar
+    id: miniFechar
+    size: 20 20
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: -29
+
+// ---------------- Sorteio ----------------
+CSJanSorteio < CSMini
+  id: janSorteio
+  size: 260 232
+
+  Label
+    id: disponiveis
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    font: verdana-11px-antialised
+    color: #c8a8ff
+    text-align: center
+    text-auto-resize: false
+    height: 14
+
+  UIWidget
+    id: barraFundo
+    anchors.top: disponiveis.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 4
+    height: 16
+    background-color: #0a1426
+    border-width: 1
+    border-color: #2a4a78
+
+    UIWidget
+      id: barra
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      margin: 1
+      width: 0
+      background-color: #f2c400
+      phantom: true
+
+    Label
+      id: barraTexto
+      anchors.fill: parent
+      font: verdana-9px-rounded
+      color: #ffffff
+      text-align: center
+      phantom: true
+
+  CSPremio
+    id: premioBox
+    anchors.top: barraFundo.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+
+    CSBotaoAzul
+      id: premioAnt
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 4
+      size: 24 36
+      text: <
+      @onClick: modules.game_codexstreamer.trocarPremio(-1)
+
+    CSBotaoAzul
+      id: premioProx
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 4
+      size: 24 36
+      text: >
+      @onClick: modules.game_codexstreamer.trocarPremio(1)
+
+    UIItem
+      id: premioItem
+      anchors.left: premioAnt.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 6
+      size: 36 36
+      virtual: true
+      phantom: true
+
+    Label
+      id: premioNome
+      anchors.left: premioItem.right
+      anchors.right: premioProx.left
+      anchors.top: parent.top
+      margin: 6 4 0 6
+      font: verdana-11px-antialised
+      color: #ffffff
+      text-auto-resize: false
+      height: 14
+
+    Label
+      id: premioDesc
+      anchors.left: premioNome.left
+      anchors.right: premioNome.right
+      anchors.top: premioNome.bottom
+      margin-top: 2
+      font: verdana-9px-rounded
+      color: #8fa7c4
+      text-auto-resize: false
+      height: 14
+
+  Label
+    id: estadoSorteio
+    anchors.top: premioBox.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    font: verdana-11px-antialised
+    color: #8fa7c4
+    text-align: center
+    text-auto-resize: false
+    height: 14
+
+  CSBotao
+    id: botaoSorteio
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    text: Abrir sorteio
+    @onClick: modules.game_codexstreamer.botaoSorteio()
+
+  CSBotaoVermelho
+    id: botaoCancelar
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    width: 76
+    text: Cancelar
+    visible: false
+    @onClick: modules.game_codexstreamer.cancelarSorteio()
+
+// ---------------- Chamariz ----------------
+CSJanChamariz < CSMini
+  id: janChamariz
+  size: 260 210
+
+  UIWidget
+    id: misterio
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 96 84
+    image-source: images/st_misterio
+    phantom: true
+
+  UIWidget
+    id: estadoChamariz
+    anchors.top: misterio.top
+    anchors.left: misterio.right
+    anchors.right: parent.right
+    margin: 6 0 0 6
+    height: 32
+    image-source: images/st_pill_wait
+    image-border: 14
+
+    Label
+      id: texto
+      anchors.fill: parent
+      font: verdana-11px-antialised
+      color: #ffffff
+      text-align: center
+      phantom: true
+
+  Label
+    id: explica
+    anchors.top: estadoChamariz.bottom
+    anchors.left: estadoChamariz.left
+    anchors.right: parent.right
+    margin-top: 6
+    height: 42
+    font: verdana-9px-rounded
+    color: #c9d6ea
+    text-wrap: true
+    text-auto-resize: false
+    text: Chama um Pokemon raro perto de voce, fora da cidade.
+
+  Label
+    id: ultimo
+    anchors.top: misterio.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 4
+    height: 28
+    font: verdana-9px-rounded
+    color: #8fa7c4
+    text-wrap: true
+    text-align: center
+    text-auto-resize: false
+
+  CSBotaoRoxo
+    id: botaoChamariz
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    text: Chamar
+    @onClick: modules.game_codexstreamer.chamariz()
+
+// ---------------- Emotes ----------------
+CSJanEmotes < CSMini
+  id: janEmotes
+  size: 248 188
+
+  UIWidget
+    id: emotes
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 112
+    layout:
+      type: grid
+      cell-size: 72 54
+      cell-spacing: 4
+      flow: true
+
+  Label
+    id: emoteDica
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 28
+    font: verdana-9px-rounded
+    color: #8fa7c4
+    text-wrap: true
+    text-align: center
+    text-auto-resize: false
+    text: Aparece em voce e no seu Pokemon. So ao vivo.
+
+// ---------------- Viagem ----------------
+CSJanViagem < CSMini
+  id: janViagem
+  size: 372 214
+
+  Label
+    id: viagemTempo
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    font: verdana-11px-antialised
+    color: #8fa7c4
+    text-align: center
+    text-auto-resize: false
+    height: 14
+
+  CSBotaoAzul
+    id: cidadeAnt
+    anchors.top: viagemTempo.bottom
+    anchors.left: parent.left
+    margin-top: 22
+    size: 20 46
+    text: <
+    @onClick: modules.game_codexstreamer.paginaCidades(-1)
+
+  UIWidget
+    id: cidades
+    anchors.top: cidadeAnt.top
+    anchors.left: cidadeAnt.right
+    anchors.right: cidadeProx.left
+    margin: -14 4 0 4
+    height: 76
+    layout:
+      type: grid
+      cell-size: 70 34
+      cell-spacing: 6
+      flow: true
+
+  CSBotaoAzul
+    id: cidadeProx
+    anchors.top: cidadeAnt.top
+    anchors.right: parent.right
+    size: 20 46
+    text: >
+    @onClick: modules.game_codexstreamer.paginaCidades(1)
+
+  Label
+    id: paginaCidade
+    anchors.top: cidades.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    font: verdana-9px-rounded
+    color: #8fa7c4
+    text-auto-resize: true
+
+  CSBotao
+    id: botaoViajar
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    text: Escolha uma cidade
+    @onClick: modules.game_codexstreamer.viajar()
+
+// ---------------- TV ----------------
+CSJanTv < CSMini
+  id: janTv
+  size: 220 168
+
+  Label
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 70
+    font: verdana-11px-antialised
+    color: #c9d6ea
+    text-wrap: true
+    text-auto-resize: false
+    text: A TV do jogo mostra quem esta jogando agora (quem esta AO VIVO aparece primeiro). Use em area protegida.
+
+  CSBotao
+    id: botaoTv
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    text: Assistir TV
+    @onClick: modules.game_codexstreamer.abrirTv()
+
+// ---------------- Link ----------------
+CSJanLink < CSMini
+  id: janLink
+  size: 300 178
+
+  UIWidget
+    id: linkEstado
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: -28
+    margin-right: 28
+    size: 70 20
+    image-source: images/st_tag_wait
+    image-border: 7
+
+    Label
+      id: texto
+      anchors.fill: parent
+      font: verdana-11px-antialised
+      color: #ffffff
+      text-align: center
+      phantom: true
+
+  TextEdit
+    id: link
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 26
+    max-length: 200
+    font: verdana-11px-antialised
+    color: #e8f0ff
+    background-color: #0a1426
+    border-width: 1
+    border-color: #2a4a78
+    image-source:
+    text-offset: 6 5
+
+  Label
+    id: plataforma
+    anchors.top: link.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    height: 30
+    font: verdana-9px-rounded
+    color: #8fa7c4
+    text-wrap: true
+    text-auto-resize: false
+
+  CSBotaoAzul
+    id: botaoSalvar
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    text: Salvar link
+    @onClick: modules.game_codexstreamer.salvarLink()

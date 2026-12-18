@@ -1,572 +1,179 @@
 // ------------------------------------------------------------
-CSJanela
+// Barra do Streamer: pequena e arrastavel. Cada parte do painel
+// abre numa janela flutuante propria (botoes de baixo).
+// ------------------------------------------------------------
+CSSecao < UIButton
+  size: 40 40
+  image-source: images/st_sec
+  image-border: 8
+  focusable: false
+  $hover:
+    image-source: images/st_sec_hover
+  $on:
+    image-source: images/st_sec_on
+
+  UIWidget
+    id: icone
+    size: 20 20
+    anchors.centerIn: parent
+    phantom: true
+
+UIWindow
   id: codexStreamerWindow
-  text: Painel do Streamer
-  size: 800 590
+  size: 470 172
+  image-source: images/st_card
+  image-border: 12
+  padding: 10
+  draggable: true
+  focusable: true
   @onEscape: modules.game_codexstreamer.hide()
+
+  UICreature
+    id: retrato
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin: -4 0 0 -4
+    size: 52 52
+    phantom: true
+
+  UIWidget
+    id: pilula
+    anchors.top: parent.top
+    anchors.left: retrato.right
+    margin: 4 0 0 4
+    size: 206 36
+    image-source: images/st_pill_off
+    image-border: 17
+
+    UIWidget
+      id: ponto
+      size: 14 14
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 12
+      image-source: images/st_dot_off
+      phantom: true
+
+    Label
+      id: texto
+      anchors.left: ponto.right
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      font: verdana-11px-rounded
+      color: #ffffff
+      text-auto-resize: false
+      text: FORA DO AR
+      phantom: true
+
+  CSBotao
+    id: botaoLive
+    anchors.top: pilula.top
+    anchors.left: pilula.right
+    margin-left: 6
+    size: 118 36
+    text: Ir ao vivo
+    @onClick: modules.game_codexstreamer.toggleLive()
+
+  CSBotaoVermelho
+    id: botaoEncerrar
+    anchors.top: pilula.top
+    anchors.left: pilula.right
+    margin-left: 6
+    size: 118 36
+    text: Encerrar live
+    visible: false
+    @onClick: modules.game_codexstreamer.toggleLive()
+
+  CSBotaoAzul
+    id: botaoMinimizar
+    anchors.top: parent.top
+    anchors.right: closeButton.left
+    margin: 0 4 0 0
+    size: 22 22
+    text: _
+    @onClick: modules.game_codexstreamer.minimizar()
 
   CSFechar
     id: closeButton
+    size: 22 22
     anchors.top: parent.top
     anchors.right: parent.right
-    margin-top: -34
     @onClick: modules.game_codexstreamer.hide()
 
-  // ===================== TOPO: estado da live =====================
+  Label
+    id: nome
+    anchors.top: pilula.bottom
+    anchors.left: parent.left
+    width: 56
+    margin-top: 2
+    font: verdana-9px-rounded
+    color: #b48cff
+    text-align: center
+    text-auto-resize: false
+    visible: false
+
+  // ---- linha de numeros (some no modo minimizado) ----
   UIWidget
-    id: topo
-    anchors.top: parent.top
+    id: numeros
+    anchors.top: pilula.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    height: 108
-    image-source: images/st_topo
-    image-border: 10
-
-    UICreature
-      id: retrato
-      anchors.left: parent.left
-      anchors.top: parent.top
-      margin: 6 0 0 8
-      size: 76 76
-      phantom: true
-
-    Label
-      id: nome
-      anchors.top: retrato.bottom
-      anchors.horizontalCenter: retrato.horizontalCenter
-      margin-top: 0
-      width: 92
-      font: verdana-11px-rounded
-      color: #b48cff
-      text-align: center
-      text-auto-resize: false
-
-    UIWidget
-      id: pilula
-      anchors.top: parent.top
-      anchors.left: retrato.right
-      margin: 10 0 0 12
-      size: 300 40
-      image-source: images/st_pill_off
-      image-border: 18
-
-      UIWidget
-        id: ponto
-        size: 16 16
-        anchors.left: parent.left
-        anchors.verticalCenter: parent.verticalCenter
-        margin-left: 14
-        image-source: images/st_dot_off
-        phantom: true
-
-      Label
-        id: texto
-        anchors.left: ponto.right
-        anchors.right: parent.right
-        anchors.verticalCenter: parent.verticalCenter
-        margin-left: 10
-        font: sans-bold-16px
-        color: #ffffff
-        text-auto-resize: false
-        text: FORA DO AR
-        phantom: true
-
-    CSBotao
-      id: botaoLive
-      anchors.top: pilula.top
-      anchors.left: pilula.right
-      margin-left: 10
-      size: 168 40
-      text: Ir ao vivo
-      @onClick: modules.game_codexstreamer.toggleLive()
-
-    CSBotaoVermelho
-      id: botaoEncerrar
-      anchors.top: pilula.top
-      anchors.left: pilula.right
-      margin-left: 10
-      size: 168 40
-      text: Encerrar live
-      visible: false
-      @onClick: modules.game_codexstreamer.toggleLive()
-
-    CSBotaoAzul
-      id: botaoRanking
-      anchors.top: parent.top
-      anchors.right: parent.right
-      margin: 8 8 0 0
-      size: 128 28
-      text: Ranking
-      @onClick: modules.game_codexstreamer.abrirRanking()
-
-    CSBotaoAzul
-      id: botaoHistorico
-      anchors.top: botaoRanking.bottom
-      anchors.right: parent.right
-      margin: 4 8 0 0
-      size: 128 28
-      text: Historico
-      @onClick: modules.game_codexstreamer.abrirHistorico()
-
-    CSBotaoAzul
-      id: botaoRegras
-      anchors.top: botaoHistorico.bottom
-      anchors.right: parent.right
-      margin: 4 8 0 0
-      size: 128 28
-      text: Regras
-      @onClick: modules.game_codexstreamer.abrirRegras()
+    margin-top: 8
+    height: 42
+    layout:
+      type: horizontalBox
+      spacing: 6
 
     CSStat
       id: statHoras
-      anchors.left: pilula.left
-      anchors.bottom: parent.bottom
-      margin-bottom: 8
-
+      width: 107
     CSStat
       id: statAura
-      anchors.left: statHoras.right
-      anchors.bottom: parent.bottom
-      margin: 0 0 8 6
-
+      width: 107
     CSStat
       id: statIndic
-      anchors.left: statAura.right
-      anchors.bottom: parent.bottom
-      margin: 0 0 8 6
-
+      width: 107
     CSStat
       id: statRank
-      anchors.left: statIndic.right
-      anchors.bottom: parent.bottom
-      margin: 0 0 8 6
+      width: 107
 
-  // ===================== SORTEIO =====================
-  CSCard
-    id: cardSorteio
-    anchors.top: topo.bottom
+  // ---- botoes das janelas flutuantes ----
+  UIWidget
+    id: secoes
+    anchors.top: numeros.bottom
     anchors.left: parent.left
-    margin-top: 8
-    size: 252 210
-
-    CSIcone
-      anchors.top: parent.top
-      anchors.left: parent.left
-      image-source: images/st_ic_gift
-    CSCardTitulo
-      anchors.top: parent.top
-      anchors.left: parent.left
-      text: Sorteio para o Chat
-
-    Label
-      id: disponiveis
-      anchors.top: prev.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      margin-top: 6
-      font: verdana-11px-antialised
-      color: #c8a8ff
-      text-align: center
-      text-auto-resize: false
-      height: 14
-
-    UIWidget
-      id: barraFundo
-      anchors.top: disponiveis.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      margin-top: 4
-      height: 16
-      background-color: #0a1426
-      border-width: 1
-      border-color: #2a4a78
-
-      UIWidget
-        id: barra
-        anchors.top: parent.top
-        anchors.bottom: parent.bottom
-        anchors.left: parent.left
-        margin: 1
-        width: 0
-        background-color: #f2c400
-        phantom: true
-
-      Label
-        id: barraTexto
-        anchors.fill: parent
-        font: verdana-9px-rounded
-        color: #ffffff
-        text-align: center
-        phantom: true
-
-    CSPremio
-      id: premioBox
-      anchors.top: barraFundo.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      margin-top: 8
-
-      CSBotaoAzul
-        id: premioAnt
-        anchors.left: parent.left
-        anchors.verticalCenter: parent.verticalCenter
-        margin-left: 4
-        size: 24 36
-        text: <
-        @onClick: modules.game_codexstreamer.trocarPremio(-1)
-
-      CSBotaoAzul
-        id: premioProx
-        anchors.right: parent.right
-        anchors.verticalCenter: parent.verticalCenter
-        margin-right: 4
-        size: 24 36
-        text: >
-        @onClick: modules.game_codexstreamer.trocarPremio(1)
-
-      UIItem
-        id: premioItem
-        anchors.left: premioAnt.right
-        anchors.verticalCenter: parent.verticalCenter
-        margin-left: 6
-        size: 36 36
-        virtual: true
-        phantom: true
-
-      Label
-        id: premioNome
-        anchors.left: premioItem.right
-        anchors.right: premioProx.left
-        anchors.top: parent.top
-        margin: 6 4 0 6
-        font: verdana-11px-antialised
-        color: #ffffff
-        text-auto-resize: false
-        height: 14
-
-      Label
-        id: premioDesc
-        anchors.left: premioNome.left
-        anchors.right: premioNome.right
-        anchors.top: premioNome.bottom
-        margin-top: 2
-        font: verdana-9px-rounded
-        color: #8fa7c4
-        text-auto-resize: false
-        height: 14
-
-    Label
-      id: estadoSorteio
-      anchors.top: premioBox.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      margin-top: 6
-      font: verdana-11px-antialised
-      color: #8fa7c4
-      text-align: center
-      text-auto-resize: false
-      height: 14
-
-    CSBotao
-      id: botaoSorteio
-      anchors.bottom: parent.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      text: Abrir sorteio
-      @onClick: modules.game_codexstreamer.botaoSorteio()
-
-    CSBotaoVermelho
-      id: botaoCancelar
-      anchors.bottom: parent.bottom
-      anchors.right: parent.right
-      width: 76
-      text: Cancelar
-      visible: false
-      @onClick: modules.game_codexstreamer.cancelarSorteio()
-
-  // ===================== CHAMARIZ =====================
-  CSCard
-    id: cardChamariz
-    anchors.top: cardSorteio.top
-    anchors.left: cardSorteio.right
-    margin-left: 6
-    size: 252 210
-
-    CSIcone
-      anchors.top: parent.top
-      anchors.left: parent.left
-      image-source: images/st_ic_ball
-    CSCardTitulo
-      anchors.top: parent.top
-      anchors.left: parent.left
-      text: Chamar Pokemon Raro
-
-    UIWidget
-      id: misterio
-      anchors.top: prev.bottom
-      anchors.left: parent.left
-      margin-top: 8
-      size: 96 84
-      image-source: images/st_misterio
-      phantom: true
-
-    UIWidget
-      id: estadoChamariz
-      anchors.top: misterio.top
-      anchors.left: misterio.right
-      anchors.right: parent.right
-      margin: 6 0 0 6
-      height: 32
-      image-source: images/st_pill_wait
-      image-border: 14
-
-      Label
-        id: texto
-        anchors.fill: parent
-        font: verdana-11px-antialised
-        color: #ffffff
-        text-align: center
-        phantom: true
-
-    Label
-      id: explica
-      anchors.top: estadoChamariz.bottom
-      anchors.left: estadoChamariz.left
-      anchors.right: parent.right
-      margin-top: 6
-      height: 42
-      font: verdana-9px-rounded
-      color: #c9d6ea
-      text-wrap: true
-      text-auto-resize: false
-      text: Chama um Pokemon raro perto de voce, fora da cidade.
-
-    Label
-      id: ultimo
-      anchors.top: misterio.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      margin-top: 4
-      height: 28
-      font: verdana-9px-rounded
-      color: #8fa7c4
-      text-wrap: true
-      text-align: center
-      text-auto-resize: false
-
-    CSBotaoRoxo
-      id: botaoChamariz
-      anchors.bottom: parent.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      text: Chamar
-      @onClick: modules.game_codexstreamer.chamariz()
-
-  // ===================== EMOTES =====================
-  CSCard
-    id: cardEmotes
-    anchors.top: cardSorteio.top
-    anchors.left: cardChamariz.right
     anchors.right: parent.right
-    margin-left: 6
-    height: 210
-
-    CSIcone
-      anchors.top: parent.top
-      anchors.left: parent.left
-      image-source: images/st_ic_emote
-    CSCardTitulo
-      anchors.top: parent.top
-      anchors.left: parent.left
-      text: Emotes da Live
-
-    UIWidget
-      id: emotes
-      anchors.top: prev.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      margin-top: 10
-      height: 112
-      layout:
-        type: grid
-        cell-size: 72 54
-        cell-spacing: 4
-        flow: true
-
-    Label
-      id: emoteDica
-      anchors.bottom: parent.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      height: 28
-      font: verdana-9px-rounded
-      color: #8fa7c4
-      text-wrap: true
-      text-align: center
-      text-auto-resize: false
-      text: Aparece em voce e no seu Pokemon. So ao vivo.
-
-  // ===================== VIAGEM =====================
-  CSCard
-    id: cardViagem
-    anchors.top: cardSorteio.bottom
-    anchors.left: parent.left
     margin-top: 8
-    size: 372 178
+    height: 40
+    layout:
+      type: horizontalBox
+      spacing: 6
 
-    CSIcone
-      anchors.top: parent.top
-      anchors.left: parent.left
-      image-source: images/st_ic_cidade
-    CSCardTitulo
-      anchors.top: parent.top
-      anchors.left: parent.left
-      text: Viagem Gratis (ao vivo)
-
-    CSBotaoAzul
-      id: cidadeAnt
-      anchors.top: prev.bottom
-      anchors.left: parent.left
-      margin-top: 22
-      size: 20 46
-      text: <
-      @onClick: modules.game_codexstreamer.paginaCidades(-1)
-
-    UIWidget
-      id: cidades
-      anchors.top: cidadeAnt.top
-      anchors.left: cidadeAnt.right
-      anchors.right: cidadeProx.left
-      margin: -14 4 0 4
-      height: 76
-      layout:
-        type: grid
-        cell-size: 70 34
-        cell-spacing: 6
-        flow: true
-
-    CSBotaoAzul
-      id: cidadeProx
-      anchors.top: cidadeAnt.top
-      anchors.right: parent.right
-      size: 20 46
-      text: >
-      @onClick: modules.game_codexstreamer.paginaCidades(1)
-
-    Label
-      id: paginaCidade
-      anchors.top: cidades.bottom
-      anchors.horizontalCenter: parent.horizontalCenter
-      margin-top: 0
-      font: verdana-9px-rounded
-      color: #8fa7c4
-      text-auto-resize: true
-
-    CSBotao
-      id: botaoViajar
-      anchors.bottom: parent.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      text: Escolha uma cidade
-      @onClick: modules.game_codexstreamer.viajar()
-
-  // ===================== TV =====================
-  CSCard
-    id: cardTv
-    anchors.top: cardViagem.top
-    anchors.left: cardViagem.right
-    margin-left: 6
-    size: 184 178
-
-    CSIcone
-      anchors.top: parent.top
-      anchors.left: parent.left
-      image-source: images/st_ic_tv
-    CSCardTitulo
-      anchors.top: parent.top
-      anchors.left: parent.left
-      text: Assistir TV
-
-    Label
-      anchors.top: prev.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      margin-top: 8
-      height: 70
-      font: verdana-11px-antialised
-      color: #c9d6ea
-      text-wrap: true
-      text-auto-resize: false
-      text: A TV do jogo mostra quem esta jogando agora (quem esta AO VIVO aparece primeiro). Use em area protegida.
-
-    CSBotao
-      id: botaoTv
-      anchors.bottom: parent.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      text: Assistir TV
-      @onClick: modules.game_codexstreamer.abrirTv()
-
-  // ===================== LINK =====================
-  CSCard
-    id: cardLink
-    anchors.top: cardViagem.top
-    anchors.left: cardTv.right
-    anchors.right: parent.right
-    margin-left: 6
-    height: 178
-
-    CSIcone
-      anchors.top: parent.top
-      anchors.left: parent.left
-      image-source: images/st_ic_link
-    CSCardTitulo
-      anchors.top: parent.top
-      anchors.left: parent.left
-      text: Link da Live
-
-    UIWidget
-      id: linkEstado
-      anchors.top: parent.top
-      anchors.right: parent.right
-      size: 66 20
-      image-source: images/st_pill_wait
-      image-border: 9
-
-      Label
-        id: texto
-        anchors.fill: parent
-        font: verdana-9px-rounded
-        color: #ffffff
-        text-align: center
-        phantom: true
-
-    TextEdit
-      id: link
-      anchors.top: prev.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      margin-top: 12
-      height: 24
-      max-length: 200
-
-    Label
-      id: plataforma
-      anchors.top: link.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      margin-top: 6
-      height: 30
-      font: verdana-9px-rounded
-      color: #8fa7c4
-      text-wrap: true
-      text-auto-resize: false
-
-    CSBotaoAzul
-      id: botaoSalvar
-      anchors.bottom: parent.bottom
-      anchors.left: parent.left
-      anchors.right: parent.right
-      text: Salvar link
-      @onClick: modules.game_codexstreamer.salvarLink()
-
+    CSSecao
+      id: secSorteio
+      @onClick: modules.game_codexstreamer.secao('Sorteio')
+    CSSecao
+      id: secChamariz
+      @onClick: modules.game_codexstreamer.secao('Chamariz')
+    CSSecao
+      id: secEmotes
+      @onClick: modules.game_codexstreamer.secao('Emotes')
+    CSSecao
+      id: secViagem
+      @onClick: modules.game_codexstreamer.secao('Viagem')
+    CSSecao
+      id: secTv
+      @onClick: modules.game_codexstreamer.secao('Tv')
+    CSSecao
+      id: secLink
+      @onClick: modules.game_codexstreamer.secao('Link')
+    CSSecao
+      id: secRanking
+      @onClick: modules.game_codexstreamer.abrirRanking()
+    CSSecao
+      id: secHistorico
+      @onClick: modules.game_codexstreamer.abrirHistorico()
+    CSSecao
+      id: secRegras
+      @onClick: modules.game_codexstreamer.abrirRegras()

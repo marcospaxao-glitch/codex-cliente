@@ -116,6 +116,8 @@ CSStat < UIWidget
 CSEmote < UIButton
   size: 64 50
   phantom: false
+  focusable: false
+  background-color: #00000000
 
 CSCidade < UIButton
   size: 70 34

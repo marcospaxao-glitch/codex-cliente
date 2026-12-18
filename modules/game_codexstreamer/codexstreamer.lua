@@ -18,6 +18,17 @@ local PLATAFORMAS = {twitch = 'Twitch', youtube = 'YouTube', kick = 'Kick', tikt
 local EMOTE_IMG = {f = 'st_em_f', gg = 'st_em_gg', hype = 'st_em_hype', love = 'st_em_love', pog = 'st_em_pog', rip = 'st_em_rip'}
 
 local window, extra, button
+local janelas = {}          -- janelas flutuantes de cada parte do painel
+local SECOES = {
+  {nome = 'Sorteio', estilo = 'CSJanSorteio', titulo = 'Sorteio para o Chat', icone = 'st_ic_gift'},
+  {nome = 'Chamariz', estilo = 'CSJanChamariz', titulo = 'Chamar Pokemon Raro', icone = 'st_ic_ball'},
+  {nome = 'Emotes', estilo = 'CSJanEmotes', titulo = 'Emotes da Live', icone = 'st_ic_emote'},
+  {nome = 'Viagem', estilo = 'CSJanViagem', titulo = 'Viagem Gratis (ao vivo)', icone = 'st_ic_cidade'},
+  {nome = 'Tv', estilo = 'CSJanTv', titulo = 'Assistir TV', icone = 'st_ic_tv'},
+  {nome = 'Link', estilo = 'CSJanLink', titulo = 'Link da Live', icone = 'st_ic_link'},
+}
+local CHAVE_ABERTAS = 'codexStreamAbertas'
+local CHAVE_MINI = 'codexStreamMini'
 local streamers = {}        -- [nome] = true (ao vivo) / false
 local me = nil              -- dados do painel
 local recebidoEm = 0        -- g_clock.millis() do ultimo ME
@@ -72,7 +83,14 @@ function chatStyle(name, mode, speaktype)
 end
 
 -- ---------------- painel ----------------
-local function w(id) return window and window:recursiveGetChildById(id) end
+local function w(id)
+  local x = window and window:recursiveGetChildById(id)
+  if x then return x end
+  for _, j in pairs(janelas) do
+    x = j:recursiveGetChildById(id)
+    if x then return x end
+  end
+end
 
 local function decorrido() return math.floor((g_clock.millis() - recebidoEm) / 1000) end
 
@@ -130,6 +148,34 @@ local function atualizarTempo()
     ec:getChildById('texto'):setText('Pronto!')
   end
   w('botaoChamariz'):setEnabled(me.live and espera <= 0)
+  -- viagem gratis: 1 a cada X min ao vivo
+  local vt = w('viagemTempo')
+  if me.travelWait == nil then
+    vt:setText('')
+  elseif not me.live then
+    vt:setText('1 viagem gratis a cada ' .. me.travelEvery .. ' min ao vivo')
+    vt:setColor('#8fa7c4')
+  elseif falta_viagem() > 0 then
+    vt:setText('Proxima viagem em: ' .. math.ceil(falta_viagem() / 60) .. ' min')
+    vt:setColor('#ffd84a')
+  else
+    vt:setText('Viagem liberada!')
+    vt:setColor('#72e6a0')
+  end
+  atualizarViajar()
+end
+
+function falta_viagem()
+  if not me or me.travelWait == nil then return 0 end
+  return math.max(0, me.travelWait - (me.live and decorrido() or 0))
+end
+
+local cidadeNome = nil
+function atualizarViajar()
+  local bv = w('botaoViajar')
+  if not bv or not me then return end
+  bv:setText(cidadeNome and ('Viajar para ' .. cidadeNome) or 'Escolha uma cidade')
+  bv:setEnabled(me.live and cidadeNome ~= nil and falta_viagem() <= 0)
 end
 
 local function mostrarPremio()
@@ -174,11 +220,9 @@ local function montarCidades()
   w('paginaCidade'):setText(paginas > 1 and (cidadePag .. ' / ' .. paginas) or '')
   w('cidadeAnt'):setVisible(paginas > 1)
   w('cidadeProx'):setVisible(paginas > 1)
-  local nome = nil
-  for _, t in ipairs(me.towns) do if t.id == cidadeSel then nome = t.name end end
-  local bv = w('botaoViajar')
-  bv:setText(nome and ('Viajar para ' .. nome) or 'Escolha uma cidade')
-  bv:setEnabled(me.live and nome ~= nil)
+  cidadeNome = nil
+  for _, t in ipairs(me.towns) do if t.id == cidadeSel then cidadeNome = t.name end end
+  atualizarViajar()
 end
 
 function paginaCidades(d)
@@ -258,10 +302,10 @@ local function refresh()
   link:setEnabled(not me.live)
   local le = w('linkEstado')
   if me.link ~= '' then
-    le:setImageSource('/game_codexstreamer/images/st_pill_ok')
+    le:setImageSource('/game_codexstreamer/images/st_tag_ok')
     le:getChildById('texto'):setText('Salvo')
   else
-    le:setImageSource('/game_codexstreamer/images/st_pill_wait')
+    le:setImageSource('/game_codexstreamer/images/st_tag_wait')
     le:getChildById('texto'):setText('Sem link')
   end
   w('plataforma'):setText(me.live and 'Para trocar o link, encerre a live.' or
@@ -270,18 +314,108 @@ local function refresh()
   atualizarTempo()
 end
 
+-- ---------------- janelas flutuantes ----------------
+local function chavePos(wid) return 'codexStreamPos_' .. wid:getId() end
+
+local function salvarPos(wid)
+  if not wid or wid:isDestroyed() then return end
+  local p = wid:getPosition()
+  g_settings.set(chavePos(wid), p.x .. ',' .. p.y)
+end
+
+local function lerPos(wid, x, y)
+  local root = g_ui.getRootWidget()
+  local sx, sy = tostring(g_settings.getString(chavePos(wid)) or ''):match('^(-?%d+),(-?%d+)$')
+  if sx then x, y = tonumber(sx), tonumber(sy) end
+  x = math.max(0, math.min(x, root:getWidth() - wid:getWidth()))
+  y = math.max(0, math.min(y, root:getHeight() - wid:getHeight()))
+  wid:breakAnchors()
+  wid:setPosition({x = x, y = y})
+end
+
+local function marcarBotoes()
+  if not window then return end
+  for _, sc in ipairs(SECOES) do
+    local b = window:recursiveGetChildById('sec' .. sc.nome)
+    if b then b:setOn(janelas[sc.nome] and janelas[sc.nome]:isVisible() or false) end
+  end
+end
+
+local function salvarAbertas()
+  local t = {}
+  for _, sc in ipairs(SECOES) do
+    if janelas[sc.nome] and janelas[sc.nome]:isVisible() then t[#t + 1] = sc.nome end
+  end
+  g_settings.set(CHAVE_ABERTAS, table.concat(t, ','))
+end
+
+local function abrirSecao(nome)
+  local j = janelas[nome]
+  if not j then return end
+  if not j.posLida then
+    -- posicao inicial: em cascata, no lado esquerdo da tela
+    local i = 0
+    for k, sc in ipairs(SECOES) do if sc.nome == nome then i = k end end
+    lerPos(j, 12 + (i - 1) * 24, 90 + (i - 1) * 24)
+    j.posLida = true
+  end
+  j:show()
+  j:raise()
+end
+
+function secao(nome)
+  local j = janelas[nome]
+  if not j then return end
+  if j:isVisible() then
+    salvarPos(j)
+    j:hide()
+  else
+    abrirSecao(nome)
+  end
+  salvarAbertas()
+  marcarBotoes()
+  refresh()
+end
+
+function minimizar()
+  if not window then return end
+  local mini = not window.mini
+  window.mini = mini
+  window:getChildById('numeros'):setVisible(not mini)
+  window:getChildById('secoes'):setVisible(not mini)
+  window:setHeight(mini and 56 or 172)
+  window:getChildById('botaoMinimizar'):setText(mini and '+' or '_')
+  window:getChildById('botaoMinimizar'):setTooltip(mini and 'Mostrar tudo' or 'Diminuir (so o estado da live)')
+  g_settings.set(CHAVE_MINI, mini and '1' or '0')
+end
+
 function show(fromServer)
   if not window then return end
+  if not window.posLida then
+    local root = g_ui.getRootWidget()
+    lerPos(window, math.floor((root:getWidth() - window:getWidth()) / 2), 60)
+    window.posLida = true
+    if g_settings.getString(CHAVE_MINI) == '1' and not window.mini then minimizar() end
+  end
   window:show()
   window:raise()
   window:focus()
+  for nome in tostring(g_settings.getString(CHAVE_ABERTAS) or ''):gmatch('[^,]+') do abrirSecao(nome) end
+  marcarBotoes()
   if not fromServer then send('REQ') end
   refresh()
   if not relogio then relogio = cycleEvent(atualizarTempo, 1000) end
 end
 
 function hide()
-  if window then window:hide() end
+  if window and window:isVisible() then
+    salvarPos(window)
+    salvarAbertas()
+    window:hide()
+  end
+  for _, j in pairs(janelas) do
+    if j:isVisible() then salvarPos(j) j:hide() end
+  end
   if relogio then removeEvent(relogio) relogio = nil end
 end
 
@@ -527,7 +661,8 @@ local function lerMe(f)
     draws = tonumber(f[8]) or 0, nextDraw = tonumber(f[9]) or 0, lure = tonumber(f[10]) or 0, refs = tonumber(f[11]) or 0,
     points = tonumber(f[12]) or 0, aura = tonumber(f[13]) or 0, rank = tonumber(f[14]) or 0, lastLure = f[15] or '',
     raffle = raffle, prizes = prizes, towns = towns, emotes = emotes, aexp = tonumber(f[20]) or 10, acatch = tonumber(f[21]) or 10,
-    every = tonumber(f[22]) or 30, ativo = f[23] ~= '0', minLevel = tonumber(f[24]) or 5}
+    every = tonumber(f[22]) or 30, ativo = f[23] ~= '0', minLevel = tonumber(f[24]) or 5,
+    travelWait = tonumber(f[25]), travelEvery = tonumber(f[26]) or 30}
   recebidoEm = g_clock.millis()
 end
 
@@ -548,7 +683,10 @@ local function onOpcode(protocol, opcode, data)
   elseif f[1] == 'OPEN' then
     if me and (f[2] or '') ~= '' then me.link = f[2] end
     show(true)
-    if window then w('link'):focus() end
+    if window then
+      if janelas.Link and not janelas.Link:isVisible() then secao('Link') end
+      w('link'):focus()
+    end
   elseif f[1] == 'POP' then
     if f[2] == 'LIVE' then
       avisoLive(f[3] or '', f[4] or 'link', f[5] or '')
@@ -592,8 +730,29 @@ end
 
 function init()
   g_ui.importStyle('cs_estilos')
+  g_ui.importStyle('cs_secoes')
   window = g_ui.displayUI('codexstreamer')
   window:hide()
+  local dicas = {Sorteio = 'Sorteio para o chat', Chamariz = 'Chamar Pokemon raro', Emotes = 'Emotes da live',
+    Viagem = 'Viagem gratis', Tv = 'Assistir TV', Link = 'Link da live'}
+  for _, sc in ipairs(SECOES) do
+    local j = g_ui.createWidget(sc.estilo, g_ui.getRootWidget())
+    j:hide()
+    j:getChildById('miniTitulo'):setText(sc.titulo)
+    j:getChildById('miniIcone'):setImageSource('/game_codexstreamer/images/' .. sc.icone)
+    local nome = sc.nome
+    j:getChildById('miniFechar').onClick = function() secao(nome) end
+    j.onEscape = function() secao(nome) end
+    janelas[nome] = j
+    local b = window:recursiveGetChildById('sec' .. nome)
+    b:getChildById('icone'):setImageSource('/game_codexstreamer/images/' .. sc.icone)
+    b:setTooltip(dicas[nome])
+  end
+  for id, ic in pairs({secRanking = {'st_ic_trofeu', 'Ranking de streamers'}, secHistorico = {'st_ic_hist', 'Historico das suas lives'}, secRegras = {'st_ic_info', 'Regras'}}) do
+    local b = window:recursiveGetChildById(id)
+    b:getChildById('icone'):setImageSource('/game_codexstreamer/images/' .. ic[1])
+    b:setTooltip(ic[2])
+  end
   extra = g_ui.displayUI('cs_extra')
   extra:hide()
   ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
@@ -610,5 +769,7 @@ function terminate()
   avisos = {}
   if button then button:destroy() button = nil end
   if window then window:destroy() window = nil end
+  for _, j in pairs(janelas) do if not j:isDestroyed() then j:destroy() end end
+  janelas = {}
   if extra then extra:destroy() extra = nil end
 end
