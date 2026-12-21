@@ -1,0 +1,49 @@
+ColetaBar < UIWidget
+  size: 240 46
+  padding: 5 8 6 8
+  background-color: #0a1320e0
+  border-width: 1
+  border-color: #f2c400
+  focusable: false
+  phantom: true
+
+  Label
+    id: title
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    text-align: center
+    font: verdana-11px-rounded
+    color: #ffd84a
+    phantom: true
+
+  UIWidget
+    id: frame
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 14
+    background-color: #07101c
+    border-width: 1
+    border-color: #294765
+    phantom: true
+
+    UIWidget
+      id: fill
+      anchors.left: parent.left
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      margin: 2
+      width: 0
+      background-color: #f2c400
+      phantom: true
+
+    UIWidget
+      id: shine
+      anchors.left: fill.left
+      anchors.right: fill.right
+      anchors.top: fill.top
+      height: 4
+      background-color: #ffffff
+      opacity: 0.25
+      phantom: true

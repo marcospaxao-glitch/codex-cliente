@@ -1,0 +1,10 @@
+Module
+  name: game_coleta
+  description: Barra de coleta (minerando...) - opcode 144
+  author: Codex
+  autoload: true
+  autoload-priority: 1009
+  sandboxed: true
+  scripts: [ coleta ]
+  @onLoad: init()
+  @onUnload: terminate()
