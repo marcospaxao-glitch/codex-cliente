@@ -42,13 +42,13 @@ local RECIPE_ORDER_BY_CATEGORY = {
 -- Identidade visual de cada profissao (cor, icone e descricao curta).
 local PROFESSION_INFO = {
   engineer   = {name = 'ENGENHEIRO',  color = '#FFC83D', icon = 'device_icon.png',   desc = 'Tecnologia, maquinas e equipamentos',
-                lines = 'Pokebolas: Base Ball ate Ultraball\nAparelhos: detectores, scanners e maquinas'},
+                lines = 'Pokebolas: Base Ball ate Heavyball\nAparelhos: incubadoras e aceleradores'},
   fisher     = {name = 'PESCADOR',    color = '#45A8FF', icon = 'fishing_icon.png',  desc = 'Pesca, recursos aquaticos e iscas',
-                lines = 'Varas: Old Rod ate Ultra Rod\nIscas: simples, aquatica, rara e dourada'},
-  adventurer = {name = 'AVENTUREIRO', color = '#72E6A0', icon = 'pokeball_icon.png', desc = 'Exploracao, descoberta e coleta',
-                lines = 'Exploracao: kits, bussola e lanterna\nReliquias: fragmentos ate artefatos'},
+                lines = 'Varas: Old Rod ate Ultra Rod\nIscas: todas as iscas das varas'},
+  adventurer = {name = 'AVENTUREIRO', color = '#72E6A0', icon = 'pokeball_icon.png', desc = 'Exploracao e coleta (colhe a mais)',
+                lines = 'Exploracao: corda, pa e revives\nReliquias: vitaminas e tickets de dungeon'},
   stylist    = {name = 'ESTILISTA',   color = '#C46BE0', icon = 'pokeball_icon.png', desc = 'Roupas, acessorios e personalizacao',
-                lines = 'Roupas: camisas, capas e chapeus\nBolsas: backpacks tematicas por tipo'}
+                lines = 'Roupas: outfits lendarios\nBolsas: backpacks tematicas por tipo'}
 }
 local PROFESSION_ORDER = {'engineer', 'fisher', 'adventurer', 'stylist'}
 local QUEUE_MAX = 5
@@ -70,12 +70,24 @@ local CATEGORY_ICON = {
   pokebolas  = 'pokeball_icon.png',
   varas      = 'fishing_icon.png',
   iscas      = 'fishing_icon.png',
-  aparelhos  = 'device_icon.png'
+  aparelhos  = 'device_icon.png',
+  exploracao = 'pokeball_icon.png',
+  reliquias  = 'device_icon.png',
+  roupas     = 'pokeball_icon.png',
+  bolsas     = 'pokeball_icon.png'
 }
 
 local COLOR_OK      = '#72E6A0'
 local COLOR_FAIL    = '#FF9A7A'
 local COLOR_NEUTRAL = '#7F94B1'
+
+-- O servidor manda o id do item no servidor; a janela precisa do id do
+-- cliente para desenhar. O catalogo traz a troca (campo 12 do RECIPE).
+Profissoes.clientIds = Profissoes.clientIds or {}
+function Profissoes.cid(id)
+  id = tonumber(id) or 0
+  return Profissoes.clientIds[id] or id
+end
 
 -- Corta textos longos para nao invadirem o widget vizinho.
 local function ellipsis(text, maxChars)
@@ -229,6 +241,7 @@ function Profissoes.onExtendedOpcode(protocol, opcode, buffer)
   end
   if command == 'RECIPE' then
     local id = parts[2] or ''
+    for sid, cid in string.gmatch(parts[12] or '', '(%d+)=(%d+)') do Profissoes.clientIds[tonumber(sid)] = tonumber(cid) end
     Profissoes.recipes[id] = {id=id, category=parts[3] or '', name=parts[4] or '', outputId=tonumber(parts[5]) or 0, outputCount=tonumber(parts[6]) or 0, duration=tonumber(parts[7]) or 180, minLevel=tonumber(parts[8]) or 0, exp=tonumber(parts[10]) or 1, profession=(parts[11] ~= nil and parts[11] ~= '') and parts[11] or Profissoes.profession, materials={}}
     for material in string.gmatch(parts[9] or '', '[^;]+') do
       local mid, mcount, mname, mhave = material:match('([^:]+):([^:]+):([^:]+):?(.*)')
@@ -661,7 +674,7 @@ local function createMaterialLine(parent, material, index)
     icon:setVisible(false)
   end
   if itemIcon and material.id then
-    itemIcon:setItemId(tonumber(material.id) or 0)
+    itemIcon:setItemId(Profissoes.cid(material.id))
     itemIcon:setVisible(not material.image and true or false)
   end
   if name then name:setText(material.name) end
@@ -772,7 +785,7 @@ function Profissoes.refreshRecipes(category)
       if outputImage then image:setImageSource('/game_profissoes/images/' .. outputImage) end
     end
     if itemImage then
-      itemImage:setItemId(tonumber(recipe.outputId) or 0)
+      itemImage:setItemId(Profissoes.cid(recipe.outputId))
       itemImage:setVisible(outputImage == nil)
     end
 
@@ -895,7 +908,7 @@ function Profissoes.openCraftWindow(recipeId)
   end
   local outputAccent = win:recursiveGetChildById('outputAccent')
   if outputItemWidget then
-    outputItemWidget:setItemId(tonumber(recipe.outputId) or 0)
+    outputItemWidget:setItemId(Profissoes.cid(recipe.outputId))
     outputItemWidget:setVisible(outputImage == nil)
   end
 
@@ -970,7 +983,7 @@ function Profissoes.updateRewardWidget()
       end
     end
     if itemIcon then
-      itemIcon:setItemId(tonumber(reward.outputId) or 0)
+      itemIcon:setItemId(Profissoes.cid(reward.outputId))
       itemIcon:setVisible(image == nil)
     end
     if name then name:setText(ellipsis(reward.name, 12)) end
@@ -1016,7 +1029,7 @@ function Profissoes.updateQueueWidgets()
       end
     end
     if itemIcon then
-      itemIcon:setItemId(recipe and tonumber(recipe.outputId) or 0)
+      itemIcon:setItemId(recipe and Profissoes.cid(recipe.outputId) or 0)
       itemIcon:setVisible(image == nil and recipe ~= nil)
     end
   end
@@ -1101,7 +1114,7 @@ function Profissoes.updateCraftWindow()
       end
     end
     if currentItem then
-      currentItem:setItemId(recipe and tonumber(recipe.outputId) or 0)
+      currentItem:setItemId(recipe and Profissoes.cid(recipe.outputId) or 0)
       currentItem:setVisible(img == nil and recipe ~= nil)
     end
   else
