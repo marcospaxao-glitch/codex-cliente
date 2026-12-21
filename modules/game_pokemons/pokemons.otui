@@ -1,5 +1,5 @@
 PTSlotCard < UIWidget
-  size: 176 96
+  size: 208 96
   background-color: #0c1828
   border-width: 1
   border-color: #1d3557
@@ -364,7 +364,7 @@ PTButton < Button
 
 UIWindow
   id: pokemonsWindow
-  size: 568 356
+  size: 664 356
   anchors.centerIn: parent
   background-color: #0a1320
   border-width: 1
@@ -433,7 +433,7 @@ UIWindow
     height: 202
     layout:
       type: grid
-      cell-size: 176 96
+      cell-size: 208 96
       cell-spacing: 8
       num-columns: 3
       flow: true

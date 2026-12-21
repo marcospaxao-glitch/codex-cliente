@@ -573,11 +573,11 @@ function buildCards()
     slotsPanel:setHeight(3 * 54 + 2 * 6)
     window:setSize({width = 398, height = 42 + 174 + 10})
   else
-    layout:setCellSize({width = 176, height = 96})
+    layout:setCellSize({width = 208, height = 96})
     layout:setCellSpacing(8)
     layout:setNumColumns(3)
     slotsPanel:setHeight(202)
-    window:setSize({width = 568, height = 42 + 202 + 6 + 28 + 8 + 24 + 12})
+    window:setSize({width = 664, height = 42 + 202 + 6 + 28 + 8 + 24 + 12})
   end
   window:getChildById('hintLabel'):setVisible(not compact)
   for _, id in ipairs({'useButton', 'cpButton', 'cancelButton'}) do window:getChildById(id):setVisible(not compact) end
