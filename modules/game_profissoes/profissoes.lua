@@ -42,7 +42,7 @@ local RECIPE_ORDER_BY_CATEGORY = {
 -- Identidade visual de cada profissao (cor, icone e descricao curta).
 local PROFESSION_INFO = {
   engineer   = {name = 'ENGENHEIRO',  color = '#FFC83D', icon = 'device_icon.png',   desc = 'Tecnologia, maquinas e equipamentos',
-                lines = 'Pokebolas: Base Ball ate Heavyball\nAparelhos: incubadoras e aceleradores'},
+                lines = 'Pokebolas: Base Ball ate Heavyball\nAparelhos e Fundicao: incubadoras, barra de aco'},
   fisher     = {name = 'PESCADOR',    color = '#45A8FF', icon = 'fishing_icon.png',  desc = 'Pesca, recursos aquaticos e iscas',
                 lines = 'Varas: Old Rod ate Ultra Rod\nIscas: todas as iscas das varas'},
   adventurer = {name = 'AVENTUREIRO', color = '#72E6A0', icon = 'pokeball_icon.png', desc = 'Exploracao e coleta (colhe a mais)',
@@ -71,6 +71,7 @@ local CATEGORY_ICON = {
   varas      = 'fishing_icon.png',
   iscas      = 'fishing_icon.png',
   aparelhos  = 'device_icon.png',
+  fundicao   = 'device_icon.png',
   exploracao = 'pokeball_icon.png',
   reliquias  = 'device_icon.png',
   roupas     = 'pokeball_icon.png',
