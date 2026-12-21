@@ -1,8 +1,8 @@
 CharacterWidget < UIWidget
-  size: 156 196
-  background-color: #101f3e
+  height: 48
+  background-color: #0c1828
   border-width: 1
-  border-color: #24415f
+  border-color: #1d3557
   focusable: true
   &updateOnStates: |
     function(self)
@@ -15,39 +15,27 @@ CharacterWidget < UIWidget
   @onSetup: self:updateOnStates()
 
   $hover !focus:
-    background-color: #132744
-    border-color: #3d6a96
+    background-color: #101f3e
+    border-color: #294765
 
   $focus:
-    background-color: #16305a
+    background-color: #101f3e
     border-color: #f2c400
 
   UIWidget
-    id: topLine
-    height: 3
-    anchors.top: parent.top
-    anchors.left: parent.left
-    anchors.right: parent.right
-    margin: 1
-    background-color: #24415f
-    phantom: true
-    $on:
-      background-color: #f2c400
-
-  UIWidget
     id: slot
-    size: 96 96
-    anchors.top: topLine.bottom
-    anchors.horizontalCenter: parent.horizontalCenter
-    margin-top: 12
-    background-color: #0a1320
+    size: 38 38
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    background-color: #07101c
     border-width: 1
-    border-color: #1c3150
+    border-color: #1d3557
     phantom: true
 
   UICreature
     id: outfitView
-    size: 88 88
+    size: 44 44
     anchors.centerIn: slot
     phantom: true
     visible: false
@@ -62,14 +50,13 @@ CharacterWidget < UIWidget
 
   Label
     id: name
-    anchors.top: slot.bottom
-    anchors.left: parent.left
-    anchors.right: parent.right
-    margin-top: 10
-    margin-left: 6
-    margin-right: 6
+    anchors.top: slot.top
+    anchors.left: slot.right
+    anchors.right: ultimo.left
+    margin-top: 3
+    margin-left: 8
+    margin-right: 4
     height: 14
-    text-align: center
     font: verdana-11px-rounded
     color: #ffffff
     phantom: true
@@ -79,44 +66,92 @@ CharacterWidget < UIWidget
   Label
     id: levelLabel
     anchors.top: name.bottom
-    anchors.left: parent.left
+    anchors.left: name.left
     anchors.right: parent.right
-    margin-top: 6
+    margin-top: 3
+    margin-right: 4
     height: 14
-    text-align: center
     font: verdana-11px-rounded
-    color: #dce8f5
-    text: Level -
+    color: #8b9ab3
+    text: Nv -
+    phantom: true
+
+  UIWidget
+    id: ultimo
+    size: 8 8
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 8
+    margin-right: 8
+    image-source: /modules/client_entergame/images/dot_ultimo
+    visible: false
     phantom: true
 
   Label
     id: profLabel
-    anchors.top: levelLabel.bottom
-    anchors.left: parent.left
-    anchors.right: parent.right
-    margin-top: 3
-    height: 14
-    text-align: center
-    font: verdana-11px-rounded
-    color: #8fa7c4
-    phantom: true
+    visible: false
 
   Label
     id: clanLabel
-    anchors.top: profLabel.bottom
-    anchors.left: parent.left
-    anchors.right: parent.right
-    margin-top: 3
-    height: 14
-    text-align: center
-    font: verdana-11px-rounded
-    color: #6f86a8
-    phantom: true
+    visible: false
 
   Label
     id: worldName
     visible: false
     &baseText: '%s'
+
+CCCaption < Label
+  font: verdana-11px-rounded
+  color: #8b9ab3
+  text-auto-resize: true
+  phantom: true
+
+CCStat < UIWidget
+  size: 88 40
+  background-color: #0c1828
+  border-width: 1
+  border-color: #1d3557
+  phantom: true
+
+  Label
+    id: caption
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 4 6 0 6
+    height: 14
+    font: verdana-11px-rounded
+    color: #8b9ab3
+    phantom: true
+
+  Label
+    id: value
+    anchors.top: caption.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 3 6 0 6
+    height: 14
+    font: verdana-11px-rounded
+    color: #ffffff
+    phantom: true
+
+CCTeamSlot < UIWidget
+  size: 42 42
+  background-color: #07101c
+  border-width: 1
+  border-color: #1d3557
+
+  UIWidget
+    id: img
+    anchors.fill: parent
+    margin: 2
+    phantom: true
+
+CCDot < UIWidget
+  size: 14 14
+  image-source: /modules/client_entergame/images/dot_off
+  $on:
+    image-source: /modules/client_entergame/images/dot_on
 
 CodexCharButton < UIButton
   size: 110 32
@@ -149,12 +184,12 @@ CodexCharGhostButton < UIButton
 
 UIWindow
   id: charactersWindow
-  size: 560 520
+  size: 720 470
   anchors.centerIn: parent
-  background-color: #0c1828f2
+  background-color: #0a1320f4
   border-width: 1
   border-color: #f2c400
-  padding: 48 18 16 18
+  padding: 48 14 14 14
   visible: false
   @onEnter: CharacterList.doLogin()
   @onEscape: CharacterList.hide(true)
@@ -162,8 +197,6 @@ UIWindow
     local list = self:getChildById('characters')
     g_keyboard.bindKeyPress('Up', function() list:focusPreviousChild(KeyboardFocusReason) end, self)
     g_keyboard.bindKeyPress('Down', function() list:focusNextChild(KeyboardFocusReason) end, self)
-    g_keyboard.bindKeyPress('Left', function() list:focusPreviousChild(KeyboardFocusReason) end, self)
-    g_keyboard.bindKeyPress('Right', function() list:focusNextChild(KeyboardFocusReason) end, self)
 
   $dragging:
     opacity: 0.85
@@ -175,8 +208,8 @@ UIWindow
     anchors.left: parent.left
     anchors.right: parent.right
     margin-top: -47
-    margin-left: -17
-    margin-right: -17
+    margin-left: -13
+    margin-right: -13
     background-color: #f2c400
     phantom: true
 
@@ -189,41 +222,256 @@ UIWindow
     background-color: #101f3e
     phantom: true
 
+  UIWidget
+    id: titleMark
+    size: 4 16
+    anchors.left: titleBand.left
+    anchors.verticalCenter: titleBand.verticalCenter
+    margin-left: 14
+    background-color: #f2c400
+    phantom: true
+
   Label
     id: windowTitle
-    anchors.centerIn: titleBand
+    anchors.left: titleMark.right
+    anchors.verticalCenter: titleBand.verticalCenter
+    margin-left: 8
     font: verdana-11px-rounded
     color: #f2c400
-    text: ESCOLHA SEU PERSONAGEM
+    text: ESCOLHA SEU TREINADOR
+    text-auto-resize: true
+    phantom: true
+
+  Label
+    id: countLabel
+    anchors.right: titleBand.right
+    anchors.verticalCenter: titleBand.verticalCenter
+    margin-right: 14
+    font: verdana-11px-rounded
+    color: #8b9ab3
     text-auto-resize: true
     phantom: true
 
   ScrollablePanel
     id: characters
+    width: 200
     anchors.top: parent.top
     anchors.left: parent.left
-    anchors.right: characterListScrollBar.left
-    anchors.bottom: separator.top
-    margin-bottom: 10
-    margin-right: 4
+    anchors.bottom: createButton.top
+    margin-bottom: 8
     phantom: false
     focusable: false
     vertical-scrollbar: characterListScrollBar
     auto-focus: first
     layout:
-      type: grid
-      cell-size: 156 196
-      cell-spacing: 10
-      flow: true
+      type: verticalBox
+      spacing: 6
 
   VerticalScrollBar
     id: characterListScrollBar
-    anchors.top: parent.top
-    anchors.bottom: separator.top
-    anchors.right: parent.right
-    margin-bottom: 10
+    anchors.top: characters.top
+    anchors.bottom: characters.bottom
+    anchors.left: characters.right
+    margin-left: 3
     step: 40
     pixels-scroll: true
+
+  CodexCharGhostButton
+    id: createButton
+    text: + Criar personagem
+    height: 28
+    anchors.left: characters.left
+    anchors.right: characterListScrollBar.right
+    anchors.bottom: separator.top
+    margin-bottom: 10
+    @onClick: CharacterList.criarPersonagem()
+
+  UIWidget
+    id: divisor
+    width: 1
+    anchors.top: parent.top
+    anchors.bottom: separator.top
+    anchors.left: characterListScrollBar.right
+    margin-left: 10
+    margin-bottom: 10
+    background-color: #1d3557
+    phantom: true
+
+  Panel
+    id: detalhe
+    anchors.top: parent.top
+    anchors.left: divisor.right
+    anchors.right: parent.right
+    anchors.bottom: separator.top
+    margin-left: 14
+    margin-bottom: 10
+
+    UIWidget
+      id: palco
+      size: 156 156
+      anchors.top: parent.top
+      anchors.left: parent.left
+      background-color: #07101c
+      border-width: 1
+      border-color: #1d3557
+      phantom: true
+
+    UIWidget
+      id: plataforma
+      size: 124 24
+      anchors.bottom: palco.bottom
+      anchors.horizontalCenter: palco.horizontalCenter
+      margin-bottom: 14
+      image-source: /modules/client_entergame/images/plataforma
+      phantom: true
+
+    UICreature
+      id: bigOutfit
+      size: 128 128
+      anchors.bottom: plataforma.verticalCenter
+      anchors.horizontalCenter: palco.horizontalCenter
+      margin-bottom: -8
+      visible: false
+      phantom: true
+
+    Label
+      id: bigInitial
+      anchors.centerIn: palco
+      font: sans-bold-16px
+      color: #3d6a96
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      id: detName
+      anchors.top: palco.bottom
+      anchors.horizontalCenter: palco.horizontalCenter
+      margin-top: 8
+      font: sans-bold-16px
+      color: #ffd84a
+      text-auto-resize: true
+      phantom: true
+
+    Label
+      id: detTemplo
+      anchors.top: detName.bottom
+      anchors.horizontalCenter: palco.horizontalCenter
+      margin-top: 4
+      font: verdana-11px-rounded
+      color: #8b9ab3
+      text-auto-resize: true
+      phantom: true
+
+    CCStat
+      id: statLevel
+      anchors.top: parent.top
+      anchors.left: palco.right
+      margin-left: 14
+
+    CCStat
+      id: statProf
+      anchors.top: parent.top
+      anchors.left: statLevel.right
+      margin-left: 6
+
+    CCStat
+      id: statCla
+      anchors.top: parent.top
+      anchors.left: statProf.right
+      margin-left: 6
+
+    CCCaption
+      id: equipeCaption
+      text: Equipe
+      anchors.top: statLevel.bottom
+      anchors.left: statLevel.left
+      margin-top: 12
+
+    Panel
+      id: equipe
+      height: 44
+      anchors.top: equipeCaption.bottom
+      anchors.left: statLevel.left
+      anchors.right: parent.right
+      margin-top: 5
+      layout:
+        type: horizontalBox
+        spacing: 5
+
+    CCCaption
+      id: insigniasCaption
+      text: Insignias
+      anchors.top: equipe.bottom
+      anchors.left: statLevel.left
+      margin-top: 12
+
+    CCCaption
+      id: kantoLabel
+      text: Kanto
+      width: 44
+      text-auto-resize: false
+      anchors.top: insigniasCaption.bottom
+      anchors.left: statLevel.left
+      margin-top: 7
+
+    Panel
+      id: kanto
+      height: 14
+      anchors.verticalCenter: kantoLabel.verticalCenter
+      anchors.left: kantoLabel.right
+      anchors.right: parent.right
+      layout:
+        type: horizontalBox
+        spacing: 5
+
+    CCCaption
+      id: johtoLabel
+      text: Johto
+      width: 44
+      text-auto-resize: false
+      anchors.top: kantoLabel.bottom
+      anchors.left: statLevel.left
+      margin-top: 8
+
+    Panel
+      id: johto
+      height: 14
+      anchors.verticalCenter: johtoLabel.verticalCenter
+      anchors.left: johtoLabel.right
+      anchors.right: parent.right
+      layout:
+        type: horizontalBox
+        spacing: 5
+
+    UIWidget
+      id: infoLinha
+      height: 1
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: infoLabel.top
+      margin-bottom: 8
+      background-color: #1d3557
+      phantom: true
+
+    Label
+      id: infoLabel
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      height: 14
+      font: verdana-11px-rounded
+      color: #8b9ab3
+      phantom: true
+
+  UIWidget
+    id: separator
+    height: 1
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: buttonOk.top
+    margin-bottom: 10
+    background-color: #1d3557
+    phantom: true
 
   Label
     id: accountStatusCaption
@@ -246,16 +494,6 @@ UIWindow
 
     $on:
       color: #e04848
-
-  UIWidget
-    id: separator
-    height: 1
-    anchors.left: parent.left
-    anchors.right: parent.right
-    anchors.bottom: buttonOk.top
-    margin-bottom: 10
-    background-color: #1c3150
-    phantom: true
 
   CodexCharButton
     id: buttonOk

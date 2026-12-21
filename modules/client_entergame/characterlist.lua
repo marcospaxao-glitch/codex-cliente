@@ -160,6 +160,115 @@ local function parseSite(url)
   return host, tonumber(port) or 80, path
 end
 
+local BADGES = {
+  'Boulder', 'Cascade', 'Thunder', 'Rainbow', 'Soul', 'Marsh', 'Volcano', 'Earth',
+  'Zephyr', 'Hive', 'Plain', 'Fog', 'Storm', 'Mineral', 'Glacier', 'Rising'
+}
+local PORTRAIT_PATH = '/modules/game_pokemonbar/bar_icon/'
+
+local function portraitOf(name)
+  local low = (name or ''):lower()
+  local path = PORTRAIT_PATH .. low .. '.png'
+  if g_resources.fileExists(path) then return path end
+  if low:sub(1, 5) == 'mega ' then
+    path = PORTRAIT_PATH .. low:sub(6):gsub(' [xy]$', '') .. '.png'
+    if g_resources.fileExists(path) then return path end
+  end
+  if low:sub(1, 6) == 'shiny ' then
+    path = PORTRAIT_PATH .. low:sub(7) .. '.png'
+    if g_resources.fileExists(path) then return path end
+  end
+  return ''
+end
+
+local function quando(t)
+  t = tonumber(t) or 0
+  if t <= 0 then return 'nunca' end
+  local hoje = os.date('%d/%m/%Y')
+  local dia = os.date('%d/%m/%Y', t)
+  if dia == hoje then return 'hoje, ' .. os.date('%H:%M', t) end
+  if dia == os.date('%d/%m/%Y', os.time() - 86400) then return 'ontem, ' .. os.date('%H:%M', t) end
+  return dia
+end
+
+local function tempoJogado(s)
+  s = tonumber(s) or 0
+  if s < 3600 then return math.floor(s / 60) .. ' min' end
+  return math.floor(s / 3600) .. ' h'
+end
+
+local function bitOn(mask, i)
+  return math.floor(mask / (2 ^ i)) % 2 == 1
+end
+
+local function setStat(win, id, caption, value)
+  local w = win:recursiveGetChildById(id)
+  if not w then return end
+  w:getChildById('caption'):setText(caption)
+  w:getChildById('value'):setText(value)
+end
+
+-- painel da direita com o personagem selecionado
+function CharacterList.mostrar(widget)
+  if not charactersWindow or not widget or widget:isDestroyed() then return end
+  local info = widget.info or {}
+  local win = charactersWindow
+  local big = win:recursiveGetChildById('bigOutfit')
+  local initial = win:recursiveGetChildById('bigInitial')
+  if info.outfit then
+    big:setOutfit(info.outfit)
+    big:setVisible(true)
+    initial:setVisible(false)
+  else
+    big:setVisible(false)
+    initial:setText((widget.characterName or '?'):sub(1, 1):upper())
+    initial:setVisible(true)
+  end
+  win:recursiveGetChildById('detName'):setText(widget.characterName or '')
+  win:recursiveGetChildById('detTemplo'):setText(info.templo and info.templo ~= '' and ('Templo: ' .. info.templo) or '')
+  setStat(win, 'statLevel', 'Level', info.level and tostring(info.level) or '-')
+  setStat(win, 'statProf', 'Profissao', info.prof or '-')
+  setStat(win, 'statCla', 'Cla', info.clan and info.clan ~= '' and info.clan or 'Sem cla')
+
+  local equipe = win:recursiveGetChildById('equipe')
+  equipe:destroyChildren()
+  local team = info.team or {}
+  for slot = 1, 6 do
+    local cell = g_ui.createWidget('CCTeamSlot', equipe)
+    local poke = team[slot]
+    if poke then
+      cell:getChildById('img'):setImageSource(portraitOf(poke.name))
+      cell:setTooltip(poke.name .. ' (nivel ' .. poke.level .. ')')
+      if slot == 1 then cell:setBorderColor('#f2c400') end
+    end
+  end
+
+  local mask = tonumber(info.badges) or 0
+  local regioes = {{'kanto', 0}, {'johto', 8}}
+  for _, r in ipairs(regioes) do
+    local box = win:recursiveGetChildById(r[1])
+    box:destroyChildren()
+    for i = 0, 7 do
+      local dot = g_ui.createWidget('CCDot', box)
+      local tem = bitOn(mask, r[2] + i)
+      dot:setOn(tem)
+      dot:setTooltip(BADGES[r[2] + i + 1] .. ' Badge' .. (tem and '' or ' (falta)'))
+    end
+  end
+  local nK, nJ = 0, 0
+  for i = 0, 7 do
+    if bitOn(mask, i) then nK = nK + 1 end
+    if bitOn(mask, 8 + i) then nJ = nJ + 1 end
+  end
+  win:recursiveGetChildById('kantoLabel'):setText('Kanto')
+  win:recursiveGetChildById('insigniasCaption'):setText('Insignias  ' .. (nK + nJ) .. '/16')
+
+  local partes = {}
+  if info.lastlogin then partes[#partes + 1] = 'Ultimo acesso: ' .. quando(info.lastlogin) end
+  if info.played and info.played > 0 then partes[#partes + 1] = 'Tempo jogado: ' .. tempoJogado(info.played) end
+  win:recursiveGetChildById('infoLabel'):setText(table.concat(partes, '   -   '))
+end
+
 local function applyInfo(list, body)
   if not list or list:isDestroyed() then return end
   local byName = {}
@@ -171,19 +280,32 @@ local function applyInfo(list, body)
     for field in (line .. '|'):gmatch('(.-)|') do f[#f + 1] = field end
     local widget = f[1] and byName[f[1]:lower()]
     if widget and not widget:isDestroyed() then
-      widget:getChildById('levelLabel'):setText('Level ' .. (tonumber(f[2]) or 0))
+      local info = {}
+      info.level = tonumber(f[2]) or 0
       local looktype = tonumber(f[3]) or 0
       if looktype > 0 then
+        info.outfit = { type = looktype, head = tonumber(f[4]) or 0, body = tonumber(f[5]) or 0,
+                        legs = tonumber(f[6]) or 0, feet = tonumber(f[7]) or 0, addons = tonumber(f[8]) or 0 }
         local creature = widget:getChildById('outfitView')
-        creature:setOutfit({ type = looktype, head = tonumber(f[4]) or 0, body = tonumber(f[5]) or 0,
-                             legs = tonumber(f[6]) or 0, feet = tonumber(f[7]) or 0, addons = tonumber(f[8]) or 0 })
+        creature:setOutfit(info.outfit)
         creature:setVisible(true)
         widget:getChildById('initial'):setVisible(false)
       end
-      local prof = PROFESSIONS[tonumber(f[9]) or 0]
-      widget:getChildById('profLabel'):setText(prof or 'Sem profissao')
-      local clan = f[10] or ''
-      widget:getChildById('clanLabel'):setText(clan ~= '' and ('Cla: ' .. clan) or 'Sem cla')
+      info.prof = PROFESSIONS[tonumber(f[9]) or 0] or 'Sem profissao'
+      info.clan = f[10] or ''
+      info.lastlogin = tonumber(f[11])
+      info.played = tonumber(f[12])
+      info.templo = f[13] or ''
+      info.badges = tonumber(f[14]) or 0
+      info.team = {}
+      for nome, nivel in (f[15] or ''):gmatch('([^:;]+):(%d+)') do
+        info.team[#info.team + 1] = { name = nome, level = tonumber(nivel) or 1 }
+      end
+      widget.info = info
+      widget:getChildById('levelLabel'):setText('Nv ' .. info.level .. '  -  ' .. info.prof)
+      widget:getChildById('profLabel'):setText(info.prof)
+      widget:getChildById('clanLabel'):setText(info.clan ~= '' and ('Cla: ' .. info.clan) or 'Sem cla')
+      if widget:isFocused() then CharacterList.mostrar(widget) end
     end
   end
 end
@@ -331,6 +453,11 @@ function CharacterList.create(characters, account, otui)
     widget.worldPort = characterInfo.worldPort
 
     connect(widget, { onDoubleClick = function () CharacterList.doLogin() return true end } )
+    connect(widget, { onFocusChange = function(self, focused) if focused then CharacterList.mostrar(self) end end })
+    if g_settings.get('last-used-character') == characterInfo.name then
+      widget:getChildById('ultimo'):setVisible(true)
+      widget:getChildById('ultimo'):setTooltip('Ultimo personagem usado')
+    end
     widget:getChildById('initial'):setText((characterInfo.name or '?'):sub(1, 1):upper())
 
     if i == 1 or (g_settings.get('last-used-character') == widget.characterName and g_settings.get('last-used-world') == widget.worldName) then
@@ -338,10 +465,14 @@ function CharacterList.create(characters, account, otui)
     end
   end
 
+  local countLabel = charactersWindow:getChildById('countLabel')
+  if countLabel then countLabel:setText(#characters .. (#characters == 1 and ' personagem' or ' personagens')) end
+
   loadCardInfo(characterList, characters)
 
   if focusLabel then
     characterList:focusChild(focusLabel, KeyboardFocusReason)
+    CharacterList.mostrar(focusLabel)
     addEvent(function() characterList:ensureChildVisible(focusLabel) end)
   end
 
@@ -425,6 +556,16 @@ function CharacterList.doLogin()
   else
     displayErrorBox(tr('Error'), tr('You must select a character to login!'))
   end
+end
+
+function CharacterList.criarPersonagem()
+  local site = EnterGame and EnterGame.getSiteUrl and EnterGame.getSiteUrl() or ''
+  if site == '' then
+    displayInfoBox('Criar personagem', 'Crie o personagem pelo site do Codex.')
+    return
+  end
+  if site:sub(-1) ~= '/' then site = site .. '/' end
+  g_platform.openUrl(site .. 'createcharacter.php')
 end
 
 function CharacterList.destroyLoadBox()
