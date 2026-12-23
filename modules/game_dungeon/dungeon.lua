@@ -126,6 +126,85 @@ local function showDetailLendario(d, detail, enter)
   end
 end
 
+-- ------------------------------------------------------------
+-- RECOMPENSAS (servidor manda no campo 18 da linha W):
+--   lugar:cid,min,max,nome~cid,min,max,nome;lugar:...
+-- ------------------------------------------------------------
+local function lerPremios(txt)
+  local p = {}
+  for lugar, itens in tostring(txt or ''):gmatch('(%d+):([^;]*)') do
+    local l = {}
+    for cid, mn, mx, nome in (itens .. '~'):gmatch('(%d+),(%d+),(%d+),([^~]*)~') do
+      l[#l + 1] = {cid = tonumber(cid), min = tonumber(mn), max = tonumber(mx), nome = nome}
+    end
+    p[tonumber(lugar)] = l
+  end
+  return p
+end
+
+local function textoQtd(it)
+  if it.min == it.max then return tostring(it.min) end
+  return it.min .. '-' .. it.max
+end
+
+local function iconePremio(pai, it)
+  local w = g_ui.createWidget('DungeonPremioIcone', pai)
+  w:getChildById('item'):setItemId(it.cid)
+  w:getChildById('qtd'):setText((it.max > 1 or it.min ~= it.max) and textoQtd(it) or '')
+  w:setTooltip(it.nome .. ': ' .. textoQtd(it) .. (it.min == it.max and '' or ' (sorteado)'))
+  return w
+end
+
+local janelaPremios = nil
+local LUGARES = {'1o lugar', '2o lugar', '3o lugar', '4o lugar'}
+
+local function abrirPremios(d)
+  if janelaPremios then janelaPremios:destroy() janelaPremios = nil end
+  janelaPremios = g_ui.createWidget('DungeonPremiosJanela', rootWidget)
+  janelaPremios:getChildById('titulo'):setText('Recompensas - ' .. d.name)
+  local desc = (d.desc ~= '' and (d.desc .. '\n\n') or '') ..
+    'O premio depende de quem mais eliminou pokemons na dungeon (ranking da equipe).'
+  janelaPremios:getChildById('desc'):setText(desc)
+  local lista = janelaPremios:getChildById('lista')
+  local algum = false
+  for i = 1, 4 do
+    local l = (d.premios or {})[i]
+    if l and #l > 0 then
+      algum = true
+      local linha = g_ui.createWidget('DungeonPremioLinha', lista)
+      linha:getChildById('lugar'):setText(LUGARES[i])
+      for _, it in ipairs(l) do iconePremio(linha:getChildById('itens'), it) end
+    end
+  end
+  if not algum then
+    local v = g_ui.createWidget('DungeonEmpty', lista)
+    v:setText('Esta dungeon ainda nao tem recompensas configuradas.')
+  end
+  local fechar = function() if janelaPremios then janelaPremios:destroy() janelaPremios = nil end end
+  janelaPremios:getChildById('fechar').onClick = fechar
+  janelaPremios.onEscape = fechar
+  janelaPremios:raise()
+  janelaPremios:focus()
+end
+
+-- faixa no detalhe: premios do 1o lugar + botao "Ver todas"
+local function mostrarFaixa(d, detail)
+  local faixa = detail:getChildById('premiosFaixa')
+  faixa:destroyChildren()
+  local l = d and d.premios and d.premios[1]
+  if not l or #l == 0 then faixa:hide() return end
+  local r = g_ui.createWidget('DungeonPremioRotulo', faixa)
+  r:setText('1o:')
+  for i = 1, math.min(4, #l) do iconePremio(faixa, l[i]) end
+  local b = g_ui.createWidget('DungeonBtnGold', faixa)
+  b:setText('Ver todas')
+  b:setWidth(70)
+  b:setHeight(26)
+  b:setMarginTop(5)
+  b.onClick = function() abrirPremios(d) end
+  faixa:show()
+end
+
 -- sala de espera: contagem local (o servidor manda os segundos quando muda)
 local minhaSala = nil    -- {key, lider, fimEm, membros = {{nome, tem}}}
 local salaEvento = nil
@@ -138,6 +217,7 @@ end
 local function desenharSala(d, detail, enter)
   local sala = detail:getChildById('sala')
   sala:show()
+  detail:getChildById('premiosFaixa'):hide()
   detail:getChildById('art'):setImageSource('')
   sala:getChildById('salaTitulo'):setText('Sala de espera  ' .. #minhaSala.membros .. '/' .. d.max)
   local lista = sala:getChildById('salaLista')
@@ -207,6 +287,7 @@ local function showDetailOndas(d, detail, enter)
   local rooms, price = detail:getChildById('roomsInfo'), detail:getChildById('priceInfo')
   local rules = detail:getChildById('rules')
   rules:setText(d.waves .. ' ondas' .. (d.boss ~= '' and (' - boss ' .. d.boss) or '') .. ' - ate ' .. d.max)
+  mostrarFaixa(d, detail)
   if not d.active then
     tag(rooms, 'breve', 'EM BREVE')
     price:setText('')
@@ -244,6 +325,7 @@ local function showDetail(d)
   detail:getChildById('sala'):hide()
   detail:getChildById('leaveButton'):hide()
   detail:getChildById('readyButton'):hide()
+  detail:getChildById('premiosFaixa'):hide()
   detail:getChildById('priceInfo'):setTooltip('')
   enter:setTooltip('')
   enter:setText('Entrar')
@@ -334,7 +416,14 @@ local function render()
   for _, d in ipairs(lista) do
     local card = g_ui.createWidget('DungeonCard', listPanel)
     if aba == 0 then cartaoLendario(card, d) else cartaoOndas(card, d) end
-    card:setTooltip(d.name)
+    local tip = d.name
+    local l1 = d.premios and d.premios[1]
+    if l1 and #l1 > 0 then
+      local t = {}
+      for _, it in ipairs(l1) do t[#t + 1] = textoQtd(it) .. 'x ' .. it.nome end
+      tip = tip .. '\nRecompensa (1o lugar): ' .. table.concat(t, ', ')
+    end
+    card:setTooltip(tip)
     card.onClick = function() select(d.key) end
     cards[d.key] = card
   end
@@ -485,7 +574,8 @@ local function onOpcode(protocol, opcode, buffer)
       newOndas[#newOndas + 1] = {key = f[2], name = f[3], tier = tonumber(f[4]) or 1, ticketName = f[5] or 'ticket',
         ticketCid = tonumber(f[6]) or 0, have = tonumber(f[7]) or 0, busy = f[8] == '1', max = tonumber(f[9]) or 4,
         waves = tonumber(f[10]) or 1, boss = f[11] or '', active = f[12] ~= '0', art = (f[13] and f[13] ~= '') and f[13] or nil,
-        salaN = tonumber(f[14]) or 0, naSala = f[15] == '1', lider = f[16] == '1'}
+        salaN = tonumber(f[14]) or 0, naSala = f[15] == '1', lider = f[16] == '1',
+        premios = lerPremios(f[18]), desc = f[19] or ''}
     end
   end
   if newRows then rows = newRows end
@@ -533,6 +623,7 @@ function terminate()
   disconnect(g_game, {onGameEnd = esconderHud})
   esconderHud()
   if salaEvento then removeEvent(salaEvento) salaEvento = nil end
+  if janelaPremios then janelaPremios:destroy() janelaPremios = nil end
   if window then window:destroy() window = nil end
   abas = {}
 end

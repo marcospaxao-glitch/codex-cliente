@@ -297,6 +297,19 @@ UIWindow
       font: verdana-11px-antialised
       color: #b8c7dc
 
+    Panel
+      id: premiosFaixa
+      anchors.top: rules.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 5
+      height: 36
+      width: 260
+      layout:
+        type: horizontalBox
+        spacing: 3
+        fit-children: true
+      visible: false
+
     DungeonBtnGold
       id: enterButton
       text: Entrar
@@ -479,3 +492,108 @@ DungeonHud < UIWidget
     layout:
       type: verticalBox
       fit-children: true
+
+DungeonPremioIcone < UIWidget
+  size: 36 36
+  image-source: /modules/game_pokemonmanager/v2/st_card
+  image-border: 6
+  phantom: false
+
+  Item
+    id: item
+    size: 32 32
+    anchors.centerIn: parent
+    virtual: true
+    phantom: true
+
+  Label
+    id: qtd
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    margin: 0 2 1 0
+    text-auto-resize: true
+    font: verdana-11px-rounded
+    color: #ffffff
+    phantom: true
+
+DungeonPremioRotulo < Label
+  width: 28
+  height: 36
+  text-align: center
+  font: verdana-11px-antialised
+  color: #f2c400
+
+DungeonPremioLinha < UIWidget
+  height: 44
+  background-color: #00000000
+  image-source: /modules/game_pokemonmanager/v2/st_topo
+  image-border: 10
+
+  Label
+    id: lugar
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    width: 70
+    font: verdana-11px-antialised
+    color: #f2c400
+
+  Panel
+    id: itens
+    anchors.left: lugar.right
+    anchors.right: parent.right
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    margin: 4 6 4 4
+    layout:
+      type: horizontalBox
+      spacing: 4
+
+DungeonPremiosJanela < UIWindow
+  size: 400 330
+  anchors.centerIn: parent
+  focusable: true
+  background-color: #00000000
+  border-width: 0
+  image-source: /modules/game_pokemonmanager/v2/st_card
+  image-border: 12
+
+  Label
+    id: titulo
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 12
+    font: sans-bold-16px
+    color: #ffd84a
+    text-auto-resize: true
+
+  Label
+    id: desc
+    anchors.top: titulo.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 8 16 0 16
+    text-wrap: true
+    text-auto-resize: true
+    text-align: center
+    font: verdana-11px-antialised
+    color: #b8c7dc
+
+  Panel
+    id: lista
+    anchors.top: desc.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 10 14 0 14
+    height: 188
+    layout:
+      type: verticalBox
+      spacing: 4
+
+  DungeonBtn
+    id: fechar
+    text: Fechar
+    width: 100
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-bottom: 12
