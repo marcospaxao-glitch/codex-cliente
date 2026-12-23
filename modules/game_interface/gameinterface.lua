@@ -109,8 +109,7 @@ function bindKeys()
     local backpack = player and player:getInventoryItem(3)
     if backpack then g_game.open(backpack) end
   end)
-  g_keyboard.bindKeyPress('PageUp', function() g_game.talk("!up") end)
-  g_keyboard.bindKeyPress('PageDown', function() g_game.talk("!down") end)
+  -- CODEX: o fly agora e por mapa (Order em si mesmo ou !fly); PageUp/PageDown nao sobe/desce mais
   g_mouse.bindPress(rootWidget, toggleOrder, MouseMidButton)
 end
 

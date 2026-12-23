@@ -1,0 +1,10 @@
+Module
+  name: game_fly
+  description: Fly por mapa (igual ao Pokemon Yellow) - opcode 145
+  author: Codex
+  autoload: true
+  autoload-priority: 1010
+  sandboxed: true
+  scripts: [ fly ]
+  @onLoad: init()
+  @onUnload: terminate()

@@ -1,0 +1,49 @@
+FlyCidade < UIButton
+  size: 18 18
+  image-source: /modules/game_fly/images/cidade
+  $hover !disabled:
+    image-source: /modules/game_fly/images/cidade_hover
+  $disabled:
+    image-source: /modules/game_fly/images/cidade_off
+
+FlyNome < Label
+  font: verdana-11px-rounded
+  color: #ffffff
+  text-auto-resize: true
+  phantom: true
+  $on:
+    color: #8b9ab3
+
+MainWindow
+  id: flyWindow
+  !text: tr('FLY')
+  size: 426 600
+  @onEscape: modules.game_fly.fechar()
+
+  Label
+    id: dica
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    text-align: center
+    font: verdana-11px-rounded
+    color: #8b9ab3
+    text: Escolha uma cidade ja visitada
+
+  UIWidget
+    id: mapa
+    size: 394 479
+    anchors.top: dica.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 6
+    image-source: /modules/game_fly/images/kanto
+    border-width: 1
+    border-color: #f2c400
+
+  Button
+    id: fechar
+    text: Fechar
+    width: 90
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    @onClick: modules.game_fly.fechar()

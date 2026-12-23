@@ -78,7 +78,7 @@ Ctrl+Shift+H  Este guia
 
 JOGO
 Botao do meio do mouse  Mover (order) o Pokemon
-PageUp / PageDown  Subir / descer voando (!up / !down)
+!fly  Abrir o mapa do Fly (voar para uma cidade ja visitada)
 Ctrl+W  Limpar textos da tela
 Ctrl+=  /  Ctrl+-  Zoom do mapa
 Ctrl+R  Reportar bug
@@ -162,8 +162,9 @@ Cada golpe tem tempo de recarga e alguns pedem level minimo.]==]},
      text = [==[O Order manda o Pokemon andar para onde voce clicar.
 
 - Botao do meio do mouse no lugar desejado, ou o botao Mover no topo.
-- Alguns Pokemon usam o Order para habilidades: voar (Fly), surfar (Ride/Surf), cortar arvore (Cut), quebrar pedra (Rock Smash) e outras.
-- Voando: PageUp / PageDown sobe ou desce de andar.]==]},
+- Alguns Pokemon usam o Order para habilidades (HM): cortar arbusto (Cut), quebrar pedra (Rock Smash), cavar (Dig), sacudir arvore (Headbutt) e surfar (Surf).
+- Cada HM libera com uma insignia: Rock Smash = Boulder, Cut = Cascade, Fly = Thunder, Dig = Rainbow, Surf = Soul.
+- Fly: Order em si mesmo com um Pokemon que voa (ou !fly) abre o mapa de Kanto. Clique numa cidade ja visitada para voar ate ela.]==]},
     {id = "captura", title = "Capturar Pokemon",
      items = {23829, 23827, 23855, 23852}, itemNames = {"Empty Pokeball", "Empty Greatball", "Empty Ultraball", "Empty Saffariball"},
      pokes = {"magikarp", "scyther"},
