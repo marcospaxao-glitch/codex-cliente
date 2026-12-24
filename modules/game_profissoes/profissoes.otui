@@ -1077,8 +1077,8 @@ ProfessionCraftWindow < UIWindow
       id: outputItem
       anchors.horizontalCenter: outputBox.horizontalCenter
       anchors.verticalCenter: outputBox.verticalCenter
-      width: 32
-      height: 32
+      width: 64
+      height: 64
       visible: false
       phantom: true
 

@@ -625,43 +625,17 @@ end
 -- ----------------------------------------------------------------- imagens
 
 function Profissoes.materialImage(id)
-  local map = {
-    [39358] = 'barra_ferro.png',
-    [39356] = 'bolas_carvao.png',
-    [1294]  = 'small_stone.png',
-    [39346] = 'base_ball.png',
-    [39342] = 'fruta_vermelha.png',
-    [39339] = 'fruta_azul.png',
-    [39341] = 'fruta_amarela.png',
-    [39344] = 'fruta_preta.png',
-
-    -- Materiais do Pescador
-    [2120]  = 'rope.png',
-    [5901]  = 'wood.png',
-    [27668] = 'water-gem.png',
-    [27678] = 'water-pendant.png',
-    [27721] = 'water-orb.png',
-    [26662] = 'pokeball.png',
-    [26660] = 'greatball.png',
-    [26688] = 'utraball.png'
-  }
-  return map[id]
+  -- Mostra sempre o desenho do proprio item (sprite do cliente), que fica
+  -- certo mesmo quando o item muda no .dat/.spr. As imagens PNG antigas
+  -- (pasta images) ficaram desatualizadas e nao sao mais usadas aqui.
+  return nil
 end
 
 function Profissoes.outputImage(id)
-  local map = {
-    [39346] = 'base_ball.png',
-    [26662] = 'pokeball.png',
-    [26660] = 'greatball.png',
-    [26688] = 'utraball.png',
-
-    -- Varas do Pescador
-    [26820] = 'old-rod.png',
-    [38897] = 'great-rod.png',
-    [38898] = 'super-rod.png',
-    [38899] = 'ultra-rod.png'
-  }
-  return map[id]
+  -- Mostra sempre o desenho do proprio item (sprite do cliente), que fica
+  -- certo mesmo quando o item muda no .dat/.spr. As imagens PNG antigas
+  -- (pasta images) ficaram desatualizadas e nao sao mais usadas aqui.
+  return nil
 end
 
 local function createMaterialLine(parent, material, index)
