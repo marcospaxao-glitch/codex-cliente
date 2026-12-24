@@ -1,0 +1,285 @@
+OnBtn < UIButton
+  height: 26
+  focusable: false
+  font: verdana-11px-antialised
+  color: #e8f0ff
+  image-source: /modules/game_pokemonmanager/v2/st_btn_blue
+  image-border: 9
+  $hover:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_blue_on
+
+OnBtnRed < UIButton
+  size: 26 26
+  focusable: false
+  font: verdana-11px-antialised
+  color: #ffffff
+  text: X
+  image-source: /modules/game_pokemonmanager/v2/st_btn_red
+  image-border: 9
+  $hover:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_red_on
+
+OnAba < UIButton
+  size: 150 28
+  focusable: false
+  font: verdana-11px-antialised
+  color: #e8f0ff
+  image-source: /modules/game_pokemonmanager/v2/st_btn_blue
+  image-border: 9
+  $hover:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_blue_on
+  $on:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_gold
+    color: #1a1400
+
+OnCab < Label
+  font: verdana-11px-antialised
+  color: #f2c400
+  height: 14
+  phantom: true
+
+OnLinha < UIWidget
+  height: 24
+  background-color: #00000000
+  image-source: /modules/game_pokemonmanager/v2/st_topo
+  image-border: 8
+  focusable: false
+  $on:
+    image-source: /modules/game_pokemonmanager/v2/st_card_on
+
+  Label
+    id: pos
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    width: 30
+    font: verdana-11px-antialised
+    color: #8b9ab3
+    phantom: true
+
+  Label
+    id: nome
+    anchors.left: pos.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 170
+    font: verdana-11px-antialised
+    color: #ffffff
+    phantom: true
+
+  Label
+    id: level
+    anchors.left: nome.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 56
+    font: verdana-11px-antialised
+    color: #dce8f5
+    phantom: true
+
+  Label
+    id: modo
+    anchors.left: level.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 96
+    font: verdana-11px-antialised
+    color: #6bd36b
+    phantom: true
+
+  Label
+    id: tempo
+    anchors.left: modo.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+    font: verdana-11px-antialised
+    color: #9fb3cf
+    phantom: true
+
+UIWindow
+  id: onlineWindow
+  size: 470 520
+  anchors.centerIn: parent
+  focusable: true
+  draggable: true
+  visible: false
+  background-color: #00000000
+  border-width: 0
+  image-source: /modules/game_pokemonmanager/v2/st_card
+  image-border: 12
+  @onEscape: modules.game_online.hide()
+
+  Label
+    id: titulo
+    text: Jogadores
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 13
+    font: sans-bold-16px
+    color: #ffd84a
+    text-auto-resize: true
+    phantom: true
+
+  OnBtnRed
+    id: fechar
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin: 9 12 0 0
+    @onClick: modules.game_online.hide()
+
+  UIWidget
+    id: linhaTopo
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 43 14 0 14
+    height: 1
+    background-color: #f2c40055
+    phantom: true
+
+  Panel
+    id: abas
+    anchors.top: linhaTopo.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 10
+    size: 308 28
+    layout:
+      type: horizontalBox
+      spacing: 8
+
+  UIWidget
+    id: topo
+    anchors.top: abas.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 10 14 0 14
+    height: 36
+    background-color: #00000000
+    image-source: /modules/game_pokemonmanager/v2/st_campo
+    image-border: 8
+
+    Label
+      id: contagem
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 12
+      font: verdana-11px-antialised
+      color: #ffffff
+      text-auto-resize: true
+
+    TextEdit
+      id: busca
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 8
+      size: 150 22
+      placeholder: Procurar nome...
+
+  Panel
+    id: cabecalho
+    anchors.top: topo.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 8 14 0 14
+    height: 16
+
+    OnCab
+      id: cPos
+      text: #
+      anchors.left: parent.left
+      anchors.top: parent.top
+      margin-left: 8
+      width: 30
+
+    OnCab
+      id: cNome
+      text: Nome
+      anchors.left: cPos.right
+      anchors.top: parent.top
+      width: 170
+
+    OnCab
+      id: cLevel
+      text: Level
+      anchors.left: cNome.right
+      anchors.top: parent.top
+      width: 56
+
+    OnCab
+      id: cModo
+      text: Modo
+      anchors.left: cLevel.right
+      anchors.top: parent.top
+      width: 96
+
+    OnCab
+      id: cTempo
+      text: Tempo
+      anchors.left: cModo.right
+      anchors.top: parent.top
+      width: 100
+
+  VerticalScrollBar
+    id: rolagem
+    anchors.top: lista.top
+    anchors.bottom: lista.bottom
+    anchors.right: parent.right
+    margin-right: 14
+    step: 24
+    pixels-scroll: true
+
+  ScrollablePanel
+    id: lista
+    anchors.top: cabecalho.bottom
+    anchors.left: parent.left
+    anchors.right: rolagem.left
+    anchors.bottom: rodape.top
+    margin: 4 2 8 14
+    vertical-scrollbar: rolagem
+    layout:
+      type: verticalBox
+      spacing: 2
+
+  Label
+    id: vazio
+    anchors.top: cabecalho.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 40 20 0 20
+    text-wrap: true
+    text-auto-resize: true
+    text-align: center
+    font: verdana-11px-antialised
+    color: #8b9ab3
+    visible: false
+
+  UIWidget
+    id: rodape
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 0 14 12 14
+    height: 28
+
+    Label
+      id: dica
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      font: verdana-11px-antialised
+      color: #8b9ab3
+      text-auto-resize: true
+
+    OnBtn
+      id: atualizar
+      text: Atualizar
+      width: 90
+      anchors.right: fecharBtn.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 6
+      @onClick: modules.game_online.atualizar()
+
+    OnBtn
+      id: fecharBtn
+      text: Fechar
+      width: 90
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      @onClick: modules.game_online.hide()
