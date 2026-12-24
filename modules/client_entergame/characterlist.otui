@@ -280,8 +280,8 @@ UIWindow
     id: createButton
     text: + Criar personagem
     height: 28
-    anchors.left: characters.left
-    anchors.right: characterListScrollBar.right
+    width: 216
+    anchors.left: parent.left
     anchors.bottom: separator.top
     margin-bottom: 10
     @onClick: CharacterList.criarPersonagem()
