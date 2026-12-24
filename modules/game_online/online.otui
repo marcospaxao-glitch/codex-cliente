@@ -203,10 +203,10 @@ UIWindow
 
   VerticalScrollBar
     id: rolagem
-    anchors.top: lista.top
-    anchors.bottom: lista.bottom
+    anchors.top: cabecalho.bottom
+    anchors.bottom: rodape.top
     anchors.right: parent.right
-    margin-right: 14
+    margin: 4 14 8 0
     step: 24
     pixels-scroll: true
 
