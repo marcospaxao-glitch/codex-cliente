@@ -48,20 +48,11 @@ OnLinha < UIWidget
     image-source: /modules/game_pokemonmanager/v2/st_card_on
 
   Label
-    id: pos
+    id: nome
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
-    margin-left: 8
-    width: 30
-    font: verdana-11px-antialised
-    color: #8b9ab3
-    phantom: true
-
-  Label
-    id: nome
-    anchors.left: pos.right
-    anchors.verticalCenter: parent.verticalCenter
-    width: 170
+    margin-left: 10
+    width: 190
     font: verdana-11px-antialised
     color: #ffffff
     phantom: true
@@ -182,19 +173,12 @@ UIWindow
     height: 16
 
     OnCab
-      id: cPos
-      text: #
-      anchors.left: parent.left
-      anchors.top: parent.top
-      margin-left: 8
-      width: 30
-
-    OnCab
       id: cNome
       text: Nome
-      anchors.left: cPos.right
+      anchors.left: parent.left
       anchors.top: parent.top
-      width: 170
+      margin-left: 10
+      width: 190
 
     OnCab
       id: cLevel

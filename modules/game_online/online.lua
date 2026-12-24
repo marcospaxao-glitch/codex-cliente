@@ -58,11 +58,10 @@ local function desenhar()
   local lista = janela:getChildById('lista')
   lista:destroyChildren()
   local n = 0
-  for i, p in ipairs(dados[aba]) do
+  for _, p in ipairs(dados[aba]) do
     if busca == '' or p.nome:lower():find(busca, 1, true) then
       n = n + 1
       local l = g_ui.createWidget('OnLinha', lista)
-      l:getChildById('pos'):setText(i .. '.')
       l:getChildById('nome'):setText(p.nome)
       l:getChildById('level'):setText(tostring(p.level))
       l:getChildById('modo'):setText(up and p.modo or '')
