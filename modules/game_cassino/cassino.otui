@@ -32,26 +32,26 @@ CsAba < UIButton
 
 CsSimbolo < UIWidget
   phantom: true
+  clipping: true
 
   Item
     id: item
-    anchors.centerIn: parent
-    size: 64 64
+    anchors.fill: parent
     virtual: true
     phantom: true
     visible: false
 
   UICreature
     id: poke
-    anchors.centerIn: parent
-    size: 72 72
+    anchors.fill: parent
     phantom: true
     visible: false
 
   UIWidget
     id: img
-    anchors.centerIn: parent
-    size: 56 56
+    anchors.fill: parent
+    image-fixed-ratio: true
+    image-smooth: true
     phantom: true
     visible: false
 
@@ -63,28 +63,29 @@ CsRolo < UIWidget
   CsSimbolo
     id: simbolo
     anchors.fill: parent
+    margin: 15
 
 CsTabelaLinha < UIWidget
-  height: 26
+  height: 30
   phantom: true
 
   CsSimbolo
     id: s1
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
-    size: 26 26
+    size: 28 28
 
   CsSimbolo
     id: s2
     anchors.left: s1.right
     anchors.verticalCenter: parent.verticalCenter
-    size: 26 26
+    size: 28 28
 
   CsSimbolo
     id: s3
     anchors.left: s2.right
     anchors.verticalCenter: parent.verticalCenter
-    size: 26 26
+    size: 28 28
 
   Label
     id: paga
@@ -135,8 +136,8 @@ CsPremio < UIWidget
     id: icone
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
-    margin-left: 6
-    size: 48 48
+    margin-left: 8
+    size: 40 40
 
   Label
     id: nome
@@ -189,7 +190,7 @@ UIWindow
 
   UIButton
     id: fechar
-    size: 26 26
+    size: 28 28
     anchors.top: parent.top
     anchors.right: parent.right
     margin: 9 12 0 0
@@ -306,7 +307,7 @@ UIWindow
       margin-top: 4
       layout:
         type: grid
-        cell-size: 160 26
+        cell-size: 160 30
         cell-spacing: 2
         flow: true
 
