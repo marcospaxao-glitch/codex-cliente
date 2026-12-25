@@ -1,0 +1,10 @@
+Module
+  name: game_cassino
+  description: Cassino (Game Corner) - caca-niquel, fichas e premios
+  author: Codex
+  autoload: true
+  autoload-priority: 1010
+  scripts: [ cassino ]
+  sandboxed: true
+  @onLoad: init()
+  @onUnload: terminate()

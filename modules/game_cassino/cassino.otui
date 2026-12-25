@@ -1,0 +1,357 @@
+CsBtn < UIButton
+  height: 28
+  focusable: false
+  font: verdana-11px-antialised
+  color: #e8f0ff
+  image-source: /modules/game_pokemonmanager/v2/st_btn_blue
+  image-border: 9
+  $hover:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_blue_on
+  $disabled:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_off
+    color: #7d8796
+
+CsBtnGold < CsBtn
+  color: #1a1400
+  image-source: /modules/game_pokemonmanager/v2/st_btn_gold
+  $hover:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_gold_on
+
+CsAba < UIButton
+  size: 150 28
+  focusable: false
+  font: verdana-11px-antialised
+  color: #e8f0ff
+  image-source: /modules/game_pokemonmanager/v2/st_btn_blue
+  image-border: 9
+  $hover:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_blue_on
+  $on:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_gold
+    color: #1a1400
+
+CsSimbolo < UIWidget
+  phantom: true
+
+  Item
+    id: item
+    anchors.centerIn: parent
+    size: 64 64
+    virtual: true
+    phantom: true
+    visible: false
+
+  UICreature
+    id: poke
+    anchors.centerIn: parent
+    size: 72 72
+    phantom: true
+    visible: false
+
+  UIWidget
+    id: img
+    anchors.centerIn: parent
+    size: 56 56
+    phantom: true
+    visible: false
+
+CsRolo < UIWidget
+  size: 110 110
+  image-source: /modules/game_pokemonmanager/v2/st_campo
+  image-border: 8
+
+  CsSimbolo
+    id: simbolo
+    anchors.fill: parent
+
+CsTabelaLinha < UIWidget
+  height: 26
+  phantom: true
+
+  CsSimbolo
+    id: s1
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    size: 26 26
+
+  CsSimbolo
+    id: s2
+    anchors.left: s1.right
+    anchors.verticalCenter: parent.verticalCenter
+    size: 26 26
+
+  CsSimbolo
+    id: s3
+    anchors.left: s2.right
+    anchors.verticalCenter: parent.verticalCenter
+    size: 26 26
+
+  Label
+    id: paga
+    anchors.left: s3.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    font: verdana-11px-antialised
+    color: #ffd84a
+    text-auto-resize: true
+
+CsPacote < UIWidget
+  height: 44
+  image-source: /modules/game_pokemonmanager/v2/st_topo
+  image-border: 8
+
+  Label
+    id: qtd
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 14
+    font: sans-bold-16px
+    color: #ffd84a
+    text-auto-resize: true
+
+  Label
+    id: preco
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 160
+    font: verdana-11px-antialised
+    color: #dce8f5
+    text-auto-resize: true
+
+  CsBtnGold
+    id: comprar
+    text: Comprar
+    width: 90
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+
+CsPremio < UIWidget
+  height: 52
+  image-source: /modules/game_pokemonmanager/v2/st_topo
+  image-border: 8
+
+  CsSimbolo
+    id: icone
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    size: 48 48
+
+  Label
+    id: nome
+    anchors.left: icone.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    width: 190
+    font: verdana-11px-antialised
+    color: #ffffff
+
+  Label
+    id: preco
+    anchors.left: nome.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 100
+    font: verdana-11px-antialised
+    color: #ffd84a
+
+  CsBtnGold
+    id: trocar
+    text: Trocar
+    width: 80
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+
+UIWindow
+  id: cassinoWindow
+  size: 520 500
+  anchors.centerIn: parent
+  focusable: true
+  draggable: true
+  visible: false
+  background-color: #00000000
+  border-width: 0
+  image-source: /modules/game_pokemonmanager/v2/st_card
+  image-border: 12
+  @onEscape: modules.game_cassino.hide()
+
+  Label
+    id: titulo
+    text: Cassino
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 13
+    font: sans-bold-16px
+    color: #ffd84a
+    text-auto-resize: true
+    phantom: true
+
+  UIButton
+    id: fechar
+    size: 26 26
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin: 9 12 0 0
+    text: X
+    color: #ffffff
+    font: verdana-11px-antialised
+    focusable: false
+    image-source: /modules/game_pokemonmanager/v2/st_btn_red
+    image-border: 9
+    @onClick: modules.game_cassino.hide()
+
+  UIWidget
+    id: linhaTopo
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 43 14 0 14
+    height: 1
+    background-color: #f2c40055
+    phantom: true
+
+  UIWidget
+    id: saldoBarra
+    anchors.top: linhaTopo.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 8 14 0 14
+    height: 30
+    image-source: /modules/game_pokemonmanager/v2/st_campo
+    image-border: 8
+
+    Label
+      id: fichas
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 12
+      font: verdana-11px-antialised
+      color: #ffd84a
+      text-auto-resize: true
+
+    Label
+      id: dinheiro
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-right: 12
+      font: verdana-11px-antialised
+      color: #9fb3cf
+      text-auto-resize: true
+
+  Panel
+    id: abas
+    anchors.top: saldoBarra.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 8
+    size: 466 28
+    layout:
+      type: horizontalBox
+      spacing: 8
+
+  Panel
+    id: pCaca
+    anchors.top: abas.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: aviso.top
+    margin: 10 14 6 14
+
+    Panel
+      id: rolos
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+      size: 346 110
+      layout:
+        type: horizontalBox
+        spacing: 8
+
+    Label
+      id: resultado
+      anchors.top: rolos.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      height: 20
+      text-align: center
+      font: sans-bold-16px
+      color: #ffffff
+
+    Panel
+      id: apostas
+      anchors.top: resultado.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 6
+      size: 346 28
+      layout:
+        type: horizontalBox
+        spacing: 8
+
+    Label
+      id: tabelaTitulo
+      text: Pagamentos (x aposta)
+      anchors.top: apostas.bottom
+      anchors.left: parent.left
+      margin: 10 4 0 0
+      font: verdana-11px-antialised
+      color: #8b9ab3
+      text-auto-resize: true
+
+    Panel
+      id: tabela
+      anchors.top: tabelaTitulo.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-top: 4
+      layout:
+        type: grid
+        cell-size: 160 26
+        cell-spacing: 2
+        flow: true
+
+  Panel
+    id: pFichas
+    anchors.top: abas.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: aviso.top
+    margin: 10 14 6 14
+    visible: false
+    layout:
+      type: verticalBox
+      spacing: 6
+
+  ScrollablePanel
+    id: pPremios
+    anchors.top: abas.bottom
+    anchors.left: parent.left
+    anchors.right: rolagemPremios.left
+    anchors.bottom: aviso.top
+    margin: 10 2 6 14
+    vertical-scrollbar: rolagemPremios
+    visible: false
+    layout:
+      type: verticalBox
+      spacing: 4
+
+  VerticalScrollBar
+    id: rolagemPremios
+    anchors.top: abas.bottom
+    anchors.bottom: aviso.top
+    anchors.right: parent.right
+    margin: 10 14 6 0
+    step: 52
+    pixels-scroll: true
+    visible: false
+
+  Label
+    id: aviso
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 0 14 14 14
+    height: 18
+    text-align: center
+    font: verdana-11px-antialised
+    color: #9fb3cf
