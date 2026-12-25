@@ -898,6 +898,9 @@ function Profissoes.openCraftWindow(recipeId)
 
   win:recursiveGetChildById('craftButton').onClick = function() Profissoes.requestCraft(recipe.id) end
   win:recursiveGetChildById('cancelButton').onClick = function() Profissoes.closeCraftWindow() end
+  local craftX = win:recursiveGetChildById('craftCloseX')
+  if craftX then craftX.onClick = function() Profissoes.closeCraftWindow() end end
+  win.onEscape = function() Profissoes.closeCraftWindow() end
 
   Profissoes.updateCraftMaterials(recipeId)
   Profissoes.updateCraftWindow()
@@ -906,6 +909,15 @@ function Profissoes.openCraftWindow(recipeId)
   if Profissoes.crafting then
     Profissoes.startCraftTimer()
   end
+end
+
+local function ligarFechar(win)
+  if not win then return end
+  for _, id in ipairs({'closeX', 'closeButton'}) do
+    local b = win:recursiveGetChildById(id)
+    if b then b.onClick = function() Profissoes.hide() end end
+  end
+  win.onEscape = function() Profissoes.hide() end
 end
 
 function Profissoes.closeCraftWindow()
@@ -1162,6 +1174,7 @@ end
 
 function Profissoes.show()
   if not Profissoes.window or Profissoes.window:isDestroyed() then Profissoes.window = g_ui.displayUI('profissoes') end
+  ligarFechar(Profissoes.window)
   Profissoes.window:show(); Profissoes.window:raise(); Profissoes.window:focus()
   Profissoes.updateHeader(); Profissoes.refreshCategories(); Profissoes.refreshRecipes(); Profissoes.request()
 end
@@ -1190,6 +1203,7 @@ function init()
   if Profissoes.window and not Profissoes.window:isDestroyed() then Profissoes.window:destroy() end
   if Profissoes.craftWindow and not Profissoes.craftWindow:isDestroyed() then Profissoes.craftWindow:destroy() end
   Profissoes.window = g_ui.displayUI('profissoes'); Profissoes.window:hide()
+  ligarFechar(Profissoes.window)
   local root = modules.game_interface and modules.game_interface.getRootPanel() or rootWidget
   g_keyboard.bindKeyPress('Ctrl+J', Profissoes.toggle, root)
   connect(g_game, {onGameStart=Profissoes.onGameStart, onGameEnd=Profissoes.onGameEnd}, true)
