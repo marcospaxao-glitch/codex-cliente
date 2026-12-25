@@ -1206,6 +1206,10 @@ function init()
   ligarFechar(Profissoes.window)
   local root = modules.game_interface and modules.game_interface.getRootPanel() or rootWidget
   g_keyboard.bindKeyPress('Ctrl+J', Profissoes.toggle, root)
+  local tm = modules.client_topmenu
+  if tm and tm.addRightGameButton and not Profissoes.menuButton then
+    Profissoes.menuButton = tm.addRightGameButton('codexProfissoesButton', 'Profissoes (Ctrl+J)', '/images/topbuttons/codex/profissoes', function() Profissoes.toggle() end)
+  end
   connect(g_game, {onGameStart=Profissoes.onGameStart, onGameEnd=Profissoes.onGameEnd}, true)
   modules.game_profissoes = Profissoes; g_logger.info('[Profissoes] Modulo carregado. Atalho: Ctrl+J. OPCODE=90')
   if g_game.isOnline() then Profissoes.tryRegisterOpcode() end
@@ -1213,7 +1217,7 @@ end
 
 function terminate()
   local root = modules.game_interface and modules.game_interface.getRootPanel() or rootWidget
-  g_keyboard.unbindKeyPress('Ctrl+J', root); if Profissoes.retryEvent then removeEvent(Profissoes.retryEvent); Profissoes.retryEvent=nil end
+  g_keyboard.unbindKeyPress('Ctrl+J', root); if Profissoes.menuButton then Profissoes.menuButton:destroy(); Profissoes.menuButton=nil end; if Profissoes.retryEvent then removeEvent(Profissoes.retryEvent); Profissoes.retryEvent=nil end
   Profissoes.stopCraftTimer(); Profissoes.closeCraftWindow()
   if Profissoes.opcodeRegistered then pcall(function() ProtocolGame.unregisterExtendedOpcode(Profissoes.OPCODE) end) end
   disconnect(g_game, {onGameStart=Profissoes.onGameStart, onGameEnd=Profissoes.onGameEnd}); safeDestroy(Profissoes.window); Profissoes.window=nil; Profissoes.opcodeRegistered=false; modules.game_profissoes=nil
