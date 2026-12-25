@@ -1,6 +1,6 @@
 // =====================================================================
 //  Sistema de Profissoes - mesmo padrao visual do Pokemon Manager
-//  Cards #0c1828 / fundo #101F3E, barra dourada #f2c400 nos titulos
+//  Imagens do Pokemon Manager v2 (st_card, st_topo, st_campo, st_btn_*)
 // =====================================================================
 
 ProfSectionTitle < Label
@@ -22,98 +22,78 @@ ProfSectionTitle < Label
     phantom: true
 
 ProfCard < Panel
-  background-color: #0c1828
-  border-width: 1
-  border-color: #1c3350
+  image-source: /modules/game_pokemonmanager/v2/st_topo
+  image-border: 8
   focusable: false
 
-ButtonShopProfession < Button
+ButtonShopProfession < UIButton
   width: 96
   height: 26
-  font: verdana-9px-bold
-  color: #dce8f5
-  background-color: #142038
-  border-width: 1
-  border-color: #294765
+  focusable: false
+  font: verdana-11px-antialised
+  color: #e8f0ff
   text-align: center
+  image-source: /modules/game_pokemonmanager/v2/st_btn_blue
+  image-border: 9
 
   $hover !disabled:
-    background-color: #1c3350
-    border-color: #f2c400
+    image-source: /modules/game_pokemonmanager/v2/st_btn_blue_on
     color: #ffffff
 
-  $pressed:
-    background-color: #0c1828
-
   $disabled:
-    background-color: #0c1828
-    border-color: #1c3350
-    color: #4f6178
+    image-source: /modules/game_pokemonmanager/v2/st_btn_off
+    color: #7d8796
 
 ProfPrimaryButton < ButtonShopProfession
-  color: #8ff09a
-  background-color: #0f2230
-  border-color: #2c5a4a
+  color: #1a1400
+  image-source: /modules/game_pokemonmanager/v2/st_btn_gold
 
   $hover !disabled:
-    background-color: #153a2c
-    border-color: #72e6a0
-    color: #ffffff
-
-  $pressed:
-    background-color: #0c1828
+    image-source: /modules/game_pokemonmanager/v2/st_btn_gold_on
+    color: #1a1400
 
   $disabled:
-    background-color: #0c1828
-    border-color: #1c3350
-    color: #4f6178
+    image-source: /modules/game_pokemonmanager/v2/st_btn_off
+    color: #7d8796
 
-ProfCloseButton < Button
+ProfCloseButton < UIButton
   width: 26
   height: 26
   text: X
-  font: verdana-10px-bold
-  color: #e7edf7
-  background-color: #0a1a2a
-  border-width: 1
-  border-color: #1a3850
+  focusable: false
+  font: verdana-11px-antialised
+  color: #ffffff
+  image-source: /modules/game_pokemonmanager/v2/st_btn_red
+  image-border: 9
 
   $hover:
-    background-color: #2a4d68
-    border-color: #f2c400
-    color: #ffffff
+    image-source: /modules/game_pokemonmanager/v2/st_btn_red_on
 
 ProfessionCategoryButton < UIButton
-  height: 34
+  height: 32
   margin-bottom: 4
+  focusable: false
   text-offset: 36 0
   text-align: left
-  icon-rect: 12 9 16 16
+  icon-rect: 12 8 16 16
   icon-size: 16 16
-  font: verdana-9px-bold
-  color: #9bb6dc
+  font: verdana-11px-antialised
+  color: #e8f0ff
   text-auto-resize: false
-  background-color: #0c1828
-  border-width: 1
-  border-color: #1c3350
-  border-left: 3 #3a5170
+  image-source: /modules/game_pokemonmanager/v2/st_btn_blue
+  image-border: 9
 
   $hover !checked:
-    background-color: #142038
-    border-color: #294765
-    border-left: 3 #8fd3ff
+    image-source: /modules/game_pokemonmanager/v2/st_btn_blue_on
     color: #ffffff
 
   $checked:
-    background-color: #142038
-    border-color: #6b5a1a
-    border-left: 3 #f2c400
-    color: #ffd24a
+    image-source: /modules/game_pokemonmanager/v2/st_btn_gold
+    color: #1a1400
 
   $disabled:
-    background-color: #0a1524
-    border-left: 3 #1c3350
-    color: #4f6178
+    image-source: /modules/game_pokemonmanager/v2/st_btn_off
+    color: #7d8796
 
 // ============================================================ JANELA 1
 
@@ -121,10 +101,10 @@ ProfessionWindow < UIWindow
   id: profissoesWindow
   size: 840 566
   focusable: true
-  background-color: #101F3E
-  border-width: 1
-  border-color: #1c3350
-  opacity: 0.99
+  background-color: #00000000
+  border-width: 0
+  image-source: /modules/game_pokemonmanager/v2/st_card
+  image-border: 12
   @onEscape: Profissoes.hide()
 
   Panel
@@ -136,24 +116,14 @@ ProfessionWindow < UIWindow
     focusable: false
     phantom: true
 
-    Panel
-      anchors.left: parent.left
-      anchors.verticalCenter: parent.verticalCenter
-      width: 3
-      height: 18
-      margin-left: 14
-      background-color: #f2c400
-      focusable: false
-      phantom: true
-
     Label
       id: windowTitle
-      anchors.left: parent.left
+      anchors.horizontalCenter: parent.horizontalCenter
       anchors.verticalCenter: parent.verticalCenter
-      margin-left: 24
-      text: "PROFISSOES"
-      font: verdana-12px-bold
-      color: #dce8f5
+      text: "Profissoes"
+      font: sans-bold-16px
+      color: #ffd84a
+      text-auto-resize: true
       phantom: true
 
     Label
@@ -172,7 +142,7 @@ ProfessionWindow < UIWindow
       id: closeX
       anchors.right: parent.right
       anchors.verticalCenter: parent.verticalCenter
-      margin-right: 10
+      margin-right: 12
       @onClick: Profissoes.hide()
 
     Panel
@@ -180,9 +150,9 @@ ProfessionWindow < UIWindow
       anchors.left: parent.left
       anchors.right: parent.right
       anchors.bottom: parent.bottom
-      height: 2
-      background-color: #f2c400
-      opacity: 0.85
+      margin: 0 14 0 14
+      height: 1
+      background-color: #f2c40055
       focusable: false
       phantom: true
 
@@ -192,7 +162,7 @@ ProfessionWindow < UIWindow
     anchors.left: parent.left
     anchors.right: parent.right
     height: 92
-    margin: 10 12 0 12
+    margin: 10 14 0 14
     focusable: false
 
     Panel
@@ -202,9 +172,8 @@ ProfessionWindow < UIWindow
       anchors.left: parent.left
       anchors.right: parent.horizontalCenter
       margin-right: 4
-      background-color: #0c1828
-      border-width: 1
-      border-color: #1c3350
+      image-source: /modules/game_pokemonmanager/v2/st_topo
+      image-border: 8
       focusable: false
 
       Panel
@@ -213,6 +182,7 @@ ProfessionWindow < UIWindow
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         width: 3
+        margin: 6 0 6 4
         background-color: #3a5170
         focusable: false
 
@@ -224,9 +194,8 @@ ProfessionWindow < UIWindow
         height: 44
         margin-left: 12
         margin-top: 10
-        background-color: #0a1422
-        border-width: 1
-        border-color: #1c3350
+        image-source: /modules/game_pokemonmanager/v2/st_campo
+        image-border: 8
         focusable: false
 
       UIWidget
@@ -307,7 +276,8 @@ ProfessionWindow < UIWindow
         margin-left: 10
         margin-right: 12
         margin-top: 61
-        background-color: #091522
+        image-source: /modules/game_pokemonmanager/v2/st_campo
+        image-border: 8
         focusable: false
 
         UIWidget
@@ -348,9 +318,8 @@ ProfessionWindow < UIWindow
       anchors.left: parent.horizontalCenter
       anchors.right: parent.right
       margin-left: 4
-      background-color: #0c1828
-      border-width: 1
-      border-color: #1c3350
+      image-source: /modules/game_pokemonmanager/v2/st_topo
+      image-border: 8
       focusable: false
 
       Panel
@@ -359,6 +328,7 @@ ProfessionWindow < UIWindow
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         width: 3
+        margin: 6 0 6 4
         background-color: #3a5170
         focusable: false
 
@@ -370,9 +340,8 @@ ProfessionWindow < UIWindow
         height: 44
         margin-left: 12
         margin-top: 10
-        background-color: #0a1422
-        border-width: 1
-        border-color: #1c3350
+        image-source: /modules/game_pokemonmanager/v2/st_campo
+        image-border: 8
         focusable: false
 
       UIWidget
@@ -453,7 +422,8 @@ ProfessionWindow < UIWindow
         margin-left: 10
         margin-right: 12
         margin-top: 61
-        background-color: #091522
+        image-source: /modules/game_pokemonmanager/v2/st_campo
+        image-border: 8
         focusable: false
 
         UIWidget
@@ -493,7 +463,7 @@ ProfessionWindow < UIWindow
     anchors.top: headerPanel.bottom
     anchors.left: parent.left
     width: 190
-    margin: 12 0 0 12
+    margin: 12 0 0 14
 
   Panel
     id: categoryPanel
@@ -501,7 +471,7 @@ ProfessionWindow < UIWindow
     anchors.left: parent.left
     anchors.bottom: footer.top
     width: 190
-    margin: 6 0 8 12
+    margin: 6 0 8 14
     focusable: false
 
     ScrollablePanel
@@ -538,7 +508,7 @@ ProfessionWindow < UIWindow
     anchors.right: parent.right
     width: 280
     height: 14
-    margin-right: 12
+    margin-right: 14
     text: ""
     text-align: right
     font: verdana-8px-bold
@@ -550,9 +520,11 @@ ProfessionWindow < UIWindow
     anchors.left: categoryPanel.right
     anchors.right: parent.right
     anchors.bottom: footer.top
-    margin: 6 12 8 10
-    padding: 4
-    padding-right: 14
+    margin: 6 14 8 10
+    padding: 6
+    padding-right: 16
+    image-source: /modules/game_pokemonmanager/v2/st_campo
+    image-border: 8
     vertical-scrollbar: recipeScrollbar
     layout:
       type: grid
@@ -565,6 +537,7 @@ ProfessionWindow < UIWindow
     anchors.top: recipeList.top
     anchors.bottom: recipeList.bottom
     anchors.right: recipeList.right
+    margin: 4 4 4 0
     width: 10
     step: 20
     pixels-scroll: true
@@ -586,7 +559,8 @@ ProfessionWindow < UIWindow
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: parent.bottom
-    height: 36
+    height: 40
+    margin: 0 4 8 4
     focusable: false
 
     Label
@@ -636,7 +610,8 @@ ProfessionWindow < UIWindow
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: parent.bottom
-    background-color: #101F3E
+    margin: 0 6 8 6
+    background-color: #0a1933
     visible: false
     focusable: false
 
@@ -685,6 +660,7 @@ ProfessionWindow < UIWindow
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         width: 3
+        margin: 6 0 6 4
         background-color: #3a5170
         focusable: false
 
@@ -736,22 +712,30 @@ ProfessionWindow
 ProfessionChoiceCard < UIButton
   width: 198
   height: 330
-  background-color: #0c1828
-  border-width: 1
-  border-color: #1c3350
+  focusable: false
+  image-source: /modules/game_pokemonmanager/v2/st_topo
+  image-border: 8
 
   $hover !disabled:
-    background-color: #142038
+    image-source: /modules/game_pokemonmanager/v2/st_card_on
+    image-border: 12
+
+  $on:
+    image-source: /modules/game_pokemonmanager/v2/st_card_on
+    image-border: 12
 
   $disabled:
-    background-color: #0a1524
+    image-source: /modules/game_pokemonmanager/v2/st_card
+    image-border: 12
+    opacity: 0.75
 
   UIWidget
     id: cardStrip
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: parent.right
-    height: 4
+    height: 3
+    margin: 8 10 0 10
     background-color: #3a5170
     phantom: true
 
@@ -761,10 +745,9 @@ ProfessionChoiceCard < UIButton
     anchors.horizontalCenter: parent.horizontalCenter
     width: 64
     height: 64
-    margin-top: 18
-    background-color: #0a1422
-    border-width: 1
-    border-color: #1c3350
+    margin-top: 16
+    image-source: /modules/game_pokemonmanager/v2/st_campo
+    image-border: 8
     phantom: true
 
   UIWidget
@@ -838,27 +821,24 @@ ProfessionChoiceCard < UIButton
     text-auto-resize: false
     font: verdana-8px-bold
     color: #7f94b1
-    background-color: #0a1422
+    image-source: /modules/game_pokemonmanager/v2/st_campo
+    image-border: 8
     phantom: true
 
 // ------------------------------------------------------ card de receita
 
 ProfessionProductCard < UIButton
   size: 114 150
-  background-color: #0c1828
-  border-width: 1
-  border-color: #1c3350
+  focusable: false
+  image-source: /modules/game_pokemonmanager/v2/st_topo
+  image-border: 8
 
   $hover !disabled:
-    background-color: #142038
-    border-color: #f2c400
-
-  $pressed:
-    background-color: #0a1422
+    image-source: /modules/game_pokemonmanager/v2/st_card_on
+    image-border: 12
 
   $disabled:
-    background-color: #0a1524
-    border-color: #1c3350
+    opacity: 0.7
 
   UIWidget
     id: rarityStrip
@@ -866,6 +846,7 @@ ProfessionProductCard < UIButton
     anchors.left: parent.left
     anchors.right: parent.right
     height: 3
+    margin: 6 10 0 10
     background-color: #8FA3B8
     phantom: true
 
@@ -877,8 +858,8 @@ ProfessionProductCard < UIButton
     height: 18
     text-align: center
     font: verdana-8px-bold
+    margin-top: 2
     color: #ffffff
-    background-color: #0a1422
     text-auto-resize: false
     phantom: true
 
@@ -888,8 +869,9 @@ ProfessionProductCard < UIButton
     anchors.horizontalCenter: parent.horizontalCenter
     width: 56
     height: 56
-    margin-top: 7
-    background-color: #0a1422
+    margin-top: 5
+    image-source: /modules/game_pokemonmanager/v2/st_campo
+    image-border: 8
     border-width: 1
     border-color: #1c3350
     phantom: true
@@ -970,6 +952,7 @@ ProfessionProductCard < UIButton
     anchors.left: parent.left
     anchors.right: parent.right
     height: 3
+    margin: 0 10 6 10
     background-color: #1c3350
     phantom: true
 
@@ -980,10 +963,10 @@ ProfessionCraftWindow < UIWindow
   size: 480 648
   anchors.centerIn: parent
   focusable: true
-  background-color: #101F3E
-  border-width: 1
-  border-color: #1c3350
-  opacity: 0.99
+  background-color: #00000000
+  border-width: 0
+  image-source: /modules/game_pokemonmanager/v2/st_card
+  image-border: 12
   @onEscape: Profissoes.closeCraftWindow()
 
   Panel
@@ -995,34 +978,25 @@ ProfessionCraftWindow < UIWindow
     focusable: false
     phantom: true
 
-    Panel
-      anchors.left: parent.left
-      anchors.verticalCenter: parent.verticalCenter
-      width: 3
-      height: 16
-      margin-left: 12
-      background-color: #f2c400
-      focusable: false
-      phantom: true
-
     Label
       id: craftTitle
       anchors.left: parent.left
       anchors.right: craftCloseX.left
       anchors.verticalCenter: parent.verticalCenter
-      height: 16
-      margin-left: 22
+      height: 18
+      margin-left: 40
       margin-right: 8
       text: "FABRICAR"
-      font: verdana-10px-bold
-      color: #dce8f5
+      text-align: center
+      font: sans-bold-16px
+      color: #ffd84a
       phantom: true
 
     ProfCloseButton
       id: craftCloseX
       anchors.right: parent.right
       anchors.verticalCenter: parent.verticalCenter
-      margin-right: 8
+      margin-right: 12
       @onClick: Profissoes.closeCraftWindow()
 
     Panel
@@ -1030,9 +1004,9 @@ ProfessionCraftWindow < UIWindow
       anchors.left: parent.left
       anchors.right: parent.right
       anchors.bottom: parent.bottom
-      height: 2
-      background-color: #f2c400
-      opacity: 0.85
+      margin: 0 14 0 14
+      height: 1
+      background-color: #f2c40055
       focusable: false
       phantom: true
 
@@ -1042,7 +1016,7 @@ ProfessionCraftWindow < UIWindow
     anchors.left: parent.left
     anchors.right: parent.right
     height: 86
-    margin: 10 10 0 10
+    margin: 10 14 0 14
 
     Panel
       id: outputAccent
@@ -1050,6 +1024,7 @@ ProfessionCraftWindow < UIWindow
       anchors.top: parent.top
       anchors.bottom: parent.bottom
       width: 3
+      margin: 6 0 6 4
       background-color: #f2c400
       focusable: false
 
@@ -1060,7 +1035,8 @@ ProfessionCraftWindow < UIWindow
       width: 66
       height: 66
       margin-left: 14
-      background-color: #0a1422
+      image-source: /modules/game_pokemonmanager/v2/st_campo
+      image-border: 8
       border-width: 1
       border-color: #294765
 
@@ -1130,7 +1106,7 @@ ProfessionCraftWindow < UIWindow
     anchors.top: outputPanel.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin: 10 10 0 10
+    margin: 10 14 0 14
 
   ScrollablePanel
     id: materialList
@@ -1138,12 +1114,11 @@ ProfessionCraftWindow < UIWindow
     anchors.left: parent.left
     anchors.right: parent.right
     height: 118
-    margin: 5 10 0 10
+    margin: 5 14 0 14
     padding: 3
     padding-right: 16
-    background-color: #0c1828
-    border-width: 1
-    border-color: #1c3350
+    image-source: /modules/game_pokemonmanager/v2/st_campo
+    image-border: 8
     vertical-scrollbar: materialScrollbar
     layout:
       type: verticalBox
@@ -1165,7 +1140,7 @@ ProfessionCraftWindow < UIWindow
     anchors.top: materialList.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin: 10 10 0 10
+    margin: 10 14 0 14
 
   ProfCard
     id: currentCraftPanel
@@ -1173,7 +1148,7 @@ ProfessionCraftWindow < UIWindow
     anchors.left: parent.left
     anchors.right: parent.right
     height: 72
-    margin: 5 10 0 10
+    margin: 5 14 0 14
 
     Panel
       id: currentCraftAccent
@@ -1181,6 +1156,7 @@ ProfessionCraftWindow < UIWindow
       anchors.top: parent.top
       anchors.bottom: parent.bottom
       width: 3
+      margin: 6 0 6 4
       background-color: #3a5170
       focusable: false
 
@@ -1191,9 +1167,8 @@ ProfessionCraftWindow < UIWindow
       width: 52
       height: 52
       margin-left: 12
-      background-color: #0a1422
-      border-width: 1
-      border-color: #1c3350
+      image-source: /modules/game_pokemonmanager/v2/st_campo
+      image-border: 8
 
     UIWidget
       id: currentCraftImage
@@ -1257,7 +1232,8 @@ ProfessionCraftWindow < UIWindow
       margin-left: 12
       margin-right: 12
       margin-bottom: 12
-      background-color: #091522
+      image-source: /modules/game_pokemonmanager/v2/st_campo
+      image-border: 8
       focusable: false
 
       UIWidget
@@ -1275,7 +1251,7 @@ ProfessionCraftWindow < UIWindow
     anchors.top: currentCraftPanel.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin: 10 10 0 10
+    margin: 10 14 0 14
 
   Label
     id: queueCount
@@ -1283,7 +1259,7 @@ ProfessionCraftWindow < UIWindow
     anchors.right: parent.right
     width: 110
     height: 14
-    margin-right: 10
+    margin-right: 14
     text-align: right
     font: verdana-8px-bold
     color: #8fd3ff
@@ -1294,11 +1270,10 @@ ProfessionCraftWindow < UIWindow
     anchors.left: parent.left
     anchors.right: parent.right
     height: 76
-    margin: 5 10 0 10
+    margin: 5 14 0 14
     padding: 4
-    background-color: #0c1828
-    border-width: 1
-    border-color: #1c3350
+    image-source: /modules/game_pokemonmanager/v2/st_campo
+    image-border: 8
     layout:
       type: horizontalBox
       spacing: 4
@@ -1320,7 +1295,7 @@ ProfessionCraftWindow < UIWindow
     anchors.top: queueList.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    margin: 10 10 0 10
+    margin: 10 14 0 14
 
   Panel
     id: readyBox
@@ -1328,11 +1303,10 @@ ProfessionCraftWindow < UIWindow
     anchors.bottom: materialStatus.top
     anchors.left: parent.left
     anchors.right: parent.right
-    margin: 5 10 6 10
+    margin: 5 14 6 14
     padding: 4
-    background-color: #0c1828
-    border-width: 1
-    border-color: #1c3350
+    image-source: /modules/game_pokemonmanager/v2/st_campo
+    image-border: 8
     layout:
       type: horizontalBox
       spacing: 4
@@ -1354,7 +1328,7 @@ ProfessionCraftWindow < UIWindow
     anchors.left: parent.left
     anchors.right: parent.right
     height: 14
-    margin: 0 10 8 10
+    margin: 0 14 8 14
     text-auto-resize: false
     text-align: center
     font: verdana-9px-bold
@@ -1366,24 +1340,23 @@ ProfessionCraftWindow < UIWindow
     anchors.right: cancelButton.left
     width: 150
     margin-right: 6
-    margin-bottom: 10
+    margin-bottom: 14
     text: "FABRICAR"
 
   ButtonShopProfession
     id: cancelButton
     anchors.bottom: parent.bottom
     anchors.right: parent.right
-    margin-right: 10
-    margin-bottom: 10
+    margin-right: 14
+    margin-bottom: 14
     text: "CANCELAR"
 
 // ------------------------------------------------------ cards auxiliares
 
 ProfessionQueueCard < Panel
   size: 72 66
-  background-color: #0a1422
-  border-width: 1
-  border-color: #1c3350
+  image-source: /modules/game_pokemonmanager/v2/st_topo
+  image-border: 8
 
   Label
     id: queuePosition
@@ -1394,8 +1367,8 @@ ProfessionQueueCard < Panel
     text-align: center
     text-auto-resize: false
     font: verdana-8px-bold
+    margin-top: 2
     color: #ffd24a
-    background-color: #101F3E
 
   UIWidget
     id: queueIcon
@@ -1443,12 +1416,12 @@ ProfessionQueueCard < Panel
 
 ProfessionRewardCard < Panel
   size: 84 88
-  background-color: #0f2230
-  border-width: 1
-  border-color: #2c5a4a
+  image-source: /modules/game_pokemonmanager/v2/st_topo
+  image-border: 8
 
   $hover:
-    border-color: #72e6a0
+    image-source: /modules/game_pokemonmanager/v2/st_card_on
+    image-border: 12
 
   Label
     id: rewardPosition
@@ -1459,8 +1432,8 @@ ProfessionRewardCard < Panel
     text-align: center
     text-auto-resize: false
     font: verdana-8px-bold
+    margin-top: 2
     color: #72e6a0
-    background-color: #101F3E
 
   UIWidget
     id: rewardIcon
@@ -1510,16 +1483,15 @@ ProfessionRewardCard < Panel
     anchors.bottom: parent.bottom
     anchors.horizontalCenter: parent.horizontalCenter
     width: 72
-    height: 16
-    margin-bottom: 3
+    height: 18
+    margin-bottom: 5
     text: "COLETAR"
     font: verdana-8px-bold
 
 ProfessionMaterialLine < Panel
   height: 36
-  background-color: #0c1828
-  border-width: 1
-  border-color: #1c3350
+  image-source: /modules/game_pokemonmanager/v2/st_topo
+  image-border: 8
 
   Panel
     id: materialAccent
@@ -1527,6 +1499,7 @@ ProfessionMaterialLine < Panel
     anchors.top: parent.top
     anchors.bottom: parent.bottom
     width: 3
+    margin: 6 0 6 4
     background-color: #3a5170
     focusable: false
 
@@ -1536,10 +1509,9 @@ ProfessionMaterialLine < Panel
     anchors.verticalCenter: parent.verticalCenter
     width: 30
     height: 30
-    margin-left: 9
-    background-color: #0a1422
-    border-width: 1
-    border-color: #1c3350
+    margin-left: 10
+    image-source: /modules/game_pokemonmanager/v2/st_campo
+    image-border: 8
 
   UIWidget
     id: materialIcon

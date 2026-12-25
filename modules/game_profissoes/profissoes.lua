@@ -514,6 +514,7 @@ function Profissoes.refreshChooser()
         end
       end
       card:setBorderColor(selected and info.color or '#1C3350')
+      card:setOn(selected)
       card:setEnabled(selectable)
       card.onClick = function() if selectable then Profissoes.selectChoice(key) end end
     end
