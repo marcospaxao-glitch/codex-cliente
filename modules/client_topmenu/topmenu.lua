@@ -4,7 +4,7 @@
 -- addRightGameToggleButton...), entao nenhum modulo precisa mudar.
 --
 -- Esquerda : botoes do sistema (sair, opcoes, som...)
--- Centro   : Mochila, Equipe, Bolsa de Loot, Pesca, Manager, Evoluir,
+-- Centro   : Mochila, Equipe, Bolsa de Loot, Pesca, Profissoes, Manager, Evoluir,
 --            Pokedex, Mover, Celular | Combate | Atalhos | Social |
 --            Recompensas | Informacoes, Loja, Painel ADM
 --            Ordem e grupos na tabela LAYOUT. Busca dentro da grade.
@@ -20,6 +20,7 @@ local SETTINGS_KEY = 'codexTopbar'
 -- icone novo por id do botao (primeiro) ou pelo nome do arquivo do icone
 local ICON_BY_ID = {
   codexJornadaButton = 'shieldstar',
+  codexProfissoesButton = 'profissoes',
   logoutButton = 'logout', optionsButton = 'options', audioButton = 'audio', hotkeysButton = 'hotkeys',
   battleButton = 'battle', vipListButton = 'viplist', minimapButton = 'minimap',
   questLogButton = 'questlog', skillsButton = 'skills', inventoryButton = 'inventory', lootButton = 'loot',
@@ -89,6 +90,7 @@ local LAYOUT = {
     {label = 'Equipe', ids = {'healthInfo_pokemons', 'pokemonsButton', 'teamButton', 'poketeamButton', 'pokemonTeamButton'}, words = {'equipe'}},
     {label = 'Bolsa de Loot', ids = {'lootBagButton', 'lootbagButton', 'bolsaButton'}, words = {'bolsa de loot', 'bolsa', 'lootbag'}, exclude = {'autoloot'}},
     {label = 'Pesca', ids = {'healthInfo_varas', 'varasButton', 'fishingButton'}, words = {'pesca', 'vara', 'fishing'}},
+    {label = 'Profissoes', ids = {'codexProfissoesButton'}, words = {'profiss'}},
     {label = 'Manager', ids = {'healthInfo_info', 'pokemonManagerButton', 'managerButton'}, words = {'manager'}},
     {label = 'Evoluir', ids = {'healthInfo_evolve', 'evolveButton', 'evolutionButton'}, words = {'evolu'}},
     {label = 'Pokedex', ids = {'healthInfo_pokedex', 'pokedexButton'}, words = {'pokedex'}},
