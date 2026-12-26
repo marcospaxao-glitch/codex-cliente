@@ -41,14 +41,12 @@ EqCaixa < UIWidget
 EqSlotBase < UIButton
   height: 54
   focusable: false
-  image-source: /modules/game_pokemonmanager/v2/st_topo
-  image-border: 8
+  image-source: /modules/game_pokemonmanager/v2/st_linha
+  image-border: 6
   $hover:
-    image-source: /modules/game_pokemonmanager/v2/st_card_on
-    image-border: 12
+    image-source: /modules/game_pokemonmanager/v2/st_linha_eu
   $on:
-    image-source: /modules/game_pokemonmanager/v2/st_card_on
-    image-border: 12
+    image-source: /modules/game_pokemonmanager/v2/st_linha_eu
 
 EqSlotE < EqSlotBase
   EqCaixa
@@ -120,11 +118,10 @@ EqLinha < UIButton
   height: 44
   margin-bottom: 4
   focusable: false
-  image-source: /modules/game_pokemonmanager/v2/st_topo
-  image-border: 8
+  image-source: /modules/game_pokemonmanager/v2/st_linha
+  image-border: 6
   $hover:
-    image-source: /modules/game_pokemonmanager/v2/st_card_on
-    image-border: 12
+    image-source: /modules/game_pokemonmanager/v2/st_linha_eu
 
   EqCaixa
     id: caixa
