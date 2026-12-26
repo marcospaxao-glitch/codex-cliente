@@ -15,6 +15,9 @@ local sel = 1
 local refino = {chance = {}, preco = {}, max = 10, pedraCid = 0, pedraNome = 'Pedra de Refino', pedras = 0, tirarGema = 0}
 local modoLista = nil     -- 'pecas' | 'gemas'
 local mudandoExibir = false
+local vendo = nil         -- nome do jogador cujos equipamentos estou vendo (nil = os meus)
+local slotsOutro = {}
+local function dados() return vendo and slotsOutro or slots end
 
 local function send(t)
   local p = g_game.getProtocolGame()
@@ -54,6 +57,7 @@ end
 
 function show()
   if not janela then return end
+  vendo = nil
   janela:show() janela:raise() janela:focus()
   send('OPEN')
 end
@@ -70,7 +74,7 @@ end
 
 local function atualizarSlots()
   for n, wd in pairs(widgets) do
-    local s = slots[n]
+    local s = dados()[n]
     wd:setOn(n == sel)
     setItem(wd:getChildById('caixa'), s and s.cid or 0)
     wd:getChildById('nome'):setText(s and nomeComRefino(s) or '')
@@ -82,16 +86,21 @@ end
 
 local function atualizarDetalhe()
   if not janela then return end
-  local s = slots[sel]
+  local s = dados()[sel]
   local temPeca = s ~= nil
   w('detalhe'):setVisible(modoLista == nil)
+  local meu = vendo == nil
+  for _, id in ipairs({'bRefinar', 'bEncaixar', 'bTirarGema', 'bTrocar', 'bRemover', 'dRefino', 'exibir'}) do
+    local x = w(id) if x then x:setVisible(meu) end
+  end
+  w('titulo'):setText(meu and 'Equipamentos' or ('Equipamentos de ' .. vendo))
   w('lista'):setVisible(modoLista ~= nil)
   setItem(w('dCaixa'), temPeca and s.cid or 0)
   w('dNome'):setText(temPeca and nomeComRefino(s) or ('Espaco vazio: ' .. (nomesSlot[sel] or '')))
   w('bTrocar'):setText(temPeca and 'Trocar' or 'Equipar')
   w('bRemover'):setEnabled(temPeca)
   if not temPeca then
-    w('dSub'):setText('Clique em Equipar para ver as pecas da sua mochila que servem aqui.')
+    w('dSub'):setText(vendo and 'Nada equipado aqui.' or 'Clique em Equipar para ver as pecas da sua mochila que servem aqui.')
     w('dGemas'):setText('')
     w('dBonus'):setText('')
     w('dRefino'):setText('')
@@ -127,7 +136,7 @@ local function selecionar(n)
   modoLista = nil
   atualizarSlots()
   atualizarDetalhe()
-  if not slots[n] then
+  if not dados()[n] and not vendo then
     modoLista = 'pecas'
     w('lTitulo'):setText('Pecas para: ' .. (nomesSlot[n] or ''))
     w('lItens'):destroyChildren()
@@ -180,8 +189,14 @@ local function onOpcode(protocol, opcode, buffer)
     if cb then mudandoExibir = true cb:setChecked(p[2] == '1') mudandoExibir = false end
   elseif cmd == 'P' then
     refino.pedras = tonumber(p[2]) or 0
-  elseif cmd == 'S' then
-    slots = {}
+  elseif cmd == 'W' then
+    vendo = p[2]
+    slotsOutro = {}
+    modoLista = nil
+    sel = 1
+  elseif cmd == 'S' or cmd == 'XS' then
+    local alvoSlots = {}
+    if cmd == 'S' then slots = alvoSlots else slotsOutro = alvoSlots end
     for i = 2, #p do
       local c = split(p[i], '~')
       local n = tonumber(c[1])
@@ -191,15 +206,17 @@ local function onOpcode(protocol, opcode, buffer)
         for _, g in ipairs(split(c[8], ',')) do if g ~= '' then gc[#gc + 1] = tonumber(g) end end
         local bonus = {}
         for _, b in ipairs(split(c[9], ';')) do if b ~= '' then bonus[#bonus + 1] = b end end
-        slots[n] = {id = tonumber(c[2]), cid = tonumber(c[3]), nome = c[4], refino = tonumber(c[5]) or 0,
+        alvoSlots[n] = {id = tonumber(c[2]), cid = tonumber(c[3]), nome = c[4], refino = tonumber(c[5]) or 0,
           encaixes = tonumber(c[6]) or 0, gemas = gn, gemCids = gc, bonus = bonus}
       end
     end
     if modoLista == 'gemas' then modoLista = nil end
-    if modoLista == 'pecas' and slots[sel] then modoLista = nil end
+    if modoLista == 'pecas' and dados()[sel] then modoLista = nil end
+    if cmd == 'S' and vendo then return end
     atualizarSlots()
     atualizarDetalhe()
-  elseif cmd == 'T' then
+  elseif cmd == 'T' or cmd == 'XT' then
+    if (cmd == 'T') == (vendo ~= nil) then return end
     local linhas = {}
     for _, b in ipairs(split(p[2], ';')) do if b ~= '' then linhas[#linhas + 1] = b end end
     w('tTexto'):setText(#linhas > 0 and table.concat(linhas, '\n') or 'Nenhum equipamento com bonus.')
@@ -285,6 +302,8 @@ end
 local function onGameEnd()
   hide()
   slots = {}
+  vendo = nil
+  slotsOutro = {}
 end
 
 function init()
@@ -296,11 +315,24 @@ function init()
   end
   g_keyboard.bindKeyDown(HOTKEY, toggle)
   connect(g_game, {onGameEnd = onGameEnd})
+  -- menu do botao direito no personagem: "Ver Equipamentos"
+  local gi = modules.game_interface
+  if gi and gi.addMenuHook then
+    gi.addMenuHook('codexequip', 'Ver Equipamentos', function(_, _, _, criatura)
+      if not criatura then return end
+      if criatura:isLocalPlayer() then show() return end
+      send('VIEW|' .. criatura:getId())
+    end, function(_, _, _, criatura)
+      return criatura ~= nil and criatura:isPlayer()
+    end)
+  end
 end
 
 function terminate()
   disconnect(g_game, {onGameEnd = onGameEnd})
   g_keyboard.unbindKeyDown(HOTKEY)
+  local gi = modules.game_interface
+  if gi and gi.removeMenuHook then pcall(gi.removeMenuHook, 'codexequip') end
   pcall(function() ProtocolGame.unregisterExtendedOpcode(OPCODE) end)
   if botaoTopo then botaoTopo:destroy() botaoTopo = nil end
   if janela then janela:destroy() janela = nil end
