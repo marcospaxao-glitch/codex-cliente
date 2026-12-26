@@ -1,0 +1,10 @@
+Module
+  name: game_codexequip
+  description: Equipamentos do treinador (janela estilo Ragnarok, bonus, refino, gemas e conjuntos)
+  author: Codex
+  autoload: true
+  autoload-priority: 1011
+  scripts: [ codexequip ]
+  sandboxed: true
+  @onLoad: init()
+  @onUnload: terminate()

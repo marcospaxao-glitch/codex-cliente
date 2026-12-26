@@ -2,7 +2,7 @@ Module
   name: game_codexvisual
   description: Visuais no personagem (asas e pecas por cima do outfit)
   author: Marcos
-  autoload: true
+  autoload: false
   autoload-priority: 1006
   scripts: [ codexvisual ]
   sandboxed: true

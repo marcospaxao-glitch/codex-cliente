@@ -21,6 +21,7 @@ local SETTINGS_KEY = 'codexTopbar'
 local ICON_BY_ID = {
   codexJornadaButton = 'shieldstar',
   codexProfissoesButton = 'profissoes',
+  codexEquipButton = 'equipamentos',
   logoutButton = 'logout', optionsButton = 'options', audioButton = 'audio', hotkeysButton = 'hotkeys',
   battleButton = 'battle', vipListButton = 'viplist', minimapButton = 'minimap',
   questLogButton = 'questlog', skillsButton = 'skills', inventoryButton = 'inventory', lootButton = 'loot',
@@ -116,7 +117,7 @@ local LAYOUT = {
     {id = 'social', name = 'Social', icon = 'perfil', icon2 = 'skills', slots = {
       {label = 'Insignias', ids = {'codexInsigniasButton', 'healthInfo_badge', 'badgeButton', 'badgesButton', 'gymButton'}, words = {'insign', 'badge'}},
       {label = 'VIP', ids = {'vipListButton', 'vipButton'}, words = {'vip'}},
-      {label = 'Visuais', ids = {'codexVisualButton'}, words = {'visuais'}},
+      {label = 'Equipamentos', ids = {'codexEquipButton'}, words = {'equipamento'}},
     }},
     {id = 'recompensas', name = 'Recompensas', icon = 'gift', slots = {
       {label = 'Recompensa', ids = {'dailyRewardButton', 'rewardButton'}, words = {'recompensa', 'daily', 'reward'}},

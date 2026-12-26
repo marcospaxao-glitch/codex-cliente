@@ -1,0 +1,472 @@
+// ============================================================
+//  CODEX - EQUIPAMENTOS (opcode 148)  - padrao Pokemon Manager v2
+//  10 espacos (5 de cada lado) e no meio: detalhes + bonus totais
+// ============================================================
+
+EqBtn < UIButton
+  height: 26
+  focusable: false
+  font: verdana-11px-antialised
+  color: #e8f0ff
+  image-source: /modules/game_pokemonmanager/v2/st_btn_blue
+  image-border: 9
+  $hover !disabled:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_blue_on
+  $disabled:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_off
+    color: #7d8796
+
+EqBtnGold < EqBtn
+  color: #1a1400
+  image-source: /modules/game_pokemonmanager/v2/st_btn_gold
+  $hover !disabled:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_gold_on
+    color: #1a1400
+  $disabled:
+    image-source: /modules/game_pokemonmanager/v2/st_btn_off
+    color: #7d8796
+
+EqCaixa < UIWidget
+  image-source: /modules/game_pokemonmanager/v2/st_campo
+  image-border: 8
+  phantom: true
+
+  Item
+    id: item
+    anchors.fill: parent
+    margin: 4
+    virtual: true
+    phantom: true
+
+EqSlotBase < UIButton
+  height: 54
+  focusable: false
+  image-source: /modules/game_pokemonmanager/v2/st_topo
+  image-border: 8
+  $hover:
+    image-source: /modules/game_pokemonmanager/v2/st_card_on
+    image-border: 12
+  $on:
+    image-source: /modules/game_pokemonmanager/v2/st_card_on
+    image-border: 12
+
+EqSlotE < EqSlotBase
+  EqCaixa
+    id: caixa
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    size: 44 44
+
+  Label
+    id: nome
+    anchors.left: caixa.right
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin: 8 8 0 8
+    height: 30
+    font: verdana-11px-antialised
+    color: #e8f0ff
+    text-wrap: true
+    text-auto-resize: false
+    phantom: true
+
+  Label
+    id: tipo
+    anchors.left: caixa.right
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 0 8 6 8
+    height: 12
+    font: verdana-9px
+    color: #7f94b1
+    phantom: true
+
+EqSlotD < EqSlotBase
+  EqCaixa
+    id: caixa
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 6
+    size: 44 44
+
+  Label
+    id: nome
+    anchors.left: parent.left
+    anchors.right: caixa.left
+    anchors.top: parent.top
+    margin: 8 8 0 8
+    height: 30
+    font: verdana-11px-antialised
+    color: #e8f0ff
+    text-align: right
+    text-wrap: true
+    text-auto-resize: false
+    phantom: true
+
+  Label
+    id: tipo
+    anchors.left: parent.left
+    anchors.right: caixa.left
+    anchors.bottom: parent.bottom
+    margin: 0 8 6 8
+    height: 12
+    font: verdana-9px
+    color: #7f94b1
+    text-align: right
+    phantom: true
+
+EqLinha < UIButton
+  height: 44
+  margin-bottom: 4
+  focusable: false
+  image-source: /modules/game_pokemonmanager/v2/st_topo
+  image-border: 8
+  $hover:
+    image-source: /modules/game_pokemonmanager/v2/st_card_on
+    image-border: 12
+
+  EqCaixa
+    id: caixa
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 5
+    size: 36 36
+
+  Label
+    id: nome
+    anchors.left: caixa.right
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin: 6 8 0 8
+    height: 14
+    font: verdana-11px-antialised
+    color: #ffd84a
+    phantom: true
+
+  Label
+    id: bonus
+    anchors.left: caixa.right
+    anchors.right: parent.right
+    anchors.top: nome.bottom
+    margin: 2 8 0 8
+    height: 18
+    font: verdana-9px
+    color: #9fb3cf
+    text-wrap: true
+    text-auto-resize: false
+    phantom: true
+
+EqTitulo < Label
+  height: 14
+  font: verdana-11px-antialised
+  color: #ffd84a
+  phantom: true
+
+UIWindow
+  id: equipWindow
+  size: 780 410
+  anchors.centerIn: parent
+  draggable: true
+  focusable: true
+  image-source: /modules/game_pokemonmanager/v2/st_card
+  image-border: 12
+  @onEscape: modules.game_codexequip.hide()
+
+  Label
+    id: titulo
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 12
+    text: Equipamentos
+    font: sans-bold-16px
+    color: #ffd84a
+    text-auto-resize: true
+    phantom: true
+
+  UIButton
+    id: fechar
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin: 9 12 0 0
+    size: 26 26
+    text: X
+    focusable: false
+    font: verdana-11px-antialised
+    color: #ffffff
+    image-source: /modules/game_pokemonmanager/v2/st_btn_red
+    image-border: 9
+    $hover:
+      image-source: /modules/game_pokemonmanager/v2/st_btn_red_on
+
+  UIWidget
+    id: linhaTopo
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 43 14 0 14
+    height: 1
+    background-color: #f2c40055
+    phantom: true
+
+  Panel
+    id: colEsq
+    anchors.top: linhaTopo.bottom
+    anchors.left: parent.left
+    margin: 10 0 0 14
+    width: 214
+    height: 302
+    layout:
+      type: verticalBox
+      spacing: 8
+
+  Panel
+    id: colDir
+    anchors.top: linhaTopo.bottom
+    anchors.right: parent.right
+    margin: 10 14 0 0
+    width: 214
+    height: 302
+    layout:
+      type: verticalBox
+      spacing: 8
+
+  Panel
+    id: centro
+    anchors.top: linhaTopo.bottom
+    anchors.left: colEsq.right
+    anchors.right: colDir.left
+    anchors.bottom: parent.bottom
+    margin: 10 10 14 10
+    image-source: /modules/game_pokemonmanager/v2/st_campo
+    image-border: 8
+
+    // ---------------- detalhes da peca escolhida
+    Panel
+      id: detalhe
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 8 10 0 10
+      height: 196
+
+      EqCaixa
+        id: dCaixa
+        anchors.top: parent.top
+        anchors.left: parent.left
+        size: 48 48
+
+      Label
+        id: dNome
+        anchors.top: parent.top
+        anchors.left: dCaixa.right
+        anchors.right: parent.right
+        margin: 2 0 0 8
+        height: 16
+        font: verdana-11px-antialised
+        color: #ffd84a
+        text-auto-resize: false
+
+      Label
+        id: dSub
+        anchors.top: dNome.bottom
+        anchors.left: dCaixa.right
+        anchors.right: parent.right
+        margin: 3 0 0 8
+        height: 26
+        font: verdana-9px
+        color: #9fb3cf
+        text-wrap: true
+        text-auto-resize: false
+
+      EqCaixa
+        id: g1
+        anchors.top: dCaixa.bottom
+        anchors.left: parent.left
+        margin-top: 6
+        size: 30 30
+
+      EqCaixa
+        id: g2
+        anchors.top: g1.top
+        anchors.left: g1.right
+        margin-left: 4
+        size: 30 30
+
+      Label
+        id: dGemas
+        anchors.left: g2.right
+        anchors.right: bTrocar.left
+        anchors.verticalCenter: g1.verticalCenter
+        margin-left: 6
+        margin-right: 4
+        height: 26
+        font: verdana-9px
+        color: #9fb3cf
+        text-wrap: true
+        text-auto-resize: false
+
+      Label
+        id: dBonus
+        anchors.top: g1.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 6
+        height: 46
+        font: verdana-11px-antialised
+        color: #72e6a0
+        text-wrap: true
+        text-auto-resize: false
+
+      Label
+        id: dRefino
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: bRefinar.top
+        margin-bottom: 4
+        height: 12
+        font: verdana-9px
+        color: #ffd24a
+        text-auto-resize: false
+
+      EqBtnGold
+        id: bRefinar
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+        width: 92
+        text: Refinar
+
+      EqBtn
+        id: bEncaixar
+        anchors.left: bRefinar.right
+        anchors.bottom: parent.bottom
+        margin-left: 4
+        width: 92
+        text: Encaixar
+
+      EqBtn
+        id: bTirarGema
+        anchors.left: bEncaixar.right
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        margin-left: 4
+        text: Tirar gema
+
+      EqBtn
+        id: bRemover
+        anchors.right: parent.right
+        anchors.verticalCenter: g1.verticalCenter
+        width: 74
+        height: 24
+        text: Remover
+
+      EqBtn
+        id: bTrocar
+        anchors.right: bRemover.left
+        anchors.verticalCenter: g1.verticalCenter
+        margin-right: 4
+        width: 66
+        height: 24
+        text: Trocar
+
+    // ---------------- lista (pecas ou gemas da mochila)
+    Panel
+      id: lista
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 8 10 0 10
+      height: 196
+      visible: false
+
+      EqTitulo
+        id: lTitulo
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: bVoltar.left
+        margin-right: 6
+        margin-top: 5
+
+      EqBtn
+        id: bVoltar
+        anchors.top: parent.top
+        anchors.right: parent.right
+        width: 70
+        height: 22
+        text: Voltar
+
+      ScrollablePanel
+        id: lItens
+        anchors.top: bVoltar.bottom
+        anchors.left: parent.left
+        anchors.right: lBarra.left
+        anchors.bottom: parent.bottom
+        margin-top: 6
+        margin-right: 4
+        vertical-scrollbar: lBarra
+        layout:
+          type: verticalBox
+
+      VerticalScrollBar
+        id: lBarra
+        anchors.top: bVoltar.bottom
+        margin-top: 6
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        width: 10
+        step: 30
+        pixels-scroll: true
+
+    UIWidget
+      id: linhaMeio
+      anchors.top: detalhe.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 8 10 0 10
+      height: 1
+      background-color: #f2c40044
+      phantom: true
+
+    // ---------------- bonus totais
+    EqTitulo
+      id: tTitulo
+      anchors.top: linhaMeio.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin: 6 10 0 10
+      text: Bonus totais
+
+    Label
+      id: tTexto
+      anchors.top: tTitulo.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: tSets.top
+      margin: 4 10 2 10
+      font: verdana-9px
+      color: #dce8f5
+      text-wrap: true
+      text-auto-resize: false
+
+    Label
+      id: tSets
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: aviso.top
+      margin: 0 10 2 10
+      height: 12
+      font: verdana-9px
+      color: #ffd24a
+      text-auto-resize: false
+
+    Label
+      id: aviso
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin: 0 10 6 10
+      height: 14
+      font: verdana-11px-antialised
+      color: #9fb3cf
+      text-align: center
+      text-auto-resize: false
