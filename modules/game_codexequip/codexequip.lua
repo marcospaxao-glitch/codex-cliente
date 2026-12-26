@@ -112,8 +112,8 @@ local function atualizarDetalhe()
     w('dRefino'):setText('Refino maximo alcancado.')
     w('bRefinar'):setEnabled(false)
   else
-    w('dRefino'):setText('Para +' .. prox .. ': chance ' .. (refino.chance[prox] or 0) .. '%, ' .. fmt(refino.preco[prox] or 0) ..
-      ' de dinheiro e 1 ' .. refino.pedraNome .. ' (voce tem ' .. refino.pedras .. ')')
+    w('dRefino'):setText('Refino para +' .. prox .. ': ' .. (refino.chance[prox] or 0) .. '% de chance\n' ..
+      'Custo: ' .. fmt(refino.preco[prox] or 0) .. ' + 1 ' .. refino.pedraNome .. ' (voce tem ' .. refino.pedras .. ')')
     w('bRefinar'):setEnabled(true)
   end
   w('bEncaixar'):setEnabled(#s.gemas < s.encaixes)

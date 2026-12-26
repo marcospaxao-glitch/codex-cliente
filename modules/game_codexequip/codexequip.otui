@@ -309,7 +309,7 @@ UIWindow
         anchors.left: parent.left
         anchors.right: parent.right
         margin-top: 6
-        height: 46
+        height: 34
         font: verdana-11px-antialised
         color: #72e6a0
         text-wrap: true
@@ -321,9 +321,10 @@ UIWindow
         anchors.right: parent.right
         anchors.bottom: bRefinar.top
         margin-bottom: 4
-        height: 12
+        height: 24
         font: verdana-9px
         color: #ffd24a
+        text-wrap: true
         text-auto-resize: false
 
       EqBtnGold
