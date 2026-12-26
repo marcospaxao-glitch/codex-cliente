@@ -44,9 +44,9 @@ EqSlotBase < UIButton
   image-source: /modules/game_pokemonmanager/v2/st_linha
   image-border: 6
   $hover:
-    image-source: /modules/game_pokemonmanager/v2/st_linha_eu
+    image-source: /modules/game_codexequip/images/slot_ouro
   $on:
-    image-source: /modules/game_pokemonmanager/v2/st_linha_eu
+    image-source: /modules/game_codexequip/images/slot_ouro
 
 EqSlotE < EqSlotBase
   EqCaixa
@@ -121,7 +121,7 @@ EqLinha < UIButton
   image-source: /modules/game_pokemonmanager/v2/st_linha
   image-border: 6
   $hover:
-    image-source: /modules/game_pokemonmanager/v2/st_linha_eu
+    image-source: /modules/game_codexequip/images/slot_ouro
 
   EqCaixa
     id: caixa
