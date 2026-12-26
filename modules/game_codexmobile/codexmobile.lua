@@ -490,6 +490,54 @@ local function abrirGaveta(abrir)
   if topo then topo:raise() end
 end
 
+-- janelas visiveis na gaveta (mochila, bolsa de loot, batalha...)
+local function contarJanelasGaveta()
+  local gi = modules.game_interface
+  local direita = gi and gi.getRightPanel and gi.getRightPanel()
+  local n = 0
+  if not direita then return 0 end
+  for _, w in ipairs(direita:getChildren()) do
+    local ok, classe = pcall(function() return w:getClassName() end)
+    if ok and classe == 'UIMiniWindow' and w:isVisible() then n = n + 1 end
+  end
+  return n
+end
+
+-- CODEX: abre a gaveta e, se a mochila ainda nao esta aberta, pede para abrir
+local function abrirMochila()
+  abrirGaveta(true)
+  local gi = modules.game_interface
+  local direita = gi and gi.getRightPanel and gi.getRightPanel()
+  local temJanela = false
+  if direita then
+    for _, w in ipairs(direita:getChildren()) do
+      if w:isVisible() and w:getHeight() > 30 then temJanela = true break end
+    end
+  end
+  local player = g_game.getLocalPlayer()
+  local mochila = player and player:getInventoryItem(InventorySlotBack)
+  if mochila and mochila:isContainer() then
+    local aberta = false
+    for _, c in pairs(g_game.getContainers()) do
+      local it = c:getContainerItem()
+      if it and it:getId() == mochila:getId() then aberta = true break end
+    end
+    if not aberta then g_game.open(mochila) end
+  elseif not temJanela then
+    modules.game_textmessage.displayFailureMessage('Sem mochila equipada.')
+  end
+end
+
+-- CODEX: botao do menu que abre janela na gaveta (ex.: Bolsa de Loot): se a
+-- gaveta estava fechada, a janela abria escondida. Vigia ~2 s e abre a gaveta.
+local function vigiarGaveta(antes, tentativas)
+  if gavetaAberta then return end
+  if contarJanelasGaveta() > antes then abrirGaveta(true) return end
+  if (tentativas or 0) < 8 then
+    scheduleEvent(function() vigiarGaveta(antes, (tentativas or 0) + 1) end, 250)
+  end
+end
+
 -- sem a barra do topo do PC no celular: a interface do jogo vai ate o topo
 local function esconderTopo()
   local tm = modules.client_topmenu and modules.client_topmenu.getTopMenu and modules.client_topmenu.getTopMenu()
@@ -829,7 +877,10 @@ local function mostrarGrupo(i)
     if it.icon then tile:setIcon(it.icon) end
     tile.onClick = function()
       fecharMenu()
+      if it.label == 'Mochila' then abrirMochila() return end
+      local antes = contarJanelasGaveta()
       if it.run then it.run() end
+      vigiarGaveta(antes, 0)
     end
   end
   menuCelular:getChildById('titulo'):setText('MENU  -  ' .. grupos[grupoAtual].nome)
@@ -1135,28 +1186,7 @@ local function ligarBotoes()
       abrirGaveta(false)
       return
     end
-    abrirGaveta(true)
-    -- abre a mochila se ainda nao tem nenhuma janela aberta na gaveta
-    local gi = modules.game_interface
-    local direita = gi and gi.getRightPanel and gi.getRightPanel()
-    local temJanela = false
-    if direita then
-      for _, w in ipairs(direita:getChildren()) do
-        if w:isVisible() and w:getHeight() > 30 then temJanela = true break end
-      end
-    end
-    local player = g_game.getLocalPlayer()
-    local mochila = player and player:getInventoryItem(InventorySlotBack)
-    if mochila and mochila:isContainer() then
-      local aberta = false
-      for _, c in pairs(g_game.getContainers()) do
-        local it = c:getContainerItem()
-        if it and it:getId() == mochila:getId() then aberta = true break end
-      end
-      if not aberta then g_game.open(mochila) end
-    elseif not temJanela then
-      modules.game_textmessage.displayFailureMessage('Sem mochila equipada.')
-    end
+    abrirMochila()
   end
   topo:getChildById('btnPokemon').onClick = function()
     local pk = modules.game_pokemons
