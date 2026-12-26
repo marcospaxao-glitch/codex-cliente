@@ -230,9 +230,9 @@ local function onOpcode(protocol, opcode, buffer)
     end
     modoLista = 'gemas'
     atualizarDetalhe()
-    mostrarLista('Escolha a gema', entradas, function(e)
+    mostrarLista('Escolha a gema ou carta', entradas, function(e)
       send('SOCKET|' .. slot .. '|' .. e.id)
-    end, 'Voce nao tem gemas na mochila.')
+    end, 'Voce nao tem gemas nem cartas na mochila.')
   elseif cmd == 'M' then
     avisar(p[3], p[2] == '1')
   elseif cmd == 'OPEN' then
@@ -256,7 +256,7 @@ local function montar()
   w('bEncaixar').onClick = function()
     modoLista = 'gemas'
     w('lItens'):destroyChildren()
-    w('lTitulo'):setText('Escolha a gema')
+    w('lTitulo'):setText('Escolha a gema ou carta')
     atualizarDetalhe()
     send('GEMS|' .. sel)
   end
