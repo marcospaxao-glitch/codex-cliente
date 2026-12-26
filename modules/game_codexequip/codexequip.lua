@@ -103,9 +103,9 @@ local function atualizarDetalhe()
     ' | ' .. (s.encaixes > 0 and (s.encaixes .. (s.encaixes == 1 and ' encaixe' or ' encaixes')) or 'sem encaixe'))
   w('g1'):setVisible(s.encaixes >= 1) w('g2'):setVisible(s.encaixes >= 2)
   setItem(w('g1'), s.gemCids[1] or 0) setItem(w('g2'), s.gemCids[2] or 0)
-  local gtxt = {}
-  for i = 1, s.encaixes do gtxt[#gtxt + 1] = s.gemas[i] or 'vazio' end
-  w('dGemas'):setText(table.concat(gtxt, ', '))
+  w('dGemas'):setText('Encaixes: ' .. #s.gemas .. '/' .. s.encaixes)
+  w('g1'):setTooltip(s.gemas[1] or 'Encaixe vazio')
+  w('g2'):setTooltip(s.gemas[2] or 'Encaixe vazio')
   w('dBonus'):setText(#s.bonus > 0 and table.concat(s.bonus, '\n') or 'Sem bonus')
   local prox = (s.refino or 0) + 1
   if prox > refino.max then
@@ -251,6 +251,7 @@ local function montar()
     widgets[n] = wd
   end
   w('fechar').onClick = hide
+  w('g1'):setPhantom(false) w('g2'):setPhantom(false)   -- para mostrar o nome da gema/carta
   janela.onEscape = hide
   w('bRefinar').onClick = function() send('REFINE|' .. sel) end
   w('bEncaixar').onClick = function()
