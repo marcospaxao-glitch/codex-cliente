@@ -14,6 +14,7 @@ local widgets = {}        -- [n] = widget do espaco
 local sel = 1
 local refino = {chance = {}, preco = {}, max = 10, pedraCid = 0, pedraNome = 'Pedra de Refino', pedras = 0, tirarGema = 0}
 local modoLista = nil     -- 'pecas' | 'gemas'
+local mudandoExibir = false
 
 local function send(t)
   local p = g_game.getProtocolGame()
@@ -174,6 +175,9 @@ local function onOpcode(protocol, opcode, buffer)
     refino.pedraNome = p[6] or 'Pedra de Refino'
     refino.pedras = tonumber(p[7]) or 0
     refino.tirarGema = tonumber(p[8]) or 0
+  elseif cmd == 'V' then
+    local cb = w('exibir')
+    if cb then mudandoExibir = true cb:setChecked(p[2] == '1') mudandoExibir = false end
   elseif cmd == 'P' then
     refino.pedras = tonumber(p[2]) or 0
   elseif cmd == 'S' then
@@ -271,6 +275,9 @@ local function montar()
     send('CAND|' .. sel)
   end
   w('bVoltar').onClick = function() modoLista = nil atualizarDetalhe() end
+  w('exibir').onCheckChange = function(_, marcado)
+    if not mudandoExibir then send('SHOW|' .. (marcado and '1' or '0')) end
+  end
   atualizarSlots()
   atualizarDetalhe()
 end

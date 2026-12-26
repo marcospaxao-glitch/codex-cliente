@@ -228,6 +228,17 @@ UIWindow
       type: verticalBox
       spacing: 8
 
+  CheckBox
+    id: exibir
+    anchors.top: colEsq.bottom
+    anchors.left: colEsq.left
+    margin-top: 14
+    width: 214
+    text: Exibir equipamentos no Look
+    font: verdana-11px-antialised
+    color: #dce8f5
+    tooltip: Ligado: os outros jogadores veem seus equipamentos ao dar Look (Shift + clique) em voce.
+
   Panel
     id: centro
     anchors.top: linhaTopo.bottom
