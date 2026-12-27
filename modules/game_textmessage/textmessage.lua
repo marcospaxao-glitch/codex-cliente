@@ -76,12 +76,30 @@ function calculateVisibleTime(text)
   return math.max(#text * 100, 4000)
 end
 
+-- codex: cores proprias para algumas mensagens do servidor (procura o texto)
+local CODEX_CORES_MSG = {
+  {' ganhou EV: ', '#c9a2ff'},   -- EV ganho (lilas)
+  {' de exp %(lv ', '#8fe36b'},  -- exp do pokemon (verde)
+}
+
 function displayMessage(mode, text)
   if not g_game.isOnline() then return end
 
   local msgtype = MessageTypes[mode]
   if not msgtype then
     return
+  end
+
+  if type(text) == 'string' and msgtype ~= MessageSettings.none then
+    for _, regra in ipairs(CODEX_CORES_MSG) do
+      if text:find(regra[1]) then
+        local copia = {}
+        for k, v in pairs(msgtype) do copia[k] = v end
+        copia.color = regra[2]
+        msgtype = copia
+        break
+      end
+    end
   end
 
   if msgtype == MessageSettings.none then return end
