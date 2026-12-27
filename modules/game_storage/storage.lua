@@ -164,7 +164,7 @@ local function updateFooter()
     lockBtn:setVisible(isPoke)
     lockBtn:setEnabled(selected ~= nil and selected.kind == 'poke')
     lockBtn:setText((selected and selected.locked) and 'Destrancar' or 'Cadeado')
-    lockBtn:setTooltip('Pokemon com cadeado nao aparece no Pokemon Collector, nao pode ser liberado e nao entra na Forja.')
+    lockBtn:setTooltip('Pokemon com cadeado nao aparece no Pokemon Collector e nao pode ser liberado.')
   end
   if not releaseArmed or not selected or releaseArmed ~= selected.slot then
     releaseArmed = nil
@@ -315,7 +315,7 @@ local function buildPokeGrid(pokes)
       cell:setTooltip(poke.name .. '\nNivel ' .. poke.level .. '\nHP ' .. fmt(poke.health) .. ' / ' .. fmt(poke.maxHealth) ..
         (poke.iv >= 0 and ('\nIV ' .. poke.iv .. '% (' .. poke.stars .. ' estrelas)') or '') ..
         (poke.boost > 0 and ('\nBoost +' .. poke.boost) or '') .. (poke.tags ~= '' and ('\n' .. poke.tags:gsub(',', ' / ')) or '') ..
-        (poke.locked and '\n[Cadeado] nao vende, nao libera, nao forja' or ''))
+        (poke.locked and '\n[Cadeado] nao vende, nao libera' or ''))
       -- Genes: sexo e estrelas na lateral; Tera / boost embaixo da ball
       local genesImg = '/modules/game_pokeinfo/images/'
       local genderName = ({ M = 'male', F = 'female', N = 'none' })[poke.gender or '']
@@ -1229,6 +1229,8 @@ local function buildTabs(tabs)
           openTab(target)
         end)
       end
+    elseif tab.index == -20 then
+      -- CODEX: a Forja saiu do PC (a creche estilo Pixelmon substitui)
     else
       local active = tab.index == state.tab or (tab.index == -1 and state.tab <= -3 and state.tab > -20)
       mainTab(tab.name, tab.count or 0, active, tab.name, tab.icon, function() openTab(tab.index) end, onExternalDrop)

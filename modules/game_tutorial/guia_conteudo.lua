@@ -336,7 +336,6 @@ Compra Mega Stones que voce nao quer: diga mega e o nome da pedra.]==]},
 
 Como conseguir:
 - Encontrar selvagem (raro).
-- Forja do PC: pequena chance de virar Shiny.
 - Gacha Shiny.
 
 Shiny tem garantia de captura propria (600 bolas).]==]},
@@ -346,7 +345,12 @@ Shiny tem garantia de captura propria (600 bolas).]==]},
      text = [==[NPC CRECHE: diga creche.
 - Deixe um casal (macho + femea da mesma especie) ou qualquer Pokemon + Ditto.
 - O casal produz um ovo.
-- O filhote herda o melhor dos pais. Pais perfeitos = ovo perfeito.
+- O filhote herda 3 IVs dos pais (sorteados). Os outros sao sorteados de 0 a 31.
+
+ITENS (segurados pelos pais, held Y)
+- Destiny Knot: o filhote herda 5 IVs em vez de 3.
+- Power Weight/Bracer/Belt/Lens/Band/Anklet: garante o IV de HP/Atk/Def/Sp.Atk/Sp.Def/Vel de quem segura.
+- Everstone: o filhote nasce com a nature de quem segura.
 
 CHOCAR
 O ovo e um item: ele choca andando (passos), em qualquer lugar.
@@ -516,21 +520,7 @@ BUSCA GERAL
 Digite um nome: mostra os Pokemon de todas as caixas e os itens de todas as abas.
 
 CADEADO
-Trave um Pokemon: ele nao pode ser vendido, liberado ou usado na Forja.]==]},
-    {id = "forja", title = "Forja Pokemon",
-     items = {}, itemNames = {},
-     pokes = {},
-     text = [==[Na aba Forja do PC voce melhora os IVs de um Pokemon aos poucos.
-
-- ORIGEM: o Pokemon que fica. Ele mantem tudo (ball, nivel, nature, IVs, EVs, Tera, golpes, held).
-- MATERIAIS: 1 a 3 Pokemon da mesma especie. Eles somem na forja.
-- Cada material da +1 a +3 pontos no IV que a NATURE da origem favorece (ex.: Adamant = Ataque).
-- Nature neutra, ou esse IV ja em 31: os pontos vao para o menor IV.
-- A forja pode falhar: a origem nao muda e os materiais sao perdidos.
-- A chance cai um pouco a cada forja do mesmo Pokemon.
-- Pequena chance de virar Shiny.
-
-O custo e a chance aparecem na janela antes de confirmar.]==]},
+Trave um Pokemon: ele nao pode ser vendido nem liberado.]==]},
     {id = "market", title = "Market",
      items = {}, itemNames = {},
      pokes = {},

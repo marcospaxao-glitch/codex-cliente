@@ -134,7 +134,7 @@ local function render()
         lockToggle:setBackgroundColor(poke.locked and '#8a6d00' or '#101f3e')
         lockToggle:setBorderColor(poke.locked and '#f2c400' or '#24415f')
         lockToggle:setTooltip(poke.locked and 'Destrancar (volta a poder vender)' or
-          'Cadeado: nao vende, nao libera no PC e nao entra na Forja')
+          'Cadeado: nao vende e nao libera no PC')
         lockToggle.onClick = function()
           confirmIndex = nil
           send('PKLOCKM|' .. index)
