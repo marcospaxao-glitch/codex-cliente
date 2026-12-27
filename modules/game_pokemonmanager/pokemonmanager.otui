@@ -135,6 +135,17 @@ PMBaseTeamCard < Panel
   $hover !on:
     image-source: /modules/game_pokemonmanager/v2/st_cidade_on
 
+  UIWidget
+    id: pmGender
+    anchors.top: parent.top
+    anchors.right: parent.right
+    size: 12 12
+    margin-top: 11
+    margin-right: 12
+    phantom: true
+    focusable: false
+    visible: false
+
   $on:
     image-source: /modules/game_pokemonmanager/v2/st_cidade_sel
 
@@ -4741,6 +4752,15 @@ UIWindow
               text: "NENHUM POKEMON"
               font: ChakraPetch-Bold_20
               color: #ffffff
+
+            UIWidget
+              id: pmGender
+              anchors.left: dashboardName.left
+              anchors.verticalCenter: dashboardName.verticalCenter
+              size: 14 14
+              phantom: true
+              focusable: false
+              visible: false
 
             Panel
               id: dashboardInUse

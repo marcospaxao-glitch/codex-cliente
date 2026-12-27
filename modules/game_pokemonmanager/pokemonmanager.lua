@@ -2614,7 +2614,7 @@ function PokemonManager.updateDashboard()
           level:setColor(isSelected and '#ffd24a' or '#9bb6dc')
         end
         if slot then slot:setText('#' .. tostring(i)) end
-        PokemonManager.genderIcon(card, data.gender, 11, pmGenderCorner)
+        PokemonManager.genderIcon(card, data.gender, 12, pmGenderCorner)
         card:setBackgroundColor('#00000000')
         card:setOn(isSelected and true or false)
       else
@@ -3562,7 +3562,7 @@ function PokemonManager.fillTeamCard(index,p)
   if info then info:setText('Lv.'..tostring(p.level)..'  Boost +'..tostring(p.boost)) end
   if hp then hp:setText('HP '..tostring(p.hp)..'/'..tostring(p.maxhp > 0 and p.maxhp or p.hp)) end
   if slot then slot:setText('#'..tostring(index)) end
-  PokemonManager.genderIcon(card, p.gender, 11, pmGenderCorner)
+  PokemonManager.genderIcon(card, p.gender, 12, pmGenderCorner)
 end
 
 function PokemonManager.updateTeamCards()
