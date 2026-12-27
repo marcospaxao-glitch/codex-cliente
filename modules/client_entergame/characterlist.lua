@@ -499,6 +499,74 @@ function CharacterList.create(characters, account, otui)
   else
     accountStatusLabel:setOn(false)
   end
+
+  CharacterList.layoutCelular(#characters)
+end
+
+-- CODEX celular em pe: a janela (720 de largura) passava das bordas.
+-- Lista de personagens em cima, ocupando a largura; detalhe embaixo.
+-- Tela estreita: os quadros (Level, Profissao, Cla) descem para baixo da foto.
+local celularGeometria = false
+function CharacterList.layoutCelular(qtd)
+  if not charactersWindow then return end
+  if not (type(codexCelular) == 'function' and codexCelular()) then return end
+  if not celularGeometria then
+    celularGeometria = true
+    connect(rootWidget, { onGeometryChange = function()
+      if charactersWindow and G.characters and not g_game.isOnline() then
+        scheduleEvent(function() pcall(CharacterList.layoutCelular, #G.characters) end, 50)
+      end
+    end })
+  end
+  local W, H = rootWidget:getWidth(), rootWidget:getHeight()
+  if H <= W or W >= 740 then return end -- deitado: o layout normal cabe
+  qtd = math.max(1, qtd or 1)
+  local w = charactersWindow
+  local function filho(id) return w:getChildById(id) end
+  local function ancorar(widget, regras)
+    if not widget then return end
+    widget:breakAnchors()
+    for _, r in ipairs(regras) do widget:addAnchor(r[1], r[2], r[3]) end
+    return widget
+  end
+  local largura = W - 12
+  local estreita = largura < 500
+  local altLista = math.min(qtd * 48 + (qtd - 1) * 6, 162)
+  local altDetalhe = estreita and 380 or 250
+  w:breakAnchors()
+  w:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+  w:addAnchor(AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
+  w:setSize({ width = largura, height = math.min(H - 16, 48 + altLista + 8 + 28 + 12 + altDetalhe + 10 + 1 + 10 + 36 + 14) })
+
+  local lista = ancorar(filho('characters'), { { AnchorTop, 'parent', AnchorTop }, { AnchorLeft, 'parent', AnchorLeft }, { AnchorRight, 'parent', AnchorRight } })
+  lista:setHeight(altLista)
+  lista:setWidth(largura - 28 - 16)
+  lista:setMarginRight(16)
+  lista:setMarginBottom(0)
+  local criar = ancorar(filho('createButton'), { { AnchorTop, 'characters', AnchorBottom }, { AnchorLeft, 'parent', AnchorLeft }, { AnchorRight, 'parent', AnchorRight } })
+  criar:setMarginTop(8)
+  criar:setMarginBottom(0)
+  if filho('divisor') then filho('divisor'):hide() end
+  local det = ancorar(filho('detalhe'), { { AnchorTop, 'createButton', AnchorBottom }, { AnchorLeft, 'parent', AnchorLeft }, { AnchorRight, 'parent', AnchorRight }, { AnchorBottom, 'separator', AnchorTop } })
+  det:setMarginTop(12)
+  det:setMarginLeft(0)
+  if estreita and det then
+    local nivel = det:getChildById('statLevel')
+    nivel:breakAnchors()
+    nivel:addAnchor(AnchorTop, 'detTemplo', AnchorBottom)
+    nivel:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+    nivel:setMarginTop(12)
+    nivel:setMarginLeft(0)
+    for _, id in ipairs({ 'statProf', 'statCla' }) do
+      local st = det:getChildById(id)
+      if st then st:addAnchor(AnchorTop, 'statLevel', AnchorTop) end
+    end
+    -- palco e nome no meio, em cima
+    local palco = det:getChildById('palco')
+    palco:breakAnchors()
+    palco:addAnchor(AnchorTop, 'parent', AnchorTop)
+    palco:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+  end
 end
 
 function CharacterList.destroy()
