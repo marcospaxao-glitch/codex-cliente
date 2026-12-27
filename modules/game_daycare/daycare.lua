@@ -104,6 +104,29 @@ local function pokeFields(f, start)
   }
 end
 
+-- held items: "nome:clientId,nome:clientId" (vazio = nao segura nada)
+local function parseHeld(text)
+  local list = {}
+  for name, cid in tostring(text or ''):gmatch('([^:,]+):(%d+)') do
+    list[#list + 1] = { name = name, clientId = tonumber(cid) or 0 }
+  end
+  return list
+end
+
+local function cap(s)
+  return (tostring(s):gsub('(%a)([%w]*)', function(a, b) return a:upper() .. b end))
+end
+
+local function fillHeld(panel, held)
+  if not panel then return end
+  panel:destroyChildren()
+  for _, h in ipairs(held or {}) do
+    local item = g_ui.createWidget('DayHeld', panel)
+    if h.clientId > 0 then item:setItemId(h.clientId) end
+    item:setTooltip('Segura: ' .. cap(h.name))
+  end
+end
+
 local function updateTimer()
   local label, fill, back = W('timerLabel'), W('timerFill'), W('timerBack')
   if not label then return end
@@ -152,6 +175,7 @@ local function fillSlot(slotWidget, index, poke)
   slotWidget:getChildById('empty'):setVisible(not has)
   slotWidget:getChildById('portrait'):setVisible(has)
   slotWidget:setBorderColor(has and '#24415f' or '#1d3557')
+  fillHeld(slotWidget:getChildById('heldPanel'), has and poke.held or nil)
   if not has then return end
   slotWidget:getChildById('portrait'):setImageSource(pokeIcon(poke.name))
   slotWidget:getChildById('name'):setText(poke.name)
@@ -280,9 +304,12 @@ render = function(buffer)
       local poke = pokeFields(f, 3)
       poke.slot = tonumber(f[2]) or 0
       poke.busy = f[13] == '1'
+      poke.held = parseHeld(f[14])
       team[#team + 1] = poke
     elseif f[1] == 'D' then
-      care[tonumber(f[2]) or 0] = pokeFields(f, 3)
+      local poke = pokeFields(f, 3)
+      poke.held = parseHeld(f[13])
+      care[tonumber(f[2]) or 0] = poke
     elseif f[1] == 'E' then
       eggs[#eggs + 1] = { id = f[2] or '', species = f[3] or '?', t1 = f[4] or '', steps = tonumber(f[5]) or 0,
         need = tonumber(f[6]) or 1, pct = tonumber(f[7]) or 0, stars = tonumber(f[8]) or 1, gender = f[9] or 'N',
@@ -295,7 +322,7 @@ render = function(buffer)
   state.can, state.reason, state.left = cur.can, cur.reason, cur.left
   W('subtitleLabel'):setText(state.npc and 'Deixe um macho e uma femea (ou um Ditto) e volte para pegar o ovo.' or
     'Seus ovos. Para deixar ou retirar pokemons, fale com o NPC Creche.')
-  W('footerHint'):setText('Filhote nasce da especie da mae (forma inicial) e herda o melhor IV dos pais. Pais perfeitos = ovo perfeito. Diga !ovos em qualquer lugar.')
+  W('footerHint'):setText('Herda 3 IVs dos pais (5 com Destiny Knot). Power Item garante 1 IV, Everstone passa a nature. !ovos abre a creche em qualquer lugar.')
 
   -- equipe
   local list = W('teamList')
@@ -308,6 +335,7 @@ render = function(buffer)
     row:getChildById('name'):setText(poke.name .. '  Lv ' .. poke.level)
     row:getChildById('gender'):setImageSource(STAR .. (GENDER_IMG[poke.gender] or 'none'))
     setStars(row:getChildById('stars'), poke.stars, poke.pct)
+    fillHeld(row:getChildById('heldPanel'), poke.held)
     row:getChildById('sub'):setText(typesText(poke.t1, poke.t2) .. '  |  IV ' .. poke.pct .. '%' .. (poke.boost > 0 and ('  |  +' .. poke.boost) or ''))
     local button = row:getChildById('actionButton')
     button:setEnabled(state.npc and not careFull and not poke.busy and #team > 1)

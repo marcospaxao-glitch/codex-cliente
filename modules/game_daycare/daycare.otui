@@ -77,6 +77,13 @@ DayAccel < UIItem
     text-auto-resize: true
     phantom: true
 
+DayHeld < UIItem
+  size: 26 26
+  virtual: true
+  background-color: #07101c
+  border-width: 1
+  border-color: #24415f
+
 DayStar < UIWidget
   size: 11 11
   image-source: /modules/game_pokeinfo/images/star_off
@@ -197,11 +204,22 @@ DayTeamRow < UIWidget
     anchors.left: name.left
     margin-top: 3
 
+  UIWidget
+    id: heldPanel
+    anchors.right: actionButton.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 6
+    size: 56 26
+    layout:
+      type: horizontalBox
+      spacing: 4
+      align-right: true
+
   Label
     id: sub
     anchors.top: stars.bottom
     anchors.left: name.left
-    anchors.right: actionButton.left
+    anchors.right: heldPanel.left
     margin-top: 3
     margin-right: 6
     height: 14
@@ -380,6 +398,17 @@ DaySlot < UIWidget
     color: #f2c400
     text-auto-resize: true
     phantom: true
+
+  UIWidget
+    id: heldPanel
+    anchors.bottom: iconBg.bottom
+    anchors.right: parent.right
+    margin-right: 8
+    size: 86 26
+    layout:
+      type: horizontalBox
+      spacing: 4
+      align-right: true
 
   Label
     id: empty
@@ -635,12 +664,13 @@ UIWindow
     anchors.top: slot2.bottom
     anchors.left: carePanel.left
     anchors.right: carePanel.right
-    margin-top: 12
+    margin-top: 8
     margin-left: 10
     margin-right: 10
-    height: 14
+    height: 28
     text-align: center
-    font: verdana-11px-antialised
+    text-wrap: true
+    font: verdana-11px-rounded
     color: #dce8f5
 
   Label

@@ -2614,6 +2614,7 @@ function PokemonManager.updateDashboard()
           level:setColor(isSelected and '#ffd24a' or '#9bb6dc')
         end
         if slot then slot:setText('#' .. tostring(i)) end
+        PokemonManager.genderIcon(card, data.gender, 11, pmGenderCorner)
         card:setBackgroundColor('#00000000')
         card:setOn(isSelected and true or false)
       else
@@ -2648,6 +2649,16 @@ function PokemonManager.updateDashboard()
   if portrait then portrait:setBorderColor(p and typeColor or '#2d4c6c') end
 
   setText('dashboardName', p and string.upper(tostring(p.name or 'POKEMON')) or 'NENHUM POKEMON')
+  do -- codex: sexo ao lado do nome
+    local nameLabel = get('dashboardName')
+    if nameLabel then
+      local g = PokemonManager.genderIcon(nameLabel:getParent(), p and p.gender or 'N', 14, function(w)
+        w:addAnchor(AnchorLeft, 'dashboardName', AnchorLeft)
+        w:addAnchor(AnchorVerticalCenter, 'dashboardName', AnchorVerticalCenter)
+      end)
+      if g then g:setMarginLeft(math.min(nameLabel:getWidth(), nameLabel:getTextSize().width) + 8) end
+    end
+  end
   setText('dashboardSlotTag', p and ('SLOT #' .. tostring(p.index or PokemonManager.selected)) or 'SLOT #-')
   setText('dashboardLevel', 'Lv. ' .. (p and tostring(p.level or '--') or '--'))
 
@@ -3504,6 +3515,36 @@ function PokemonManager.refreshCardSelection()
   end
 end
 
+-- codex: icone de sexo (azul macho / rosa femea). place(w) ancora o icone na primeira vez.
+local PM_GENDER_IMG = '/modules/game_pokeinfo/images/'
+function PokemonManager.genderIcon(parent, gender, size, place)
+  if not parent or parent:isDestroyed() then return nil end
+  local w = parent:getChildById('pmGender')
+  local img = (gender == 'M' and 'male') or (gender == 'F' and 'female') or nil
+  if not img then
+    if w then w:hide() end
+    return nil
+  end
+  if not w then
+    w = g_ui.createWidget('UIWidget', parent)
+    w:setId('pmGender')
+    w:setPhantom(true)
+    place(w)
+  end
+  w:setSize({width = size, height = size})
+  w:setImageSource(PM_GENDER_IMG .. img)
+  w:show()
+  w:raise()
+  return w
+end
+
+local function pmGenderCorner(w)
+  w:addAnchor(AnchorTop, 'parent', AnchorTop)
+  w:addAnchor(AnchorRight, 'parent', AnchorRight)
+  w:setMarginTop(6)
+  w:setMarginRight(6)
+end
+
 function PokemonManager.fillTeamCard(index,p)
   local card=PokemonManager.cards[index]
   if not card then return end
@@ -3521,6 +3562,7 @@ function PokemonManager.fillTeamCard(index,p)
   if info then info:setText('Lv.'..tostring(p.level)..'  Boost +'..tostring(p.boost)) end
   if hp then hp:setText('HP '..tostring(p.hp)..'/'..tostring(p.maxhp > 0 and p.maxhp or p.hp)) end
   if slot then slot:setText('#'..tostring(index)) end
+  PokemonManager.genderIcon(card, p.gender, 11, pmGenderCorner)
 end
 
 function PokemonManager.updateTeamCards()
@@ -5865,6 +5907,7 @@ function PokemonManager.onExtendedOpcode(protocol,opcode,buffer)
     p.held3ClientId = tonumber(parts[69]) or 0
     p.hasDevice = parts[70] == '1'
     p.evAddCount = tonumber(parts[71]) or 0 -- codex: EV Add (26737) na mochila
+    p.gender = parts[72] or 'N' -- codex: sexo (M/F/N)
     p.baseName = p.name
     if form and form ~= '' and form ~= '-' then
       p.name = form
