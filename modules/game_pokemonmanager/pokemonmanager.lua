@@ -1129,6 +1129,36 @@ function PokemonManager.bindBaseCards()
   end
 end
 
+-- codex: icone de sexo (azul macho / rosa femea). place(w) ancora o icone na primeira vez.
+local PM_GENDER_IMG = '/modules/game_pokeinfo/images/'
+function PokemonManager.genderIcon(parent, gender, size, place)
+  if not parent or parent:isDestroyed() then return nil end
+  local w = parent:getChildById('pmGender')
+  local img = (gender == 'M' and 'male') or (gender == 'F' and 'female') or nil
+  if not img then
+    if w then w:hide() end
+    return nil
+  end
+  if not w then
+    w = g_ui.createWidget('UIWidget', parent)
+    w:setId('pmGender')
+    w:setPhantom(true)
+    place(w)
+  end
+  w:setSize({width = size, height = size})
+  w:setImageSource(PM_GENDER_IMG .. img)
+  w:show()
+  w:raise()
+  return w
+end
+
+local function pmGenderCorner(w)
+  w:addAnchor(AnchorTop, 'parent', AnchorTop)
+  w:addAnchor(AnchorRight, 'parent', AnchorRight)
+  w:setMarginTop(6)
+  w:setMarginRight(6)
+end
+
 function PokemonManager.bindEVCards()
   if not PokemonManager.window or PokemonManager.window:isDestroyed() then return end
   PokemonManager.evCards = {}
@@ -1178,6 +1208,7 @@ function PokemonManager.updateEVCardData()
     if card then
       if p then
         card:setVisible(true)
+        PokemonManager.genderIcon(card, p and p.gender or 'N', 12, pmGenderCorner) -- codex: sexo
         local icon = card:recursiveGetChildById('icon')
         local level = card:recursiveGetChildById('level')
         if icon then
@@ -2055,6 +2086,7 @@ function PokemonManager.updateBaseCardData()
     if card then
       if p then
         card:setVisible(true)
+        PokemonManager.genderIcon(card, p and p.gender or 'N', 12, pmGenderCorner) -- codex: sexo
 
         local icon = card:recursiveGetChildById('icon')
         local level = card:recursiveGetChildById('level')
@@ -3372,6 +3404,7 @@ function PokemonManager.updatePartyBar()
     local card = PokemonManager.partyCards[position]
     if card and p then
       card:setVisible(true)
+      PokemonManager.genderIcon(card, p and p.gender or 'N', 12, pmGenderCorner) -- codex: sexo
       card.onClick = function() PokemonManager.selectPokemon(p.index) end
 
       local icon = card:recursiveGetChildById('icon')
@@ -3513,36 +3546,6 @@ function PokemonManager.refreshCardSelection()
       end
     end
   end
-end
-
--- codex: icone de sexo (azul macho / rosa femea). place(w) ancora o icone na primeira vez.
-local PM_GENDER_IMG = '/modules/game_pokeinfo/images/'
-function PokemonManager.genderIcon(parent, gender, size, place)
-  if not parent or parent:isDestroyed() then return nil end
-  local w = parent:getChildById('pmGender')
-  local img = (gender == 'M' and 'male') or (gender == 'F' and 'female') or nil
-  if not img then
-    if w then w:hide() end
-    return nil
-  end
-  if not w then
-    w = g_ui.createWidget('UIWidget', parent)
-    w:setId('pmGender')
-    w:setPhantom(true)
-    place(w)
-  end
-  w:setSize({width = size, height = size})
-  w:setImageSource(PM_GENDER_IMG .. img)
-  w:show()
-  w:raise()
-  return w
-end
-
-local function pmGenderCorner(w)
-  w:addAnchor(AnchorTop, 'parent', AnchorTop)
-  w:addAnchor(AnchorRight, 'parent', AnchorRight)
-  w:setMarginTop(6)
-  w:setMarginRight(6)
 end
 
 function PokemonManager.fillTeamCard(index,p)
@@ -4023,6 +4026,7 @@ function PokemonManager.updateMovesPartyBar()
 
     if card and p then
       card:setVisible(true)
+      PokemonManager.genderIcon(card, p and p.gender or 'N', 12, pmGenderCorner) -- codex: sexo
       card.onClick = function()
         PokemonManager.selectPokemon(p.index)
         PokemonManager.updateMovesPartyBar()
@@ -4855,6 +4859,7 @@ function PokemonManager.updateAbilitiesPartyBar()
     local card = PokemonManager.window:recursiveGetChildById('abilitiesPartyCard' .. position)
     if card and p then
       card:setVisible(true)
+      PokemonManager.genderIcon(card, p and p.gender or 'N', 12, pmGenderCorner) -- codex: sexo
       card.onClick = function()
         PokemonManager.selectPokemon(p.index)
         PokemonManager.updateAbilitiesPartyBar()
@@ -4947,6 +4952,7 @@ function PokemonManager.updateHeldPartyBar()
     local card = PokemonManager.window:recursiveGetChildById('heldPartyCard' .. position)
     if card and p then
       card:setVisible(true)
+      PokemonManager.genderIcon(card, p and p.gender or 'N', 12, pmGenderCorner) -- codex: sexo
       card.onClick = function()
         PokemonManager.selectPokemon(p.index)
         PokemonManager.updateHeldUI()
@@ -5245,6 +5251,7 @@ function PokemonManager.updateEvolutionCards()
     local p = PokemonManager.pokemon[i]
     if card and not card:isDestroyed() then
       card:setVisible(p ~= nil)
+      PokemonManager.genderIcon(card, p and p.gender or 'N', 12, pmGenderCorner) -- codex: sexo
       if p then
         local sel = i == PokemonManager.selected
         pcall(function()
@@ -5395,6 +5402,7 @@ function PokemonManager.updateFriendCards()
     if card then
       if p then
         card:setVisible(true)
+        PokemonManager.genderIcon(card, p and p.gender or 'N', 12, pmGenderCorner) -- codex: sexo
         local icon = card:recursiveGetChildById('icon')
         local level = card:recursiveGetChildById('level')
         local slot = card:recursiveGetChildById('slot')
