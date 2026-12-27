@@ -112,6 +112,17 @@ PMTeamCard < Panel
   border-width: 1
   border-color: #315579
 
+  UIWidget
+    id: pmGender
+    anchors.top: parent.top
+    anchors.right: parent.right
+    size: 12 12
+    margin-top: 7
+    margin-right: 8
+    phantom: true
+    focusable: false
+    visible: false
+
 
 PMPartyCard < Panel
   width: 108
