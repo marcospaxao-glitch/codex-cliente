@@ -1,4 +1,4 @@
-local PM_HELD_SLOTS = {held = true, equip = true, heldY = true, held3 = true, device = true}
+local PM_HELD_SLOTS = {held = true, equip = true, heldY = true, held3 = true, heldT = true, device = true}
 PokemonManager = PokemonManager or {}
 
 PokemonManager.opcode = 89
@@ -4979,7 +4979,7 @@ function PokemonManager.updateHeldPartyBar()
 end
 
 -- Cores por slot: held comum = verde, mega / outros = roxo.
-PokemonManager.heldSlotColors = {held = '#72e6a0', equip = '#b98cff', heldY = '#6ec6ff', held3 = '#f2c400'}
+PokemonManager.heldSlotColors = {held = '#72e6a0', equip = '#b98cff', heldY = '#6ec6ff', held3 = '#f2c400', heldT = '#ff9b4a'}
 
 function PokemonManager.updateHeldUI()
   if not PokemonManager.window or PokemonManager.window:isDestroyed() then return end
@@ -5053,6 +5053,10 @@ function PokemonManager.updateHeldUI()
   local hasDevice = p and p.hasDevice or false
   updateSlotBox('heldY', hasHeldY, heldY, p and p.heldYClientId, 'heldY')
   updateSlotBox('held3', hasHeld3, held3, p and p.held3ClientId, 'held3')
+  -- codex: slot Treino (Power Items, Macho Brace, Destiny Knot, Everstone)
+  local heldT = p and tostring(p.heldT or '') or ''
+  local hasHeldT = heldT ~= '' and heldT ~= '-' and heldT ~= '0'
+  updateSlotBox('heldT', hasHeldT, heldT, p and p.heldTClientId, 'heldT')
   do
     local status3 = win:recursiveGetChildById('held3Status')
     local remove3 = win:recursiveGetChildById('held3Remove')
@@ -5094,6 +5098,9 @@ function PokemonManager.updateHeldUI()
     elseif isDevice then
       hasItemOfKind = hasDevice
       slotAttr = 'held3'
+    elseif item.cat == 'T' then
+      hasItemOfKind = hasHeldT
+      slotAttr = 'heldT'
     else
       -- X no slot X, Y no slot Y; ocupado -> 3o slot se tiver device
       local isY = item.cat == 'Y'
@@ -5133,7 +5140,7 @@ function PokemonManager.updateHeldUI()
       end
       if count then count:setText('x' .. tostring(itemCount)) end
       if typeLabel then
-        local kind = isMega and 'MEGA STONE' or (isDevice and 'ATTACHMENT DEVICE') or ('HELD ' .. ((item.cat == 'Y') and 'Y' or 'X'))
+        local kind = isMega and 'MEGA STONE' or (isDevice and 'ATTACHMENT DEVICE') or (item.cat == 'T' and 'TREINO') or ('HELD ' .. ((item.cat == 'Y') and 'Y' or 'X'))
         if not p then
           typeLabel:setText(kind)
           typeLabel:setColor('#5f7596')
@@ -5916,6 +5923,8 @@ function PokemonManager.onExtendedOpcode(protocol,opcode,buffer)
     p.hasDevice = parts[70] == '1'
     p.evAddCount = tonumber(parts[71]) or 0 -- codex: EV Add (26737) na mochila
     p.gender = parts[72] or 'N' -- codex: sexo (M/F/N)
+    p.heldT = parts[73] or '-' -- codex: slot Treino (EV / cruzamento)
+    p.heldTClientId = tonumber(parts[74]) or 0
     p.baseName = p.name
     if form and form ~= '' and form ~= '-' then
       p.name = form

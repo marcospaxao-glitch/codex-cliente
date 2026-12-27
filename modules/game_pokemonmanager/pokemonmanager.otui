@@ -10349,8 +10349,129 @@ UIWindow
                   color: #5f7596
 
           Panel
-            id: heldDivider
+            id: heldEquipRow3
             anchors.top: heldEquipRow2.bottom
+            anchors.left: parent.left
+            anchors.right: parent.right
+            height: 68
+            margin: 6 16 0 16
+            focusable: false
+
+            Panel
+              id: heldTEquippedBox
+              anchors.top: parent.top
+              anchors.bottom: parent.bottom
+              anchors.left: parent.left
+              anchors.right: parent.horizontalCenter
+              margin-right: 4
+              focusable: false
+              background-color: #00000000
+              border-width: 0
+              image-source: /modules/game_pokemonmanager/v2/st_card
+              image-border: 12
+
+              Panel
+                visible: false
+                id: heldTAccent
+                anchors.top: parent.top
+                anchors.left: parent.left
+                anchors.bottom: parent.bottom
+                width: 3
+                background-color: #3a5170
+                focusable: false
+
+              UIWidget
+                id: heldTCurrentSlotBackground
+                anchors.left: parent.left
+                anchors.verticalCenter: parent.verticalCenter
+                width: 48
+                height: 48
+                margin-left: 14
+                background-color: #00000000
+                border-width: 0
+                image-source: /modules/game_pokemonmanager/v2/st_campo
+                image-border: 6
+                phantom: true
+                focusable: false
+
+              UIItem
+                id: heldTCurrentSlot
+                anchors.horizontalCenter: heldTCurrentSlotBackground.horizontalCenter
+                anchors.verticalCenter: heldTCurrentSlotBackground.verticalCenter
+                width: 40
+                height: 40
+                phantom: true
+                focusable: false
+                item-id: 0
+
+              Label
+                id: heldTCurrentLabel
+                anchors.left: heldTCurrentSlotBackground.right
+                anchors.right: heldTRemove.left
+                anchors.top: parent.top
+                height: 12
+                margin-left: 12
+                margin-right: 10
+                margin-top: 10
+                text: "TREINO / CRUZAMENTO"
+                font: verdana-11px-antialised
+                color: #6ec6ff
+
+              Label
+                id: heldTCurrent
+                anchors.left: heldTCurrentSlotBackground.right
+                anchors.right: heldTRemove.left
+                anchors.top: heldTCurrentLabel.bottom
+                height: 16
+                margin-left: 12
+                margin-right: 10
+                margin-top: 3
+                text: "NENHUM ITEM EQUIPADO"
+                font: verdana-11px-antialised
+                color: #ffffff
+
+              Label
+                id: heldTStatus
+                anchors.left: heldTCurrentSlotBackground.right
+                anchors.right: heldTRemove.left
+                anchors.top: heldTCurrent.bottom
+                height: 12
+                margin-left: 12
+                margin-right: 10
+                margin-top: 3
+                text: "SLOT LIVRE"
+                font: verdana-11px-antialised
+                color: #7f94b1
+
+              PMSkinButtonWide
+                id: heldTRemove
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                width: 86
+                height: 26
+                margin-right: 12
+                text: "REMOVER"
+                font: verdana-11px-antialised
+
+                $disabled:
+                  color: #5f7596
+
+            Label
+              id: heldTHint
+              anchors.top: parent.top
+              anchors.bottom: parent.bottom
+              anchors.left: parent.horizontalCenter
+              anchors.right: parent.right
+              margin-left: 14
+              text-wrap: true
+              text-align: left
+              font: verdana-11px-antialised
+              color: #9bb6dc
+              text: "Slot so para Power Items e Macho Brace (EV) e Destiny Knot / Everstone (creche). Nao ocupa os Helds X/Y."
+
+          Panel
+            id: heldDivider
+            anchors.top: heldEquipRow3.bottom
             anchors.left: parent.left
             anchors.right: parent.right
             height: 1
