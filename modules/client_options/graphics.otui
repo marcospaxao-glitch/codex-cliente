@@ -36,6 +36,10 @@ Panel
     !text: tr('Enable lights')
 
   OptionCheckBox
+    id: codexClima
+    text: Particulas do clima (chuva, neve, areia, neblina)
+
+  OptionCheckBox
     id: fullscreen
     !text: tr('Fullscreen')
     tooltip: Ctrl+Shift+F

@@ -1,0 +1,11 @@
+Module
+  name: game_codexclima
+  description: Codex - clima por cidade (particulas de chuva, neve, areia e neblina)
+  author: Codex
+  website: codexpoketibia.com.br
+  autoload: true
+  autoload-priority: 1002
+  sandboxed: true
+  scripts: [ codexclima ]
+  @onLoad: init()
+  @onUnload: terminate()

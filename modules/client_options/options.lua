@@ -22,6 +22,7 @@ local defaultOptions = {
   enableMusicSound = true,
   musicSoundVolume = 100,
   enableLights = true,
+  codexClima = true, -- codex: particulas do clima (game_codexclima)
   ambientLight = 25,
   displayNames = true,
   displayHealth = true,
@@ -187,6 +188,8 @@ function setOption(key, value, force)
     g_window.setVerticalSync(value)
   elseif key == 'showFps' then
     modules.client_topmenu.setFpsVisible(value)
+  elseif key == 'codexClima' then
+    if _G.codexClimaToggle then _G.codexClimaToggle(value) else g_settings.set('codexClimaOff', not value) end
   elseif key == 'showPing' then
     modules.client_topmenu.setPingVisible(value)
   elseif key == 'fullscreen' then
