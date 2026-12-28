@@ -4,16 +4,16 @@ Particle
   max-position-radius: 200
   min-position-angle: 0
   max-position-angle: 360
-  min-duration: 0.8
-  max-duration: 1.0
-  min-velocity: 650
-  max-velocity: 800
-  min-velocity-angle: 98
-  max-velocity-angle: 102
-  size: 3 26
-  random-size-multiplier: 0.8 1.2
-  colors: #d6e6ff00 #d6e6ffd8 #d6e6ffc0 #d6e6ff00
-  colors-stops: 0 0.1 0.85 1
+  min-duration: 0.6
+  max-duration: 0.8
+  min-velocity: 900
+  max-velocity: 1100
+  min-velocity-angle: 99
+  max-velocity-angle: 101
+  size: 3 38
+  random-size-multiplier: 0.8 1.3
+  colors: #eef5ff00 #eef5ffe6 #eef5ffcc #eef5ff00
+  colors-stops: 0 0.08 0.9 1
   texture: /particles/clima_gota
   composition-mode: normal
 
@@ -65,16 +65,16 @@ Particle
   max-position-radius: 200
   min-position-angle: 0
   max-position-angle: 360
-  min-duration: 10
-  max-duration: 14
-  min-velocity: 12
-  max-velocity: 30
+  min-duration: 14
+  max-duration: 20
+  min-velocity: 8
+  max-velocity: 18
   min-velocity-angle: -10
   max-velocity-angle: 10
-  size: 256 128
-  random-size-multiplier: 0.8 1.6
-  colors: #ffffff00 #ffffff50 #ffffff44 #ffffff00
-  colors-stops: 0 0.3 0.7 1
+  size: 420 150
+  random-size-multiplier: 0.9 1.7
+  colors: #ffffff00 #ffffff2c #ffffff26 #ffffff00
+  colors-stops: 0 0.35 0.65 1
   texture: /particles/clima_nevoa
   composition-mode: normal
 
@@ -87,145 +87,145 @@ Effect
 
     Emitter
       position: -900 -500
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -900 -170
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -900 170
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -900 500
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -540 -500
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -540 -170
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -540 170
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -540 500
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -180 -500
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -180 -170
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -180 170
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -180 500
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 180 -500
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 180 -170
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 180 170
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 180 500
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 540 -500
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 540 -170
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 540 170
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 540 500
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 900 -500
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 900 -170
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 900 170
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 900 500
-      burst-rate: 30
+      burst-rate: 45
       burst-count: 1
       particle-type: clima_chuva_p
 
@@ -239,145 +239,145 @@ Effect
 
     Emitter
       position: -900 -500
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -900 -170
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -900 170
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -900 500
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -540 -500
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -540 -170
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -540 170
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -540 500
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -180 -500
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -180 -170
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -180 170
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: -180 500
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 180 -500
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 180 -170
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 180 170
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 180 500
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 540 -500
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 540 -170
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 540 170
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 540 500
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 900 -500
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 900 -170
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 900 170
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
     Emitter
       position: 900 500
-      burst-rate: 15.0
+      burst-rate: 22.5
       burst-count: 1
       particle-type: clima_chuva_p
 
@@ -999,145 +999,145 @@ Effect
 
     Emitter
       position: -900 -500
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -900 -170
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -900 170
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -900 500
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -540 -500
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -540 -170
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -540 170
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -540 500
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -180 -500
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -180 -170
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -180 170
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -180 500
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 180 -500
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 180 -170
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 180 170
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 180 500
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 540 -500
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 540 -170
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 540 170
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 540 500
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 900 -500
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 900 -170
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 900 170
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 900 500
-      burst-rate: 0.3
+      burst-rate: 0.22
       burst-count: 1
       particle-type: clima_neblina_p
 
@@ -1151,145 +1151,145 @@ Effect
 
     Emitter
       position: -900 -500
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -900 -170
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -900 170
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -900 500
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -540 -500
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -540 -170
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -540 170
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -540 500
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -180 -500
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -180 -170
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -180 170
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: -180 500
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 180 -500
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 180 -170
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 180 170
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 180 500
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 540 -500
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 540 -170
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 540 170
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 540 500
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 900 -500
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 900 -170
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 900 170
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
     Emitter
       position: 900 500
-      burst-rate: 0.15
+      burst-rate: 0.11
       burst-count: 1
       particle-type: clima_neblina_p
 
