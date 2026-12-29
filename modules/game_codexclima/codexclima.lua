@@ -1,9 +1,9 @@
 -- CODEX - clima por cidade: o servidor manda o clima do lugar (opcode 149) e aqui
--- as particulas caem por cima do mapa. Particulas em data/particles/clima.otps.
+-- as particulas caem por cima do mapa (noite: vaga-lumes; o escuro e a luz do mundo do servidor). Particulas em data/particles/clima.otps.
 -- Desligar: g_settings 'codexClimaOff' (opcao "Particulas do clima" / comando no console).
 
 local OPCODE = 149
-local CLIMAS = {chuva = true, neve = true, areia = true, neblina = true}
+local CLIMAS = {chuva = true, neve = true, areia = true, noite = true} -- noite: vaga-lumes (o escuro vem do servidor)
 
 local camada -- UIParticles por cima do mapa
 local atual = 'limpo'

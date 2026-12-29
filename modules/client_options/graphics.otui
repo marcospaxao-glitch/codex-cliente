@@ -37,7 +37,7 @@ Panel
 
   OptionCheckBox
     id: codexClima
-    text: Particulas do clima (chuva, neve, areia, neblina)
+    text: Particulas do clima (chuva, neve, areia, vaga-lumes)
 
   OptionCheckBox
     id: fullscreen
