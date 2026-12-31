@@ -502,6 +502,18 @@ local function onNamesOpcode(protocol, opcode, buffer)
   refreshBar()
 end
 
+-- codex: % de exp do pokemon que esta solto (usado pela barra em cima do pokemon, game_pokeinfo)
+function codexExpDoSummon(name)
+  local alvo = tostring(name or ''):lower():gsub(' %[.*$', '')
+  for _, entry in ipairs(entries) do
+    if entry.inUse and entry.expPct and tostring(entry.name or ''):lower() == alvo then return entry.expPct end
+  end
+  for _, entry in ipairs(entries) do
+    if entry.inUse and entry.expPct then return entry.expPct end
+  end
+  return nil
+end
+
 -- vida do Pokemon solto em tempo real.
 -- Reconhece o summon pelo tipo (3 = summon proprio, quando o protocolo
 -- informa) ou pelo nome + estar perto do jogador.

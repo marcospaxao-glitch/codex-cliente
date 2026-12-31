@@ -255,7 +255,7 @@ end
 local function destroyTag(cid)
   local t = tags[cid]
   if not t then return end
-  for _, key in ipairs({ 'name', 'line', 'title', 'bar' }) do
+  for _, key in ipairs({ 'name', 'line', 'title', 'bar', 'exp' }) do
     if t[key] then t[key]:destroy() end
   end
   tags[cid] = nil
@@ -358,6 +358,13 @@ local function buildTag(map, creature, cid, key)
     t.barColor = (style and style.bar) or TYPE_COLOR[data.t1] or '#5fd35f'
     t.barWidth = POKE_BAR_WIDTH
     t.poke = true
+    -- codex: barra de exp embaixo da vida, so no pokemon do proprio jogador
+    local own = false
+    pcall(function() own = creature:getType() == 3 end)
+    if own then
+      t.exp = makeBar(map)
+      t.exp:setHeight(4)
+    end
   else
     t.name = g_ui.createWidget('NameLine', map)
     t.plain = word(t.name, name, healthColor(creature:getHealthPercent()))
@@ -528,6 +535,14 @@ local function update()
         place(t.name, cx, barY - POKE_NAME_UP, cal.rect)
         place(t.line, cx, barY - POKE_CHIPS_UP, cal.rect)
         placeBar(t, cx, barY, cal.rect, creature:getHealthPercent())
+        if t.exp then
+          local ep = (type(codexExpDoSummon) == 'function') and codexExpDoSummon(creature:getName()) or nil
+          if ep then
+            placeBar({ bar = t.exp, barWidth = t.barWidth, barColor = '#4fa3e0' }, cx, barY + 5, cal.rect, ep)
+          else
+            t.exp:setVisible(false)
+          end
+        end
         px, py = cx, barY -- diagnostico mostra o ponto da barra do modulo
       else
         local nameY = py + PLAYER_NAME_Y
