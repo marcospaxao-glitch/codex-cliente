@@ -221,6 +221,16 @@ local function fillCard(card, entry)
   hpFill:setWidth(math.floor(innerWidth * percent / 100))
   hpFill:setBackgroundColor(hpColor(percent))
   hpFill:setVisible(hasHp and percent > 0 and mode ~= 'photo')
+  -- codex: barra de exp (ate o proximo nivel)
+  local expBg, expFill = card:getChildById('expBg'), card:getChildById('expFill')
+  if expBg and expFill then
+    local hasExp = entry.expPct ~= nil and mode ~= 'photo'
+    local ep = math.max(0, math.min(100, entry.expPct or 0))
+    expBg:setVisible(hasExp)
+    expFill:setWidth(math.floor(innerWidth * ep / 100))
+    expFill:setVisible(hasExp and ep > 0)
+    if hasExp then tooltip = tooltip .. '\nExp ' .. ep .. '% para o nivel ' .. ((entry.level or 0) + 1) end
+  end
 
   local fainted = hasHp and percent <= 0 and not entry.inUse
   if entry.inUse then
@@ -454,7 +464,8 @@ function onTeamData(team, enabled, revClientId, revCount, maxClientId, maxCount)
         slot = slot, order = order, name = data.name, level = data.level,
         health = data.health, maxHealth = data.maxHealth, inUse = data.inUse,
         type1 = data.type1, type2 = data.type2,
-        gender = data.gender, stars = data.stars, ivPct = data.ivPct, boost = data.boost, tags = data.tags
+        gender = data.gender, stars = data.stars, ivPct = data.ivPct, boost = data.boost, tags = data.tags,
+        expPct = data.expPct
       }
     end
   end

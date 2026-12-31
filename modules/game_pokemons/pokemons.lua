@@ -377,7 +377,8 @@ local function onTeamOpcode(protocol, opcode, buffer)
         stars = tonumber(f[12]) or 0,
         ivPct = tonumber(f[13]) or -1,
         boost = tonumber(f[14]) or 0,
-        tags = f[15] or ''
+        tags = f[15] or '',
+        expPct = tonumber(f[16]) -- codex: % da exp ate o proximo nivel
       }
     end
   end

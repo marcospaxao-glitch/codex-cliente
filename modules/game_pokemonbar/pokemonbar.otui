@@ -126,6 +126,31 @@ PBarCard < UIWidget
     phantom: true
 
   UIWidget
+    id: expBg
+    height: 4
+    anchors.left: hpBg.left
+    anchors.right: hpBg.right
+    anchors.top: hpBg.bottom
+    margin-top: 1
+    background-color: #07101c
+    border-width: 1
+    border-color: #16294a
+    phantom: true
+    visible: false
+
+  UIWidget
+    id: expFill
+    height: 2
+    width: 0
+    anchors.left: expBg.left
+    anchors.top: expBg.top
+    margin-left: 1
+    margin-top: 1
+    background-color: #4fa3e0
+    phantom: true
+    visible: false
+
+  UIWidget
     id: genderIcon
     size: 11 11
     anchors.top: portraitBg.top
