@@ -503,11 +503,13 @@ local function onNamesOpcode(protocol, opcode, buffer)
 end
 
 -- codex: % de exp do pokemon que esta solto (usado pela barra em cima do pokemon, game_pokeinfo)
-function codexExpDoSummon(name)
-  local alvo = tostring(name or ''):lower():gsub(' %[.*$', '')
+function codexExpDoSummon(name, soMesmoNome)
+  local alvo = tostring(name or ''):lower():gsub(' %[.*$', ''):gsub('^%s+', ''):gsub('%s+$', '')
   for _, entry in ipairs(entries) do
-    if entry.inUse and entry.expPct and tostring(entry.name or ''):lower() == alvo then return entry.expPct end
+    local n = tostring(entry.name or ''):lower():gsub(' %[.*$', '')
+    if entry.inUse and entry.expPct and (n == alvo or alvo:find(n, 1, true)) then return entry.expPct end
   end
+  if soMesmoNome then return nil end
   for _, entry in ipairs(entries) do
     if entry.inUse and entry.expPct then return entry.expPct end
   end

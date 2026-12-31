@@ -359,8 +359,12 @@ local function buildTag(map, creature, cid, key)
     t.barWidth = POKE_BAR_WIDTH
     t.poke = true
     -- codex: barra de exp embaixo da vida, so no pokemon do proprio jogador
+    -- (summon proprio pelo tipo do protocolo OU capturado com o mesmo nome do que esta em uso)
     local own = false
     pcall(function() own = creature:getType() == 3 end)
+    if not own and data.kind == 'C' and type(codexExpDoSummon) == 'function' then
+      own = codexExpDoSummon(creature:getName(), true) ~= nil
+    end
     if own then
       t.exp = makeBar(map)
       t.exp:setHeight(4)
@@ -492,6 +496,8 @@ local function update()
       seen[cid] = true
       local data = info[cid]
       local key = creature:getName() .. '|' .. (data and data.sig or '') .. '|' .. (titles[cid] or '')
+      -- codex: refaz a etiqueta quando a exp do pokemon solto chega/sai (barra de exp)
+      if type(codexExpDoSummon) == 'function' and codexExpDoSummon(creature:getName(), true) then key = key .. '|xp' end
       local t = tags[cid]
       if not t or t.key ~= key then t = buildTag(map, creature, cid, key) end
       if t.plain then t.plain:setColor(healthColor(creature:getHealthPercent())) end
@@ -536,7 +542,7 @@ local function update()
         place(t.line, cx, barY - POKE_CHIPS_UP, cal.rect)
         placeBar(t, cx, barY, cal.rect, creature:getHealthPercent())
         if t.exp then
-          local ep = (type(codexExpDoSummon) == 'function') and codexExpDoSummon(creature:getName()) or nil
+          local ep = (type(codexExpDoSummon) == 'function') and codexExpDoSummon(creature:getName(), true) or nil
           if ep then
             placeBar({ bar = t.exp, barWidth = t.barWidth, barColor = '#4fa3e0' }, cx, barY + 5, cal.rect, ep)
           else
