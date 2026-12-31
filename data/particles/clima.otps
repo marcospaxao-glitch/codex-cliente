@@ -8,8 +8,8 @@ Particle
   max-duration: 0.8
   min-velocity: 900
   max-velocity: 1100
-  min-velocity-angle: 99
-  max-velocity-angle: 101
+  min-velocity-angle: 259
+  max-velocity-angle: 261
   size: 3 38
   random-size-multiplier: 0.8 1.3
   colors: #eef5ff00 #eef5ffe6 #eef5ffcc #eef5ff00
@@ -27,8 +27,8 @@ Particle
   max-duration: 7
   min-velocity: 40
   max-velocity: 90
-  min-velocity-angle: 70
-  max-velocity-angle: 110
+  min-velocity-angle: 250
+  max-velocity-angle: 290
   min-acceleration: 0
   max-acceleration: 12
   min-acceleration-angle: 0
@@ -67,10 +67,10 @@ Particle
   max-position-angle: 360
   min-duration: 4
   max-duration: 7
-  min-velocity: 6
-  max-velocity: 22
-  min-velocity-angle: 0
-  max-velocity-angle: 360
+  min-velocity: 8
+  max-velocity: 20
+  min-velocity-angle: 240
+  max-velocity-angle: 300
   min-acceleration: 0
   max-acceleration: 8
   min-acceleration-angle: 0
