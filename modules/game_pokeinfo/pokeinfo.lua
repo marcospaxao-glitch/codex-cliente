@@ -355,7 +355,8 @@ local function buildTag(map, creature, cid, key)
 
     -- barra de vida: cor do grupo ou do tipo principal
     t.bar = makeBar(map)
-    t.barColor = (style and style.bar) or TYPE_COLOR[data.t1] or '#5fd35f'
+    -- codex: vida sempre verde (amarela/vermelha quando baixa); azul fica so para a exp
+    t.barColor = nil
     t.barWidth = POKE_BAR_WIDTH
     t.poke = true
     -- codex: barra de exp embaixo da vida, so no pokemon do proprio jogador
