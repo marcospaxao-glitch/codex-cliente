@@ -503,7 +503,7 @@ local function onNamesOpcode(protocol, opcode, buffer)
 end
 
 -- codex: % de exp do pokemon que esta solto (usado pela barra em cima do pokemon, game_pokeinfo)
-function codexExpDoSummon(name, soMesmoNome)
+local function codexExpDoSummon(name, soMesmoNome)
   local alvo = tostring(name or ''):lower():gsub(' %[.*$', ''):gsub('^%s+', ''):gsub('%s+$', '')
   for _, entry in ipairs(entries) do
     local n = tostring(entry.name or ''):lower():gsub(' %[.*$', '')
@@ -515,6 +515,8 @@ function codexExpDoSummon(name, soMesmoNome)
   end
   return nil
 end
+-- modulo em sandbox: publica no _G para o game_pokeinfo enxergar
+_G.codexExpDoSummon = codexExpDoSummon
 
 -- vida do Pokemon solto em tempo real.
 -- Reconhece o summon pelo tipo (3 = summon proprio, quando o protocolo
