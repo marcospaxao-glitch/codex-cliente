@@ -74,6 +74,7 @@ local CATEGORY_ICON = {
   fundicao   = 'device_icon.png',
   exploracao = 'pokeball_icon.png',
   reliquias  = 'device_icon.png',
+  treino     = 'pokeball_icon.png',
   roupas     = 'pokeball_icon.png',
   bolsas     = 'pokeball_icon.png'
 }
