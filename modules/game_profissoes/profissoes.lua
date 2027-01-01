@@ -843,7 +843,15 @@ function Profissoes.updateCraftMaterials(recipeId)
       status:setText(Profissoes.crafting and 'Pronto para entrar na fila de fabricacao.' or 'Materiais suficientes. Pronto para fabricar.')
       status:setColor(COLOR_OK)
     else
-      status:setText('Materiais insuficientes.')
+      -- codex: diz qual material falta (a lista pode ter itens escondidos pela rolagem)
+      local faltam = {}
+      for _, mat in ipairs(recipe.materials or {}) do
+        local tem = tonumber(mat.have) or 0
+        if tem < (mat.count or 0) then
+          faltam[#faltam + 1] = tostring(mat.name or ('item ' .. tostring(mat.id))) .. ' (' .. tem .. '/' .. tostring(mat.count) .. ')'
+        end
+      end
+      status:setText(#faltam > 0 and ('Falta: ' .. table.concat(faltam, ', ')) or 'Materiais insuficientes.')
       status:setColor(COLOR_FAIL)
     end
   end
