@@ -379,7 +379,7 @@ local function renderState()
   -- cada botao libera pelo cargo (o servidor confere de novo)
   local need = {
     pBan = RANK.SUPORTE, pUnban = RANK.SUPORTE, pKick = RANK.SUPORTE,
-    itemCreate = RANK.DIRETOR, spawnButton = RANK.DIRETOR, ballButton = RANK.DIRETOR,
+    itemCreate = RANK.DIRETOR, itemAll = RANK.DIRETOR, spawnButton = RANK.DIRETOR, ballButton = RANK.DIRETOR,
     pCoins = RANK.DIRETOR, curGOLD = RANK.DIRETOR, curTOKENS = RANK.DIRETOR,
     curPOKECOINS = RANK.DONO, curDONATE = RANK.DONO, pPremium = RANK.DONO,
     srvSave = RANK.DIRETOR, srvClean = RANK.DIRETOR,
@@ -839,6 +839,17 @@ local function bindButtons()
   W('itemCreate').onClick = function()
     if not sel.item then return status('Escolha um item.', false) end
     send('ITEM|' .. sel.item.id .. '|' .. safe(txt('itemCount')) .. '|' .. safe(txt('itemTarget')) .. '|' .. sel.itemDest)
+  end
+  -- evento: dar o item para todos os jogadores online (2 cliques)
+  sel.itemAllMode = 'ip'
+  local allModes = { 'itemAllIp', 'itemAllEveryone' }
+  W('itemAllIp').onClick = function() sel.itemAllMode = 'ip' setOnGroup(allModes, 'itemAllIp') end
+  W('itemAllEveryone').onClick = function() sel.itemAllMode = 'todos' setOnGroup(allModes, 'itemAllEveryone') end
+  setOnGroup(allModes, 'itemAllIp')
+  W('itemAll').onClick = function()
+    if not sel.item then return status('Escolha um item.', false) end
+    if not confirm('itemAll', W('itemAll'), 'Dar para TODOS online') then return end
+    send('ITEMALL|' .. sel.item.id .. '|' .. safe(txt('itemCount')) .. '|' .. sel.itemDest .. '|' .. sel.itemAllMode)
   end
 
   -- monstros / pokemon

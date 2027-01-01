@@ -941,6 +941,38 @@ UIWindow
           anchors.right: parent.right
           margin: 14 12 0 12
 
+        AdmLabel
+          id: itemAllLabel
+          text: EVENTO: dar para todos online
+          anchors.top: itemCreate.bottom
+          anchors.left: parent.left
+          margin: 16 0 0 12
+
+        AdmButton
+          id: itemAllIp
+          text: 1 por IP
+          anchors.top: itemAllLabel.bottom
+          anchors.left: parent.left
+          margin: 6 0 0 12
+          width: 90
+
+        AdmButton
+          id: itemAllEveryone
+          text: Todos
+          anchors.top: itemAllIp.top
+          anchors.left: itemAllIp.right
+          margin-left: 6
+          width: 90
+
+        AdmRed
+          id: itemAll
+          text: Dar para TODOS online
+          anchors.top: itemAllIp.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          margin: 8 12 0 12
+          height: 22
+
     UIWidget
       id: tabMons
       anchors.fill: parent
