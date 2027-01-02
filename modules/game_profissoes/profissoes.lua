@@ -79,6 +79,11 @@ local CATEGORY_ICON = {
   bolsas     = 'pokeball_icon.png'
 }
 
+-- nome curto no botao (o nome inteiro aparece no titulo das receitas)
+local CATEGORY_SHORT = {
+  treino = 'TREINO/EVO'
+}
+
 local COLOR_OK      = '#72E6A0'
 local COLOR_FAIL    = '#FF9A7A'
 local COLOR_NEUTRAL = '#7F94B1'
@@ -584,7 +589,7 @@ function Profissoes.refreshCategories()
     local button = g_ui.createWidget('ProfessionCategoryButton', list)
     button:setId(id)
     local count = countRecipes(id)
-    local name = string.upper(tostring(Profissoes.categories[id] or id))
+    local name = CATEGORY_SHORT[id] or string.upper(tostring(Profissoes.categories[id] or id))
     button:setText(count > 0 and (name .. ' (' .. tostring(count) .. ')') or (name .. ' - EM BREVE'))
     button:setChecked(id == Profissoes.selectedCategory)
     local owner = Profissoes.categoryProfession and Profissoes.categoryProfession[id]
